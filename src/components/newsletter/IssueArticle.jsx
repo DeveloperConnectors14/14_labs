@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Box, Chip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { SectionTitle, DashList, keepHyphenatedWords } from "@/components/general/ArticleParts";
 import ShareButton from "@/components/general/ShareButton";
 import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
@@ -11,11 +11,14 @@ import {
   getAdjacentIssues,
   getPublication,
   getReadingMinutes,
-  getResearchArea,
 } from "@/services/dataService";
-import { CARD_RADIUS, FONT_MONO, SECTION_PX, SECTION_PY, TILE_RADIUS } from "@/theme/tokens";
+import { ARTICLE_WIDTH, CARD_RADIUS, FONT_MONO, SECTION_PX, SECTION_PY, SOFT_GRADIENT, TILE_RADIUS } from "@/theme/tokens";
 
 const smallCaptionSx = { display: "block", color: "text.grey", textTransform: "uppercase", letterSpacing: "0.08em" };
+const eyebrowSx = { display: "block", color: "text.primary", opacity: 0.75, textTransform: "uppercase", letterSpacing: "0.08em" };
+
+// "A", "A and B", "A, B and C"
+const joinNames = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
 // Link card to one of our papers: photo, "Under review" tag if unpublished, title.
 function RelatedPaper({ paper }) {
@@ -70,24 +73,46 @@ function PagerLink({ href, label, title, align = "left" }) {
 }
 
 function IssueArticle({ issue, newsletterName }) {
-  const area = getResearchArea(issue.topic);
   const papers = (issue.relatedPapers ?? []).map(getPublication).filter(Boolean);
   const { newer, older } = getAdjacentIssues(issue.id);
 
   return (
     <Box component="article" sx={{ px: SECTION_PX, py: SECTION_PY }}>
-      <Box sx={{ maxWidth: 800, mx: "auto" }}>
-        <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 2 }}>
+      <Box sx={{ maxWidth: ARTICLE_WIDTH, mx: "auto" }}>
+        <Typography
+          variant="caption"
+          component={Link}
+          href="/newsletter"
+          sx={{ ...smallCaptionSx, width: "fit-content", color: "text.primary", fontWeight: 600, textDecoration: "none", "&:hover": { color: "text.secondary" } }}
+        >
+          ← All issues
+        </Typography>
+
+        {issue.authors?.length > 0 && (
+          <Typography variant="body2" color="text.grey" sx={{ mt: 3 }}>
+            By{" "}
+            <Box component="strong" sx={{ color: "text.primary", fontWeight: 600 }}>{joinNames(issue.authors)}</Box>
+            {issue.checkedByAuthors && " · checked by the paper's authors"}
+          </Typography>
+        )}
+
+        <Box sx={{ display: "flex", alignItems: "center", gap: 2, mt: issue.authors?.length > 0 ? 0.5 : 3 }}>
           <Typography variant="body2" color="text.grey">
             {formatPublishedDate(issue.date)} · {getReadingMinutes(issue)} min read
           </Typography>
-          {area && <Chip label={area.title} size="small" />}
-          <Box sx={{ ml: { sm: "auto" } }}>
+          <Box sx={{ ml: "auto", flexShrink: 0 }}>
             <ShareButton title={issue.title} />
           </Box>
         </Box>
 
         <Typography sx={{ mt: 4, fontSize: { xs: 19, md: 24 }, lineHeight: 1.45, color: "text.primary" }}>{issue.summary}</Typography>
+
+        {issue.keyPoints?.length > 0 && (
+          <Box component="aside" aria-label="In short" sx={{ mt: 4, background: SOFT_GRADIENT, borderRadius: CARD_RADIUS, px: { xs: 2.5, md: 4 }, py: { xs: 2.5, md: 3.5 } }}>
+            <Typography variant="caption" sx={{ ...eyebrowSx, mb: 2 }}>In short</Typography>
+            <DashList items={issue.keyPoints} />
+          </Box>
+        )}
 
         {issue.sections.map((section) => (
           <Box component="section" key={section.heading}>
@@ -99,13 +124,6 @@ function IssueArticle({ issue, newsletterName }) {
             </Box>
           </Box>
         ))}
-
-        {issue.keyPoints?.length > 0 && (
-          <>
-            <SectionTitle>Key points</SectionTitle>
-            <DashList items={issue.keyPoints} />
-          </>
-        )}
 
         {papers.length > 0 && (
           <>
@@ -136,14 +154,12 @@ function IssueArticle({ issue, newsletterName }) {
           <NewsletterSignup variant="stacked" title="Get the next issue by email" />
         </Box>
 
-        <Box component="nav" aria-label={`${newsletterName} issues`} sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 3, borderTop: 1, borderColor: "divider", pt: 3, mt: 6 }}>
-          <Box>{older && <PagerLink href={`/newsletter/${older.id}`} label="← Previous issue" title={older.title} />}</Box>
-          {newer ? (
-            <PagerLink href={`/newsletter/${newer.id}`} label="Next issue →" title={newer.title} align="right" />
-          ) : (
-            <PagerLink href="/newsletter" label="All issues →" title={newsletterName} align="right" />
-          )}
-        </Box>
+        {(older || newer) && (
+          <Box component="nav" aria-label={`${newsletterName} issues`} sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 3, borderTop: 1, borderColor: "divider", pt: 3, mt: 6 }}>
+            <Box>{older && <PagerLink href={`/newsletter/${older.id}`} label="← Previous issue" title={older.title} />}</Box>
+            <Box>{newer && <PagerLink href={`/newsletter/${newer.id}`} label="Next issue →" title={newer.title} align="right" />}</Box>
+          </Box>
+        )}
       </Box>
     </Box>
   );

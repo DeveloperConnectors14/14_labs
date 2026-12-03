@@ -44,6 +44,7 @@ async function IssuePage({ params }) {
         title={issue.title}
         image={issue.cover && `/media/${issue.cover.img}`}
         imagePosition={issue.cover?.position}
+        alignToArticle
       />
       <IssueArticle issue={issue} newsletterName={newsletter.name} />
       <CallSection contact={true} />

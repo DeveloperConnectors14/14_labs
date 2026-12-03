@@ -26,7 +26,10 @@ export const newsletter = {
 //   title, summary  summary is the lead paragraph, the list-page text and the email preview line.
 //   cover         { img, position?, credit?, url? } — img is under public/media/.
 //   sections      [{ heading, paragraphs: [] }]
-//   keyPoints     optional list of short points.
+//   authors       optional list of writers' names, shown as "By …" under the header.
+//   checkedByAuthors  true adds "· checked by the paper's authors" to that line.
+//                 Only set it once the paper's authors have actually read the issue.
+//   keyPoints     optional list of short points, shown as "In short" under the summary.
 //   relatedPapers optional list of paper ids from publications.js.
 //   sources       optional [{ label, href, note? }].
 //   draft         true = visible only in local development (`npm run dev`), never

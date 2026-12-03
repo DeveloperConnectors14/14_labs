@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import ThemedLogo from "@/components/common/ThemedLogo";
 import { Box, Grid, Typography, Divider, IconButton } from "@mui/material";
 import XIcon from "@mui/icons-material/X";
@@ -30,6 +31,10 @@ const linkSx = {
 };
 
 function Footer() {
+    // Newsletter pages have their own signup box, so the footer row is left out there.
+    const pathname = usePathname();
+    const showSignup = showNewsletter && !pathname?.startsWith("/newsletter");
+
     return (
         <Box component="footer" sx={{ px: SECTION_PX, pt: { xs: 5, md: 6 }, pb: 4, borderTop: 1, borderColor: "divider" }}>
             <Grid container spacing={{ xs: 4, md: 3 }}>
@@ -93,14 +98,14 @@ function Footer() {
                 </Grid>
             </Grid>
 
-            {showNewsletter && (
+            {showSignup && (
                 <>
                     <Divider sx={{ mt: { xs: 4, md: 5 }, mb: 3 }} />
                     <NewsletterSignup variant="footer" />
                 </>
             )}
 
-            <Divider sx={{ mt: { xs: 4, md: showNewsletter ? 3 : 5 }, mb: 3 }} />
+            <Divider sx={{ mt: { xs: 4, md: showSignup ? 3 : 5 }, mb: 3 }} />
 
             {/* One line on desktop; on phones the company name and the address get a line each, so neither is split mid-phrase. */}
             <Typography variant="body2" sx={{ color: "text.grey", textAlign: { xs: "center", md: "left" }, textWrap: "balance" }}>
