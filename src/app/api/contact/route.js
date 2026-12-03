@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { defaultSender, escapeHtml, getTransporter } from "@/lib/mailer";
 
 const DESTINATION = "contact@14labs.co";
 
@@ -22,18 +22,8 @@ export async function POST(request) {
         const emailSubject = subject || `Message from ${name}`;
         const messageText = message || "(No message)";
 
-        const transporter = nodemailer.createTransport({
-            host: process.env.SMTP_HOST,
-            port: Number(process.env.SMTP_PORT || 587),
-            secure: process.env.SMTP_SECURE === "true",
-            auth: {
-                user: process.env.SMTP_USER,
-                pass: process.env.SMTP_PASS,
-            },
-        });
-
-        await transporter.sendMail({
-            from: `"14Labs Website" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
+        await getTransporter().sendMail({
+            from: `"14Labs Website" <${defaultSender()}>`,
             to: DESTINATION,
             replyTo: email,
             subject: `[Contact Form] ${emailSubject}`,
@@ -58,13 +48,4 @@ export async function POST(request) {
             { status: 500 }
         );
     }
-}
-
-function escapeHtml(str = "") {
-    return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
 }

@@ -6,8 +6,9 @@ import { keepHyphenatedWords } from "@/components/general/ArticleParts";
 // Full-width header for research paper pages. Shows `image` (the paper's own
 // header photo) when given, otherwise the brand gradient. `imagePosition` picks
 // which part of the photo stays in view when it's cropped (CSS object-position).
+// `subtitle` adds a short line under the title (used by the newsletter page).
 // The transparent navbar sits on top of it.
-function GradientHero({ caption, title, image, imagePosition = "center" }) {
+function GradientHero({ caption, title, subtitle, image, imagePosition = "center" }) {
   return (
     <Box
       sx={{
@@ -46,6 +47,11 @@ function GradientHero({ caption, title, image, imagePosition = "center" }) {
         <Typography variant="h1" sx={{ color: "secondary.contrastText", textWrap: "balance", textShadow: "0 2px 24px rgba(0,0,0,0.5)" }}>
           {keepHyphenatedWords(title)}
         </Typography>
+        {subtitle && (
+          <Typography variant="body1" sx={{ mt: 2, maxWidth: 640, color: "rgba(255,255,255,0.85)", textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}>
+            {subtitle}
+          </Typography>
+        )}
       </Box>
     </Box>
   );

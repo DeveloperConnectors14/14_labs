@@ -141,6 +141,14 @@ The research stats and the Research team section were removed at the user's requ
 ### Contact call to action (`src/components/general/CallSection.jsx`)
 - Used at the bottom of every page. Brand gradient box; content aligned to the page edge: headline, subline (85% white) and a small "Start a conversation →" pill on the left; email and phone as grouped, clickable rows with icons (`mailto:` / `tel:`) on the right. Only the contact version exists now; the `contact` prop is accepted but ignored.
 
+### Research letter (newsletter) — built 2026-12-03 on `feature/newsletter`, not yet released
+- Plan and status: `docs/NEWSLETTER_PLAN.md` (RESEARCHTE-5); design mockup `docs/mockups/newsletter-mockup.html`.
+- Name "Research letter", topic agriculture first. Issues live in `src/data/newsletter.js` (one entry builds both the web page and the email); a developer adds each issue. `draft: true` issues show only in `npm run dev` and can only be test-sent.
+- Pages: `/newsletter` (list + signup), `/newsletter/<id>` (issue, paper-page style), `/newsletter/confirm` and `/newsletter/unsubscribe` (button pages, noindex). Links: a latest-issue row in the Research dropdown (`highlight` in `getNavMenus()`), "Newsletter" in the footer Research column, and a footer signup row. **All of it stays hidden until a non-draft issue exists** (`hasNewsletter()`).
+- Signup is double opt-in (confirm link valid 48 h, confirmed by a button click, same reply for every address, honeypot + rate limits). Subscribers are stored in SQLite via Node's built-in `node:sqlite` at `DATA_DIR/newsletter.sqlite` (`/app/data` in Docker; needs a volume). Only emails are stored.
+- Sending is by hand: `POST /api/newsletter/send` with `Authorization: Bearer $NEWSLETTER_ADMIN_TOKEN` (`dryRun`, `testTo`, or a real send; repeats are safe). One email per subscriber with a personal unsubscribe link and one-click `List-Unsubscribe` headers. Mail uses the shared `src/lib/mailer.js` (contact form uses it too). Settings: `.env.example`.
+- Open: Baqir's review; server setup by Abdullah (volume, `.env`, nginx block for the send path, SPF/DKIM/DMARC, backups, optional `newsletter@14labs.co`); real issues written and reviewed by the authors; automatic weekly sending later.
+
 ### Footer
 Four columns: brand/tagline/location, Explore, Research (Publications, Our focus), Contact (email, phone, LinkedIn, X). "© {year} 14Labs Research and Technology (Private) Limited · 283-B, GECHS Phase 3, Lahore, Pakistan. All rights reserved." (one line on desktop; on phones the company name and the address each get their own line) **No privacy policy page** (the user doesn't want one). Contact details come from `contactInfo` in `data.js`.
 

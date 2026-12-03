@@ -4,9 +4,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Box, ButtonBase, Fade, Typography } from "@mui/material";
-import { ArrowForward, ExpandMore } from "@mui/icons-material";
+import { ArrowForward, ExpandMore, MailOutline } from "@mui/icons-material";
 import { areaIcons } from "@/components/research/areaIcons";
-import { NAV_HEIGHT, TILE_RADIUS, FONT_MONO } from "@/theme/tokens";
+import { NAV_HEIGHT, TILE_RADIUS, FONT_MONO, SOFT_GRADIENT } from "@/theme/tokens";
 
 const OPEN_DELAY_MS = 150; // so passing the mouse over the bar doesn't open it
 const CLOSE_DELAY_MS = 200; // so moving the mouse down into the panel doesn't close it
@@ -56,7 +56,39 @@ function MenuLink({ link, onNavigate }) {
   );
 }
 
-// The contents of a menu: titled columns of links, then an optional footer link.
+// A highlighted row under the columns (the latest research-letter issue): the
+// title links to the item, and a second link on the right to the full list.
+function HighlightRow({ highlight, onNavigate }) {
+  const smallLinkSx = { fontFamily: FONT_MONO, fontSize: 12, fontWeight: 500, letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none" };
+  return (
+    <Box sx={{ mt: 2, px: 2, py: 1.5, borderRadius: TILE_RADIUS, background: SOFT_GRADIENT, display: "flex", alignItems: "center", gap: 1.75, flexWrap: { xs: "wrap", sm: "nowrap" } }}>
+      <MailOutline sx={{ fontSize: 20, color: "text.primary", flexShrink: 0 }} />
+      <Box
+        component={Link}
+        href={highlight.href}
+        onClick={onNavigate}
+        sx={{ flex: 1, minWidth: 0, textDecoration: "none", "&:hover .menuLabel, &:focus-visible .menuLabel": { color: "secondary.main" }, "&:focus-visible": { outline: 2, outlineColor: "secondary.main" } }}
+      >
+        <Box component="span" sx={{ ...smallLinkSx, display: "block", color: "text.grey" }}>{highlight.eyebrow}</Box>
+        <Typography component="span" className="menuLabel" variant="body2" sx={{ display: "block", color: "text.primary", fontWeight: 600, transition: "color 0.2s" }}>
+          {highlight.label}
+        </Typography>
+      </Box>
+      <Box
+        component={Link}
+        href={highlight.all.href}
+        onClick={onNavigate}
+        sx={{ ...smallLinkSx, color: "text.primary", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 0.5, "&:hover, &:focus-visible": { color: "secondary.main" } }}
+      >
+        {highlight.all.label}
+        <ArrowForward sx={{ fontSize: 14 }} />
+      </Box>
+    </Box>
+  );
+}
+
+// The contents of a menu: titled columns of links, an optional highlighted row,
+// then an optional footer link.
 // One column on phones, side by side from tablet width up.
 export function MenuPanel({ menu, onNavigate }) {
   return (
@@ -77,6 +109,7 @@ export function MenuPanel({ menu, onNavigate }) {
           </Box>
         ))}
       </Box>
+      {menu.highlight && <HighlightRow highlight={menu.highlight} onNavigate={onNavigate} />}
       {menu.footer && (
         <Box sx={{ mt: 2, pt: 2, borderTop: 1, borderColor: "divider" }}>
           <Box

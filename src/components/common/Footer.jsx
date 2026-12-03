@@ -5,7 +5,8 @@ import ThemedLogo from "@/components/common/ThemedLogo";
 import { Box, Grid, Typography, Divider, IconButton } from "@mui/material";
 import XIcon from "@mui/icons-material/X";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import { getContactInfo, getFooterColumns, getSocialLinks } from "@/services/dataService";
+import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
+import { getContactInfo, getFooterColumns, getSocialLinks, hasNewsletter } from "@/services/dataService";
 import { SECTION_PX } from "@/theme/tokens";
 
 const contactInfo = getContactInfo();
@@ -13,6 +14,7 @@ const { street, city, country } = contactInfo.registeredAddress;
 const registeredAddress = `${street}, ${city}, ${country}`;
 const footerColumns = getFooterColumns();
 const socialLinks = getSocialLinks();
+const showNewsletter = hasNewsletter();
 
 const socialIcons = { linkedin: LinkedInIcon, x: XIcon };
 
@@ -91,7 +93,14 @@ function Footer() {
                 </Grid>
             </Grid>
 
-            <Divider sx={{ mt: { xs: 4, md: 5 }, mb: 3 }} />
+            {showNewsletter && (
+                <>
+                    <Divider sx={{ mt: { xs: 4, md: 5 }, mb: 3 }} />
+                    <NewsletterSignup variant="footer" />
+                </>
+            )}
+
+            <Divider sx={{ mt: { xs: 4, md: showNewsletter ? 3 : 5 }, mb: 3 }} />
 
             {/* One line on desktop; on phones the company name and the address get a line each, so neither is split mid-phrase. */}
             <Typography variant="body2" sx={{ color: "text.grey", textAlign: { xs: "center", md: "left" }, textWrap: "balance" }}>
