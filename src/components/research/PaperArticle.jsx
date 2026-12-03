@@ -4,7 +4,7 @@ import { ArrowOutward } from "@mui/icons-material";
 import CopyCitationButton from "@/components/research/CopyCitationButton";
 import { SectionTitle, DetailsList, DashList } from "@/components/general/ArticleParts";
 import { formatCitation, formatPublishedDate, isTeamAuthor } from "@/services/dataService";
-import { SECTION_PX, SECTION_PY, BUTTON_RADIUS, TILE_RADIUS, SOFT_GRADIENT } from "@/theme/tokens";
+import { ARTICLE_WIDTH, SECTION_PX, SECTION_PY, BUTTON_RADIUS, TILE_RADIUS, SOFT_GRADIENT } from "@/theme/tokens";
 
 const externalLink = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -27,7 +27,7 @@ function PaperArticle({ paper }) {
 
   return (
     <Box component="article" sx={{ px: SECTION_PX, py: SECTION_PY }}>
-      <Box sx={{ maxWidth: 800, mx: "auto" }}>
+      <Box sx={{ maxWidth: ARTICLE_WIDTH, mx: "auto" }}>
         {paper.authors.length > 0 && (
           <Typography variant="body1" color="text.grey">
             <Box component="span" sx={{ color: "text.primary", fontWeight: 600 }}>Authors: </Box>
