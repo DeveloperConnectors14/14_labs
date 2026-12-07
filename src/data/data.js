@@ -81,6 +81,10 @@ export const caseStudies = [
     title: "AI Admission Counselor",
     img: "cases/admission-card.webp",
   },
+  {
+    id: "find-site-workflow-automation",
+    title: "Find Site Workflow",
+  },
 ];
 
 export const researchAreas = [
@@ -406,6 +410,10 @@ export const caseDetails = [
         title: "AI Admission Counselor",
         img: "cases/admission-card.webp",
       },
+      {
+        id: "find-site-workflow-automation",
+        title: "Find Site Workflow",
+      },
     ],
   },
   {
@@ -618,6 +626,122 @@ export const caseDetails = [
         id: "find-sites-workflow",
         title: "AI Find Sites Real Estate Solution",
         img: "cases/find-sites-card.webp",
+      },
+      {
+        id: "find-site-workflow-automation",
+        title: "Find Site Workflow",
+      },
+    ],
+  },
+  {
+    caseId: "find-site-workflow-automation",
+    layout: "workflow-template",
+    hero: {
+      title: "Find Site Workflow",
+      subtitle: "Smarter site selection, delivered fast.",
+      stats: [{ label: "Industry", value: "Commercial real estate" }],
+    },
+    template: {
+      example: {
+        title: "Example run",
+        summary: "124 sites checked, 9 passed your criteria",
+        rows: [
+          { site: "Corner unit, High Street", type: "Retail", size: "3,200 sq ft", score: 94 },
+          { site: "Ground floor, Market Road", type: "Retail", size: "2,450 sq ft", score: 88 },
+          { site: "Plot 12, Industrial Estate", type: "Warehouse", size: "8,000 sq ft", score: 81 },
+          { site: "Unit 7, Business Park", type: "Office", size: "1,900 sq ft", score: 76 },
+        ],
+      },
+      overview: {
+        text: "An AI pipeline that finds commercial properties, verifies them and delivers a clean Excel shortlist of ready-to-use leads.",
+        stack: "Python, FastAPI, CrewAI, LangChain, GPT-4o and Gemini Vision.",
+      },
+      problem: {
+        dailyHours: { low: 6, high: 8, label: "Hours a day spent searching listing sites by hand" },
+        points: [
+          { icon: "scatter", title: "Data scattered across sources.", detail: "Property information is spread across multiple listing and broker sources." },
+          { icon: "check", title: "Manual verification.", detail: "Addresses, property details and contacts need to be checked and consolidated." },
+          { icon: "sheet", title: "Work trapped in spreadsheets.", detail: "Teams often have to move information between separate tools and sheets." },
+          { icon: "calendar", title: "Days lost on every search.", detail: "Manual research and repeated checks can slow down each shortlist." },
+        ],
+      },
+      solution: "Six steps, from brief to shortlist.",
+      how: [
+        { title: "Brief", text: "Clarify goals and areas.", detail: "Agree the search goal, target areas and property types before research starts." },
+        { title: "Criteria", text: "Define must-have requirements.", detail: "Record size, region, budget and other conditions to score each candidate consistently." },
+        { title: "Research", text: "Multi-source AI research.", detail: "Search configured listing sites and data sources, then remove duplicate listings." },
+        { title: "Geocode", text: "Pinpoint every site.", detail: "Match each address and place it on a map for location and surroundings checks." },
+        { title: "Qualify", text: "Score each lead against criteria.", detail: "Score each site against agreed rules and only advance candidates that meet the threshold." },
+        { title: "Shortlist", text: "Clean Excel, ready to use.", detail: "Deliver a scored Excel shortlist for the team to review and act on." },
+      ],
+      architecture: {
+        caption: "AI sources and property data feed a multi-stage workflow, then produce an Excel shortlist.",
+      },
+      security: [
+        "User authentication",
+        "Role-based access control",
+        "Organization-level data separation",
+        "Workflow permissions",
+        "Input validation",
+        "Secure result access",
+        "Signed links",
+        "Sensitive-data filtering",
+        "Request logging and monitoring",
+      ],
+      results: [
+        { metric: "Typical turnaround", before: "Days per search", after: "30–60 minutes" },
+        { metric: "Sources to check", before: "5 or more", after: "One sheet" },
+        { metric: "Verification", before: "Manual", after: "Automatic" },
+        { metric: "Run history", before: "None", after: "Complete" },
+      ],
+      audience: [
+        {
+          category: "Brokers and site selectors",
+          signals: ["Frequent site searches", "Multiple data sources", "Clear shortlist delivery"],
+          trigger: "New client mandates or urgent site searches",
+        },
+        {
+          category: "Multi-site brands",
+          signals: ["Repeat search criteria", "New market expansion", "Franchise growth"],
+          trigger: "Entering new markets or opening new locations",
+        },
+      ],
+      setup: {
+        title: "We build it around how your team works.",
+        intro: "Every deployment starts with a customised solution built to your criteria. We can then connect it to the CRM or platform you already run.",
+        weeks: [
+          { week: "Week 1", work: "Scope and criteria", output: "Approved inputs" },
+          { week: "Week 2", work: "Research and fallback setup", output: "Candidate discovery" },
+          { week: "Week 3", work: "Geocoding and scoring", output: "Scored shortlist" },
+          { week: "Week 4", work: "Excel delivery and pilot", output: "Pilot-ready workflow" },
+        ],
+      },
+      faq: [
+        { q: "What do we receive at the end?", a: "A clean Excel shortlist, scored against your criteria and ready for your team to review." },
+        { q: "How quickly does a shortlist arrive?", a: "The turnaround depends on the agreed sources, criteria and volume of candidate sites." },
+        { q: "Can it use our own data sources?", a: "Yes. Sources and criteria can be configured for the project." },
+        { q: "How long does setup take?", a: "The example plan below spans four weeks; timing depends on scope and integrations." },
+        { q: "Who checks the results before we act?", a: "Your team reviews each shortlist. Nothing is actioned automatically." },
+      ],
+      cta: { title: "Ready to see it on your data?", button: "Book your demo", href: "/contact" },
+      notes: {
+        example: "Illustrative sample output, not a measured result.",
+        claims: "Draft figures, security controls and technology details from the supplied template; verify them against the deployment before publication.",
+        security: "Checklist only; confirm which controls are implemented before presenting them as deployed.",
+        results: "Illustrative targets, not verified project outcomes.",
+        setup: "Example four-week timeline; actual timing depends on scope and integrations.",
+      },
+    },
+    more_cases: [
+      {
+        id: "find-sites-workflow",
+        title: "AI Find Sites Real Estate Solution",
+        img: "cases/find-sites-card.webp",
+      },
+      {
+        id: "ai-admission-counselor",
+        title: "AI Admission Counselor",
+        img: "cases/admission-card.webp",
       },
     ],
   },

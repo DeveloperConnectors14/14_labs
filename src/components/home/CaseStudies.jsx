@@ -55,13 +55,25 @@ function CaseStudies() {
                     },
                   }}
                 >
-                  <CardMedia
-                    component="img"
-                    height="200"
-                    image={`/media/${item.img}`}
-                    alt={item.img}
-                    sx={{ borderRadius: TILE_RADIUS }}
-                  />
+                  {item.img ? (
+                    <CardMedia
+                      component="img"
+                      height="200"
+                      image={`/media/${item.img}`}
+                      alt=""
+                      sx={{ borderRadius: TILE_RADIUS }}
+                    />
+                  ) : (
+                    <Box
+                      role="img"
+                      aria-label="Case study image to be added"
+                      sx={{
+                        height: 200,
+                        borderRadius: TILE_RADIUS,
+                        background: "linear-gradient(135deg, rgba(0,211,177,0.2), rgba(10,59,96,0.18))",
+                      }}
+                    />
+                  )}
                   <CardContent sx={{ flexGrow: 1 }}>
                     <Typography className="caseTitle" variant="h3" color="text.black" sx={{ transition: "color 0.3s" }}>
                       {item.title}
