@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Box, Button, Typography } from "@mui/material";
 import styles from "./FindSiteWorkflow.module.css";
 
-const steps = ["Brief", "Criteria", "Research", "Geocode", "Qualify", "Shortlist"];
 const STEP_PROGRESS = [0.08, 0.24, 0.4, 0.56, 0.72, 0.9];
 const PATH_D = "M30 40 C 260 60, 300 150, 180 230 S 40 330, 200 410 S 440 510, 300 580 S 90 650, 240 730";
 const VIEWBOX_WIDTH = 480;
@@ -39,10 +39,6 @@ const PROBLEM_ICONS = {
   ),
 };
 
-function ProblemIcon({ name }) {
-  return <span className={styles.findingIcon} aria-hidden="true">{PROBLEM_ICONS[name]}</span>;
-}
-
 function ApproachScroll({ how, solution }) {
   const trackRef = useRef(null);
   const pathRef = useRef(null);
@@ -60,9 +56,10 @@ function ApproachScroll({ how, solution }) {
   const [pathPoints, setPathPoints] = useState([]);
   const [tip, setTip] = useState(null);
   const [mobileActiveStep, setMobileActiveStep] = useState(0);
+  const [selectedStep, setSelectedStep] = useState(null);
   const lastStep = how.length - 1;
   const reached = STEP_PROGRESS.filter((point) => progress >= point - 0.0005).length;
-  const activeIndex = reached - 1;
+  const activeIndex = selectedStep ?? reached - 1;
   const activeStep = activeIndex >= 0 ? how[activeIndex] : null;
 
   useEffect(() => {
@@ -92,11 +89,23 @@ function ApproachScroll({ how, solution }) {
       { rootMargin: "-20% 0px -60% 0px", threshold: 0.1 },
     );
 
+    const showCompleteTimelineBelow = () => {
+      const lastMobileStep = mobileStepRefs.current[how.length - 1];
+      if (lastMobileStep && lastMobileStep.getBoundingClientRect().bottom <= 0) {
+        setMobileActiveStep(how.length - 1);
+      }
+    };
+
     mobileStepRefs.current.forEach((step) => {
       if (step) observer.observe(step);
     });
+    window.addEventListener("scroll", showCompleteTimelineBelow, { passive: true });
+    showCompleteTimelineBelow();
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", showCompleteTimelineBelow);
+    };
   }, [how.length]);
 
   useEffect(() => {
@@ -135,6 +144,13 @@ function ApproachScroll({ how, solution }) {
       animationRef.current = requestAnimationFrame(frame);
     };
 
+    const completeImmediately = () => {
+      cancelAnimationFrame(animationRef.current);
+      busyRef.current = false;
+      stepRef.current = lastStep;
+      draw(STEP_PROGRESS[lastStep]);
+    };
+
     const advance = () => {
       if (busyRef.current || stepRef.current >= lastStep) return;
       stepRef.current += 1;
@@ -171,17 +187,16 @@ function ApproachScroll({ how, solution }) {
         return;
       }
 
-      const top = track.getBoundingClientRect().top;
+      const rect = track.getBoundingClientRect();
+      const top = rect.top;
       const down = event.deltaY > 0;
 
       if (Math.abs(top) < 2) {
-        if (down && busyRef.current) {
-          event.preventDefault();
-          return;
-        }
-        if (down && stepRef.current < lastStep) {
-          event.preventDefault();
-          advance();
+        if (down) {
+          if (busyRef.current || stepRef.current < lastStep) {
+            event.preventDefault();
+            if (!busyRef.current) advance();
+          }
         }
         return;
       }
@@ -225,8 +240,22 @@ function ApproachScroll({ how, solution }) {
       const endY = event.changedTouches[0] ? event.changedTouches[0].clientY : touchRef.current;
       const distance = touchRef.current - endY;
       touchRef.current = null;
-      if (!isPinned() || Math.abs(distance) < 40) return;
-      if (distance > 0) advance();
+      if (Math.abs(distance) < 40) return;
+      if (!isPinned() || distance < 0) return;
+      if (busyRef.current) return;
+      if (stepRef.current < lastStep) advance();
+    };
+
+    const completeIfBelowTrack = () => {
+      const track = trackRef.current;
+      if (
+        desktop() &&
+        track &&
+        track.getBoundingClientRect().bottom <= 0 &&
+        progressRef.current < STEP_PROGRESS[lastStep]
+      ) {
+        completeImmediately();
+      }
     };
 
     window.addEventListener("wheel", onWheel, { passive: false });
@@ -234,6 +263,8 @@ function ApproachScroll({ how, solution }) {
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("scroll", completeIfBelowTrack, { passive: true });
+    completeIfBelowTrack();
 
     return () => {
       window.removeEventListener("wheel", onWheel);
@@ -241,6 +272,7 @@ function ApproachScroll({ how, solution }) {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("scroll", completeIfBelowTrack);
       cancelAnimationFrame(animationRef.current);
       window.clearTimeout(snapTimeoutRef.current);
     };
@@ -303,8 +335,8 @@ function ApproachScroll({ how, solution }) {
             </Box>
           </Box>
 
-          <Box className={styles.pathBox} aria-hidden="true">
-            <svg viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`} preserveAspectRatio="xMidYMid meet">
+          <Box className={styles.pathBox}>
+            <svg aria-hidden="true" viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`} preserveAspectRatio="xMidYMid meet">
               <path d={PATH_D} className={styles.pathBase} />
               <path
                 ref={pathRef}
@@ -317,6 +349,7 @@ function ApproachScroll({ how, solution }) {
             {tip && progress < 1 && (
               <span
                 className={styles.pathTip}
+                aria-hidden="true"
                 style={{ left: `${(tip.x / VIEWBOX_WIDTH) * 100}%`, top: `${(tip.y / VIEWBOX_HEIGHT) * 100}%` }}
               />
             )}
@@ -325,10 +358,20 @@ function ApproachScroll({ how, solution }) {
                 key={how[index].title}
                 className={styles.pathPoint}
                 data-on={index < reached}
+                data-step-index={index}
                 style={{ left: `${(point.x / VIEWBOX_WIDTH) * 100}%`, top: `${(point.y / VIEWBOX_HEIGHT) * 100}%` }}
               >
-                <span className={styles.pathRing}>{index + 1}</span>
-                <span className={styles.pathTag}>{how[index].title}</span>
+                <span className={styles.pathRing} aria-hidden="true">{index + 1}</span>
+                <button
+                  type="button"
+                  className={styles.pathTag}
+                  aria-label={`Show ${how[index].title} step details`}
+                  aria-pressed={selectedStep === index}
+                  disabled={index >= reached}
+                  onClick={() => setSelectedStep(index)}
+                >
+                  {how[index].title}
+                </button>
               </span>
             ))}
           </Box>
@@ -343,7 +386,14 @@ function FindSiteWorkflow({ data }) {
   const { low, high } = problem.dailyHours;
 
   return (
-    <Box component="main" className={styles.page}>
+    <Box
+      component="main"
+      className={styles.page}
+      sx={(theme) => ({
+        "--page-bg": "color-mix(in srgb, var(--mui-palette-background-default) 96%, black)",
+        ...theme.applyStyles("dark", { "--page-bg": theme.vars.palette.background.default }),
+      })}
+    >
       <Box component="header" className={styles.hero}>
         <Box className={styles.wrap}>
           <Box className={styles.heroGrid}>
@@ -362,7 +412,15 @@ function FindSiteWorkflow({ data }) {
               </Box>
             </Box>
 
-            <Box component="section" className={styles.example} aria-label="Illustrative example output">
+            <Box
+              component="section"
+              className={styles.example}
+              aria-label="Illustrative example output"
+              sx={(theme) => ({
+                backgroundColor: "background.paper",
+                ...theme.applyStyles("dark", { backgroundColor: "#143248" }),
+              })}
+            >
               <Box className={styles.exampleHeader}>
                 <Typography component="h2">{example.title}</Typography>
                 <Typography component="span">{example.summary}</Typography>
@@ -389,7 +447,7 @@ function FindSiteWorkflow({ data }) {
 
       <Box className={styles.marquee} aria-hidden="true">
         <Box className={styles.marqueeTrack}>
-          {[...steps, ...steps, ...steps].map((step, index) => <span key={`${step}-${index}`}>{step}</span>)}
+          {[...how, ...how, ...how].map((step, index) => <span key={`${step.title}-${index}`}>{step.title}</span>)}
         </Box>
       </Box>
 
@@ -428,7 +486,7 @@ function FindSiteWorkflow({ data }) {
                     <summary>
                       <span className={styles.findingNumber}>{String(index + 1).padStart(2, "0")}</span>
                       <span className={styles.findingTitle}>{point.title}</span>
-                      <ProblemIcon name={point.icon} />
+                      <span className={styles.findingIcon} aria-hidden="true">{PROBLEM_ICONS[point.icon]}</span>
                       <span className={styles.plus} aria-hidden="true">+</span>
                     </summary>
                     <Typography component="p">{point.detail}</Typography>
@@ -446,17 +504,28 @@ function FindSiteWorkflow({ data }) {
 
         <Box component="section" className={styles.section} id="architecture">
           <Typography component="h2" className={styles.sectionTitle}>System architecture</Typography>
-          <Box className={styles.architecture}>
-            <Box className={styles.architectureFlow} role="img" aria-label="Illustrative site-search workflow from sources to Excel shortlist">
-              {["Listing sources", "AI research", "Geocoding", "Qualification", "Excel shortlist"].map((label, index) => (
-                <Box className={styles.architectureStep} key={label}>
-                  <span>{label}</span>
-                  {index < 4 && <span className={styles.architectureArrow} aria-hidden="true">→</span>}
-                </Box>
-              ))}
+          <Box component="figure" className={styles.architecture}>
+            <Box
+              className={styles.architectureFlow}
+              sx={(theme) => ({
+                backgroundColor: "background.paper",
+                ...theme.applyStyles("dark", {
+                  backgroundColor: "#fff",
+                  borderColor: "#D1D5DB",
+                }),
+              })}
+            >
+              <Image
+                src="/media/cases/find-site-workflow-architecture.webp"
+                alt="Illustrative AI-assisted site-search workflow from a request and data sources through research, validation and location enrichment to an Excel report"
+                fill
+                sizes="(min-width: 1280px) 1152px, 90vw"
+                style={{ objectFit: "contain", padding: "clamp(8px, 1.5vw, 20px)" }}
+              />
             </Box>
-            <Typography component="p" className={styles.caption}>{architecture.caption}</Typography>
-            <Typography component="p" className={styles.disclaimer}>Architecture image placeholder — add the supplied diagram here when available.</Typography>
+            <Typography component="figcaption" className={styles.caption}>
+              <Box component="strong">Illustrative workflow:</Box> {architecture.caption}
+            </Typography>
           </Box>
         </Box>
 
@@ -475,8 +544,24 @@ function FindSiteWorkflow({ data }) {
 
         <Box component="section" className={styles.section} id="results">
           <Typography component="h2" className={styles.sectionTitle}>Illustrative workflow outcomes</Typography>
-          <Typography component="p" className={`${styles.disclaimer} ${styles.resultsDisclaimer}`}>{notes.results}</Typography>
-          <Box className={styles.results}>
+          <Typography
+            component="p"
+            className={`${styles.disclaimer} ${styles.resultsDisclaimer}`}
+            sx={{ px: 2 }}
+          >
+            {notes.results}
+          </Typography>
+          <Box
+            className={styles.results}
+            sx={(theme) => ({
+              backgroundColor: "background.paper",
+              borderRadius: 2,
+              p: 2,
+              ...theme.applyStyles("dark", {
+                backgroundColor: "#143248",
+              }),
+            })}
+          >
             <Box className={styles.resultsHeader} aria-hidden="true">
               <span>Measure</span><span>Before</span><span /><span>After</span>
             </Box>

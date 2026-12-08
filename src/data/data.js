@@ -84,6 +84,7 @@ export const caseStudies = [
   {
     id: "find-site-workflow-automation",
     title: "Find Site Workflow",
+    img: "cases/find-site-workflow-cover.webp",
   },
 ];
 
@@ -413,6 +414,7 @@ export const caseDetails = [
       {
         id: "find-site-workflow-automation",
         title: "Find Site Workflow",
+        img: "cases/find-site-workflow-cover.webp",
       },
     ],
   },
@@ -630,6 +632,7 @@ export const caseDetails = [
       {
         id: "find-site-workflow-automation",
         title: "Find Site Workflow",
+        img: "cases/find-site-workflow-cover.webp",
       },
     ],
   },

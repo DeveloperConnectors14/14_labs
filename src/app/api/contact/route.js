@@ -2,19 +2,43 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
 const DESTINATION = "contact@14labs.co";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request) {
     try {
-        const body = await request.json();
-        const [name, email, subject, message] = ["name", "email", "subject", "message"].map(
-            (field) => String(body[field] ?? "").trim()
-        );
+        let body;
+        try {
+            body = await request.json();
+        } catch {
+            return NextResponse.json(
+                { error: "Invalid request body" },
+                { status: 400 }
+            );
+        }
+
+        if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return NextResponse.json(
+                { error: "Invalid request body" },
+                { status: 400 }
+            );
+        }
+
+        const [name, email, subject, message] = ["name", "email", "subject", "message"]
+            .map((field) => body[field])
+            .map((value) => typeof value === "string" ? value.trim() : "");
 
         // Name and email are required; subject and message are each optional,
         // but at least one of them must be filled in.
         if (!name || !email || (!subject && !message)) {
             return NextResponse.json(
                 { error: "Missing required fields" },
+                { status: 400 }
+            );
+        }
+
+        if (!EMAIL_PATTERN.test(email)) {
+            return NextResponse.json(
+                { error: "Invalid email address" },
                 { status: 400 }
             );
         }

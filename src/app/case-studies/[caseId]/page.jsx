@@ -1,6 +1,7 @@
 "use client";
 
 import { notFound } from "next/navigation";
+import { Box } from "@mui/material";
 import CallSection from "@/components/general/CallSection";
 import CaseHeader from "@/components/singleCase/CaseHeader";
 import CaseArticle from "@/components/singleCase/CaseArticle";
@@ -31,6 +32,14 @@ function SingleCasePage({ params }) {
     return (
       <>
         <FindSiteWorkflow data={data.template} />
+        <Box
+          sx={(theme) => ({
+            backgroundColor: "color-mix(in srgb, var(--mui-palette-background-default) 96%, black)",
+            ...theme.applyStyles("dark", { backgroundColor: theme.vars.palette.background.default }),
+          })}
+        >
+          <MoreCaseStudies moreCases={data.more_cases} />
+        </Box>
         <CallSection contact={true} />
       </>
     );
