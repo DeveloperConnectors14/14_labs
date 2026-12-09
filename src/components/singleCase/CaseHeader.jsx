@@ -23,7 +23,7 @@ function CaseHeader({ data }) {
           <AnimatedText text={keepHyphenatedWords(data.hero.title)} />
         </Typography>
         <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 2, mt: { xs: 3, md: 4 } }}>
-          {data.pipeline && <ScrollToButton targetId="architecture">See the architecture</ScrollToButton>}
+          {(data.pipeline || data.architecture) && <ScrollToButton targetId="architecture">See the architecture</ScrollToButton>}
           <ShareButton title={data.hero.title} />
         </Box>
       </Box>

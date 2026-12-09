@@ -84,7 +84,7 @@ export const caseStudies = [
   {
     id: "find-site-workflow-automation",
     title: "Find Site Workflow",
-    img: "cases/find-site-workflow-cover.webp",
+    img: "cases/find-sites-card.webp",
   },
 ];
 
@@ -415,7 +415,7 @@ export const caseDetails = [
       {
         id: "find-site-workflow-automation",
         title: "Find Site Workflow",
-        img: "cases/find-site-workflow-cover.webp",
+        img: "cases/find-sites-card.webp",
       },
     ],
   },
@@ -633,107 +633,106 @@ export const caseDetails = [
       {
         id: "find-site-workflow-automation",
         title: "Find Site Workflow",
-        img: "cases/find-site-workflow-cover.webp",
+        img: "cases/find-sites-card.webp",
       },
     ],
   },
   {
     caseId: "find-site-workflow-automation",
-    layout: "workflow-template",
+    layout: "article",
+    cover: "cases/find-sites-cover.webp",
     hero: {
       title: "Find Site Workflow",
       subtitle: "Smarter site selection, delivered fast.",
       stats: [{ label: "Industry", value: "Commercial real estate" }],
     },
-    template: {
-      example: {
-        title: "Example run",
-        summary: "124 sites checked, 9 passed your criteria",
-        rows: [
-          { site: "Corner unit, High Street", type: "Retail", size: "3,200 sq ft", score: 94 },
-          { site: "Ground floor, Market Road", type: "Retail", size: "2,450 sq ft", score: 88 },
-          { site: "Plot 12, Industrial Estate", type: "Warehouse", size: "8,000 sq ft", score: 81 },
-          { site: "Unit 7, Business Park", type: "Office", size: "1,900 sq ft", score: 76 },
-        ],
-      },
-      overview: {
-        text: "An AI pipeline that finds commercial properties, verifies them and delivers a clean Excel shortlist of ready-to-use leads.",
-        stack: "Python, FastAPI, CrewAI, LangChain, GPT-4o and Gemini Vision.",
-      },
-      problem: {
-        dailyHours: { low: 6, high: 8, label: "Hours a day spent searching listing sites by hand" },
-        points: [
-          { icon: "scatter", title: "Data scattered across sources.", detail: "Property information is spread across multiple listing and broker sources." },
-          { icon: "check", title: "Manual verification.", detail: "Addresses, property details and contacts need to be checked and consolidated." },
-          { icon: "sheet", title: "Work trapped in spreadsheets.", detail: "Teams often have to move information between separate tools and sheets." },
-          { icon: "calendar", title: "Days lost on every search.", detail: "Manual research and repeated checks can slow down each shortlist." },
-        ],
-      },
-      solution: "Six steps, from brief to shortlist.",
-      how: [
-        { title: "Brief", text: "Clarify goals and areas.", detail: "Agree the search goal, target areas and property types before research starts." },
-        { title: "Criteria", text: "Define must-have requirements.", detail: "Record size, region, budget and other conditions to score each candidate consistently." },
-        { title: "Research", text: "Multi-source AI research.", detail: "Search configured listing sites and data sources, then remove duplicate listings." },
-        { title: "Geocode", text: "Pinpoint every site.", detail: "Match each address and place it on a map for location and surroundings checks." },
-        { title: "Qualify", text: "Score each lead against criteria.", detail: "Score each site against agreed rules and only advance candidates that meet the threshold." },
-        { title: "Shortlist", text: "Clean Excel, ready to use.", detail: "Deliver a scored Excel shortlist for the team to review and act on." },
+    overview: "Find Site Workflow turns a property-search brief into a scored commercial real estate shortlist. It searches configured listing sources, checks addresses and property details against agreed criteria, and consolidates candidates into an Excel sheet. The team reviews shortlisted sites before taking action.",
+    approach: {
+      text: "A six-step process moves from an agreed brief to a shortlist ready for team review.",
+      steps: [
+        { title: "Brief", desc: "Agree the search goal, target areas and property types." },
+        { title: "Criteria", desc: "Record size, region, budget and other requirements for consistent scoring." },
+        { title: "Research", desc: "Search configured listing sources and remove duplicate candidates." },
+        { title: "Geocode", desc: "Match addresses and add location information for review." },
+        { title: "Qualify", desc: "Score each site against the agreed criteria and advance candidates that meet the threshold." },
+        { title: "Shortlist", desc: "Deliver a scored Excel shortlist for the team to review." },
       ],
-      architecture: {
-        caption: "AI sources and property data feed a multi-stage workflow, then produce an Excel shortlist.",
+    },
+    results: {
+      compact: true,
+      text: "Illustrative targets only; these are not verified project outcomes.",
+      items: [
+        { value: "30–60 min", label: "Typical turnaround", desc: "Illustrative target versus days of manual searching." },
+        { value: "One sheet", label: "Sources to check", desc: "Configured sources, combined into one shortlist." },
+        { value: "Automated", label: "Verification", desc: "Checks flag candidates for team review." },
+        { value: "Complete", label: "Run history", desc: "Each run retained for review." },
+      ],
+    },
+    key_features: {
+      list: [
+        { title: "Multi-source research", desc: "Search configured property listings and broker sources." },
+        { title: "Criteria-based scoring", desc: "Rank candidates against agreed location, size, budget and property requirements." },
+        { title: "Location enrichment", desc: "Match addresses and add location details to support screening." },
+        { title: "Shortlist export", desc: "Provide scored candidates in an Excel sheet for team review." },
+        { title: "Planned authentication", desc: "Require sign-in and deny access to unauthenticated users; implementation is not yet verified." },
+      ],
+    },
+    pipeline: {
+      sectionHeading: "System architecture",
+      title: "How it works",
+      horizontalFlow: true,
+      defaultNode: "research",
+      selectableWithoutDescription: true,
+      uniformNodeSize: true,
+      arrowsBehindNodes: true,
+      requestDescription: {
+        label: "Your Request",
+        desc: "Find potential First Horizon Bank locations in Dallas with 4,000–6,000 sq. ft. of space.",
       },
-      security: [
-        "User authentication",
-        "Role-based access control",
-        "Organization-level data separation",
-        "Workflow permissions",
-        "Input validation",
-        "Secure result access",
-        "Signed links",
-        "Sensitive-data filtering",
-        "Request logging and monitoring",
-      ],
-      results: [
-        { metric: "Typical turnaround", before: "Days per search", after: "30–60 minutes" },
-        { metric: "Sources to check", before: "5 or more", after: "One sheet" },
-        { metric: "Verification", before: "Manual", after: "Automatic" },
-        { metric: "Run history", before: "None", after: "Complete" },
-      ],
-      audience: [
-        {
-          category: "Brokers and site selectors",
-          signals: ["Frequent site searches", "Multiple data sources", "Clear shortlist delivery"],
-          trigger: "New client mandates or urgent site searches",
-        },
-        {
-          category: "Multi-site brands",
-          signals: ["Repeat search criteria", "New market expansion", "Franchise growth"],
-          trigger: "Entering new markets or opening new locations",
-        },
-      ],
-      setup: {
-        title: "We build it around how your team works.",
-        intro: "Every deployment starts with a customised solution built to your criteria. We can then connect it to the CRM or platform you already run.",
-        weeks: [
-          { week: "Week 1", work: "Scope and criteria", output: "Approved inputs" },
-          { week: "Week 2", work: "Research and fallback setup", output: "Candidate discovery" },
-          { week: "Week 3", work: "Geocoding and scoring", output: "Scored shortlist" },
-          { week: "Week 4", work: "Excel delivery and pilot", output: "Pilot-ready workflow" },
-        ],
+      outputDescription: {
+        label: "Final Report",
+        desc: "An Excel shortlist of qualifying sites, with property details and scores against your criteria.",
       },
-      faq: [
-        { q: "What do we receive at the end?", a: "A clean Excel shortlist, scored against your criteria and ready for your team to review." },
-        { q: "How quickly does a shortlist arrive?", a: "The turnaround depends on the agreed sources, criteria and volume of candidate sites." },
-        { q: "Can it use our own data sources?", a: "Yes. Sources and criteria can be configured for the project." },
-        { q: "How long does setup take?", a: "The example plan below spans four weeks; timing depends on scope and integrations." },
-        { q: "Who checks the results before we act?", a: "Your team reviews each shortlist. Nothing is actioned automatically." },
+      nodes: [
+        { id: "request", label: "Your Request", color: "#377BBB" },
+        { id: "research", label: "Smart Research", color: "#00895E" },
+        { id: "validate", label: "Filter and Validate", color: "#BB7000" },
+        { id: "location", label: "Location Enrichment", color: "#BB7000" },
+        { id: "rules", label: "Apply Business Rules", color: "#BB7000" },
+        { id: "report", label: "Final Report", color: "#4B4DB6" },
       ],
-      cta: { title: "Ready to see it on your data?", button: "Book your demo", href: "/contact" },
-      notes: {
-        example: "Illustrative sample output, not a measured result.",
-        claims: "Draft figures, security controls and technology details from the supplied template; verify them against the deployment before publication.",
-        security: "Checklist only; confirm which controls are implemented before presenting them as deployed.",
-        results: "Illustrative targets, not verified project outcomes.",
-        setup: "Example four-week timeline; actual timing depends on scope and integrations.",
+      edges: [
+        ["request", "research"],
+        ["research", "validate"],
+        ["validate", "location"],
+        ["location", "rules"],
+        ["rules", "report"],
+      ],
+      layout: [
+        ["request"],
+        ["research"],
+        ["validate"],
+        ["location"],
+        ["rules"],
+        ["report"],
+      ],
+    },
+    audience: {
+      goodFit: [
+        "Large enterprises with international branches planning expansion into new markets.",
+        "Retail, hospitality and franchise groups evaluating multiple locations.",
+        "Real-estate teams that repeat searches across regions and data sources.",
+      ],
+      notFit: [
+        "A one-off, local property search with few candidates.",
+        "Teams without clear location, property or qualification criteria.",
+        "Buyers expecting guaranteed results or no human review.",
+      ],
+      cta: {
+        text: "Planning your next expansion?",
+        description: "Tell us about your target locations and site requirements.",
+        label: "Discuss your project",
+        href: "/contact",
       },
     },
     more_cases: [

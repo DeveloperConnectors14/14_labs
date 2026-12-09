@@ -70,6 +70,7 @@ For the more scientific papers (#5, #9, #10, #11), exact matches are rare. A **g
 |---|---|---|
 | Case study "AI Find Sites", cover | Aerial view of a suburb | Max Böttinger (Unsplash) |
 | Case study "AI Find Sites", card | Skyscrapers from below | Sean Pollock (Unsplash) |
+| Case study "Find Site Workflow", architecture | Interactive workflow node diagram | 14Labs |
 | Case study "AI Admission Counselor", cover | University campus | Zhanhui Li (Unsplash) |
 | Case study "AI Admission Counselor", card | Graduation cap | Dragos Blaga (Unsplash) |
 | Homepage "Our focus" | Microscope close-up | Yassine Khalfalli (Unsplash) |
@@ -122,6 +123,7 @@ Notes:
 - **Case-study images:**
   - Path: `public/media/cases/`.
   - In `src/data/data.js`, set `cover` (page banner) or `img` (homepage card) on the case study.
+  - The Find Site Workflow architecture uses the shared interactive diagram in `src/components/singleCase/SingleCasePipeline.jsx`.
 - **Credits:** add a comment next to the image entry, e.g. `// Photo: <author> (<site>)`.
 - **Verify:** run `npm run lint` and `npm run build`, then take screenshots at desktop (about 1709 px and 1366 px wide) and mobile (390 px), and look at them.
 - **Overall site decisions** (layout, colours, card style) are in `CLAUDE.md` at the repository root.

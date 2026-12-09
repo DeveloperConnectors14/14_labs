@@ -7,9 +7,9 @@ import { Box, Typography } from "@mui/material";
 // "meta-review" never split across lines. Only the displayed text changes.
 export const keepHyphenatedWords = (text) => text.replace(/-/g, "\u2011");
 
-export function SectionTitle({ children }) {
+export function SectionTitle({ children, sx }) {
   return (
-    <Typography variant="h4" component="h2" sx={{ color: "text.primary", mt: { xs: 5, md: 6 }, mb: 2 }}>
+    <Typography variant="h4" component="h2" sx={{ color: "text.primary", mt: { xs: 5, md: 6 }, mb: 2, ...sx }}>
       {children}
     </Typography>
   );
