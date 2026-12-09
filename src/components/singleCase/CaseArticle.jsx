@@ -1,6 +1,6 @@
 import { Box, Chip, Typography } from "@mui/material";
 import { SectionTitle, DetailsList, DashList } from "@/components/general/ArticleParts";
-import { SECTION_PX, SECTION_PY, TILE_RADIUS, SOFT_GRADIENT } from "@/theme/tokens";
+import { SECTION_PX, SECTION_PY, TILE_RADIUS, SOFT_GRADIENT, FONT_MONO } from "@/theme/tokens";
 
 const calloutSx = {
   mt: 3,
@@ -65,7 +65,29 @@ function CaseArticle({ data }) {
             {results.text && (
               <Typography variant="body1" color="text.primary" sx={{ mb: 2 }}>{results.text}</Typography>
             )}
-            <DetailsList rows={results.items.map((r) => [r.value, `${r.label}: ${r.desc}`])} />
+            {/* Pull-stats: a large numeral per result, with its label and detail beneath. */}
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", sm: `repeat(${Math.min(results.items.length, 3)}, 1fr)` },
+                gap: { xs: 3.5, sm: 4 },
+                mt: 3,
+              }}
+            >
+              {results.items.map((r) => (
+                <Box key={r.label}>
+                  <Typography component="p" sx={{ fontFamily: FONT_MONO, fontSize: { xs: 42, md: 52 }, lineHeight: 1.1, fontWeight: 600, color: "text.primary" }}>
+                    {r.value}
+                  </Typography>
+                  <Typography variant="caption" sx={{ display: "block", mt: 1, color: "secondary.main", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                    {r.label}
+                  </Typography>
+                  <Typography variant="body2" color="text.grey" sx={{ mt: 0.5 }}>
+                    {r.desc}
+                  </Typography>
+                </Box>
+              ))}
+            </Box>
           </>
         )}
 
