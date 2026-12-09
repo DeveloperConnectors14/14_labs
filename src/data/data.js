@@ -90,6 +90,8 @@ export const researchAreas = [
     title: "Energy",
     desc: "Solar irradiance and PV power forecasting, and catalysts for hydrogen generation.",
     topics: ["energy"],
+    img: "hero/energy-city-grid.webp",
+    imgAlt: "City street grid glowing at night, seen from above",
     // Future directions (not past work), shown as "Open to collaboration on".
     // Drafted by Claude from the team's methods; researchers to confirm.
     directions: [
@@ -103,6 +105,8 @@ export const researchAreas = [
     title: "Materials",
     desc: "Explainable ML for metal 3D printing and sintering, and AI for microscopy images.",
     topics: ["materials"],
+    img: "focus-microscope.webp",
+    imgAlt: "Close-up of a microscope objective lens",
     directions: [
       "ML-guided process parameter optimisation for 3D printing",
       "Defect detection in metal parts with computer vision",
@@ -114,6 +118,8 @@ export const researchAreas = [
     title: "Environment",
     desc: "Air-quality prediction for sustainable cities and vision-based fire safety.",
     topics: ["environment"],
+    img: "research/air-quality-urban-planning-hero-2.webp",
+    imgAlt: "City air and urban landscape",
     directions: [
       "Air-quality and emissions monitoring from sensor networks",
       "Early wildfire and smoke detection",
@@ -125,6 +131,8 @@ export const researchAreas = [
     title: "Agriculture",
     desc: "Nanoparticle formulations of abamectin, a widely used crop-protection agent. Our newest research area.",
     topics: ["agriculture"],
+    img: "hero/agriculture.webp",
+    imgAlt: "Crop field",
     directions: [
       "Crop yield forecasting from satellite and weather data",
       "Plant disease detection from leaf images",
