@@ -74,15 +74,17 @@ function HighlightRow({ highlight, onNavigate }) {
           {highlight.label}
         </Typography>
       </Box>
-      <Box
-        component={Link}
-        href={highlight.all.href}
-        onClick={onNavigate}
-        sx={{ ...smallLinkSx, color: "text.primary", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 0.5, "&:hover, &:focus-visible": { color: "secondary.main" } }}
-      >
-        {highlight.all.label}
-        <ArrowForward sx={{ fontSize: 14 }} />
-      </Box>
+      {highlight.all && (
+        <Box
+          component={Link}
+          href={highlight.all.href}
+          onClick={onNavigate}
+          sx={{ ...smallLinkSx, color: "text.primary", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 0.5, "&:hover, &:focus-visible": { color: "secondary.main" } }}
+        >
+          {highlight.all.label}
+          <ArrowForward sx={{ fontSize: 14 }} />
+        </Box>
+      )}
     </Box>
   );
 }

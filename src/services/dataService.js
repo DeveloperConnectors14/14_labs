@@ -131,6 +131,8 @@ const latestPapers = publications
   .sort((a, b) => b.published.localeCompare(a.published))
   .slice(0, 3);
 
+const latestPublishedIssue = newsletterIssues.filter((issue) => !issue.draft).sort(byDateDesc)[0];
+
 const navMenus = {
   research: {
     columns: [
@@ -143,13 +145,16 @@ const navMenus = {
         links: latestPapers.map((p) => ({ label: p.shortTitle, meta: formatPublishedDate(p.published), href: `/research/${p.id}` })),
       },
     ],
-    // Latest research-letter issue, shown as a row under the columns.
-    highlight: visibleIssues[0] && {
-      eyebrow: `${newsletter.name} · ${formatIssueNumber(visibleIssues[0])}`,
-      label: visibleIssues[0].title,
-      href: `/newsletter/${visibleIssues[0].id}`,
-      all: { label: "All issues", href: "/newsletter" },
-    },
+    // Row under the columns: the latest published research-letter issue, or
+    // "Coming soon" until the first one is published (drafts never count).
+    highlight: latestPublishedIssue
+      ? {
+          eyebrow: `${newsletter.name} · ${formatIssueNumber(latestPublishedIssue)}`,
+          label: latestPublishedIssue.title,
+          href: `/newsletter/${latestPublishedIssue.id}`,
+          all: { label: "All issues", href: "/newsletter" },
+        }
+      : { eyebrow: newsletter.name, label: "Coming soon", href: "/newsletter" },
     footer: { label: "All research", href: "/#research" },
   },
 };
