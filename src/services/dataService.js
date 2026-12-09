@@ -92,8 +92,10 @@ const visibleIssues = newsletterIssues.filter((issue) => showDrafts || !issue.dr
 export const getNewsletter = () => newsletter;
 export const getNewsletterIssues = () => visibleIssues;
 export const getNewsletterIssue = (id) => visibleIssues.find((issue) => issue.id === id);
-// The newsletter pages, links and signup boxes only appear once an issue is published.
-export const hasNewsletter = () => visibleIssues.length > 0;
+// True once an issue is published (not a draft). Until then the site shows "Coming soon"
+// in the footer and on /newsletter, and the signup boxes and nav row stay hidden.
+// Drafts stay reachable by URL in `npm run dev`.
+export const hasNewsletter = () => newsletterIssues.some((issue) => !issue.draft);
 // Used by the send endpoint: drafts included, so they can be test-sent.
 export const getNewsletterIssueForSending = (id) => newsletterIssues.find((issue) => issue.id === id);
 
@@ -111,13 +113,16 @@ export const getReadingMinutes = (issue) => {
   return Math.max(1, Math.ceil(text.split(/\s+/).length / 220));
 };
 
-// Footer columns, with "Newsletter" added to Research once an issue is published.
+// Footer columns: "Newsletter" is added to Research once an issue is published;
+// before that, a "Research letter" link marked "Coming soon".
 export const getFooterColumns = () =>
-  footerColumns.map((column) =>
-    column.title === "Research" && hasNewsletter()
-      ? { ...column, links: [...column.links, { label: "Newsletter", path: "/newsletter" }] }
-      : column
-  );
+  footerColumns.map((column) => {
+    if (column.title !== "Research") return column;
+    const link = hasNewsletter()
+      ? { label: "Newsletter", path: "/newsletter" }
+      : { label: "Research letter", path: "/newsletter", soon: true };
+    return { ...column, links: [...column.links, link] };
+  });
 
 // Hover-panel contents for the navbar (see `menu` in navItems). Built from the
 // existing data, so new papers and case studies appear automatically.

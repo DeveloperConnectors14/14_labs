@@ -8,7 +8,7 @@ import XIcon from "@mui/icons-material/X";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
 import { getContactInfo, getFooterColumns, getSocialLinks, hasNewsletter } from "@/services/dataService";
-import { SECTION_PX } from "@/theme/tokens";
+import { FONT_MONO, SECTION_PX } from "@/theme/tokens";
 
 const contactInfo = getContactInfo();
 const { street, city, country } = contactInfo.registeredAddress;
@@ -59,6 +59,11 @@ function Footer() {
                             {column.links.map((link) => (
                                 <Typography key={link.path} variant="body2" component={Link} href={link.path} sx={linkSx}>
                                     {link.label}
+                                    {link.soon && (
+                                        <Box component="span" sx={{ display: "block", width: "fit-content", mt: 0.75, px: 1, py: "2px", border: 1, borderColor: "secondary.main", borderRadius: 999, fontFamily: FONT_MONO, fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                                            Coming soon
+                                        </Box>
+                                    )}
                                 </Typography>
                             ))}
                         </Box>

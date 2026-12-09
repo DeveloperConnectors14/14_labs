@@ -4,7 +4,8 @@ import GradientHero from "@/components/general/GradientHero";
 import CallSection from "@/components/general/CallSection";
 import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
 import { FeaturedIssue, IssueCard, ListHeading } from "@/components/newsletter/IssueCards";
-import { getNewsletter, getNewsletterIssues } from "@/services/dataService";
+import ComingSoon from "@/components/newsletter/ComingSoon";
+import { getNewsletter, getNewsletterIssues, hasNewsletter } from "@/services/dataService";
 import { SECTION_PX } from "@/theme/tokens";
 
 const newsletter = getNewsletter();
@@ -19,8 +20,9 @@ const sectionSx = { px: SECTION_PX, py: { xs: 4, md: 6 } };
 const wrapSx = { maxWidth: 1296, mx: "auto" };
 
 function NewsletterPage() {
+  // Until the first issue is published, show the "coming soon" page.
+  if (!hasNewsletter()) return <ComingSoon />;
   const issues = getNewsletterIssues();
-  // Hidden until the first issue is published.
   if (issues.length === 0) notFound();
   const [latest] = issues;
 
