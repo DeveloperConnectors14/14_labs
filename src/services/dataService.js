@@ -15,6 +15,7 @@ import {
   values,
 } from "@/data/data";
 import { publications } from "@/data/publications";
+import { newsletter, newsletterIssues } from "@/data/newsletter";
 
 // Research figures are derived from the publication list so they can't drift
 // out of sync with the papers shown on the site.
@@ -40,7 +41,6 @@ export const getHeroSlides = () => heroSlides;
 export const getCollaborators = () => collaborators;
 export const getContactInfo = () => contactInfo;
 export const getSocialLinks = () => socialLinks;
-export const getFooterColumns = () => footerColumns;
 
 export const getPublication = (id) => publications.find((p) => p.id === id);
 
@@ -74,7 +74,55 @@ export const formatCitation = (paper) => {
 
 // Pages whose top is the dark full-width gradient header; the navbar is
 // transparent over them.
-export const hasDarkHero = (pathname) => pathname === "/" || pathname.startsWith("/research/");
+// (Newsletter list and issue pages, but not its confirm/unsubscribe pages.)
+const NEWSLETTER_STATUS_PAGES = ["/newsletter/confirm", "/newsletter/unsubscribe"];
+export const hasDarkHero = (pathname) =>
+  pathname === "/" ||
+  pathname.startsWith("/research/") ||
+  pathname === "/newsletter" ||
+  (pathname.startsWith("/newsletter/") && !NEWSLETTER_STATUS_PAGES.includes(pathname));
+
+// ---- Research letter (newsletter) ----
+
+// Drafts show only in local development (`npm run dev`), never in a production build.
+const showDrafts = process.env.NODE_ENV === "development";
+const byDateDesc = (a, b) => b.date.localeCompare(a.date);
+const visibleIssues = newsletterIssues.filter((issue) => showDrafts || !issue.draft).sort(byDateDesc);
+
+export const getNewsletter = () => newsletter;
+export const getNewsletterIssues = () => visibleIssues;
+export const getNewsletterIssue = (id) => visibleIssues.find((issue) => issue.id === id);
+// True once an issue is published (not a draft). Until then the site shows "Coming soon"
+// in the footer and on /newsletter, and the signup boxes and nav row stay hidden.
+// Drafts stay reachable by URL in `npm run dev`.
+export const hasNewsletter = () => newsletterIssues.some((issue) => !issue.draft);
+// Used by the send endpoint: drafts included, so they can be test-sent.
+export const getNewsletterIssueForSending = (id) => newsletterIssues.find((issue) => issue.id === id);
+
+export const formatIssueNumber = (issue) => `Issue ${String(issue.number).padStart(2, "0")}`;
+
+// Neighbours in date order: `older` is the previous issue, `newer` the next one.
+export const getAdjacentIssues = (id) => {
+  const i = visibleIssues.findIndex((issue) => issue.id === id);
+  return { newer: visibleIssues[i - 1], older: visibleIssues[i + 1] };
+};
+
+// About 220 words a minute, rounded up, at least 1.
+export const getReadingMinutes = (issue) => {
+  const text = [issue.summary, ...issue.sections.flatMap((s) => [s.heading, ...s.paragraphs]), ...(issue.keyPoints ?? [])].join(" ");
+  return Math.max(1, Math.ceil(text.split(/\s+/).length / 220));
+};
+
+// Footer columns: "Newsletter" is added to Research once an issue is published;
+// before that, a "Research letter" link marked "Coming soon".
+export const getFooterColumns = () =>
+  footerColumns.map((column) => {
+    if (column.title !== "Research") return column;
+    const link = hasNewsletter()
+      ? { label: "Newsletter", path: "/newsletter" }
+      : { label: "Research letter", path: "/newsletter", soon: true };
+    return { ...column, links: [...column.links, link] };
+  });
 
 // Hover-panel contents for the navbar (see `menu` in navItems). Built from the
 // existing data, so new papers and case studies appear automatically.
@@ -82,6 +130,8 @@ const latestPapers = publications
   .filter((p) => p.status === "published" && p.published)
   .sort((a, b) => b.published.localeCompare(a.published))
   .slice(0, 3);
+
+const latestPublishedIssue = newsletterIssues.filter((issue) => !issue.draft).sort(byDateDesc)[0];
 
 const navMenus = {
   research: {
@@ -95,6 +145,16 @@ const navMenus = {
         links: latestPapers.map((p) => ({ label: p.shortTitle, meta: formatPublishedDate(p.published), href: `/research/${p.id}` })),
       },
     ],
+    // Row under the columns: the latest published research-letter issue, or
+    // "Coming soon" until the first one is published (drafts never count).
+    highlight: latestPublishedIssue
+      ? {
+          eyebrow: `${newsletter.name} · ${formatIssueNumber(latestPublishedIssue)}`,
+          label: latestPublishedIssue.title,
+          href: `/newsletter/${latestPublishedIssue.id}`,
+          all: { label: "All issues", href: "/newsletter" },
+        }
+      : { eyebrow: newsletter.name, label: "Coming soon", href: "/newsletter" },
     footer: { label: "All research", href: "/#research" },
   },
 };

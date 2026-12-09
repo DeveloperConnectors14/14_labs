@@ -1,6 +1,6 @@
 import { Box, Chip, Typography } from "@mui/material";
 import { SectionTitle, DetailsList, DashList } from "@/components/general/ArticleParts";
-import { SECTION_PX, SECTION_PY, TILE_RADIUS, SOFT_GRADIENT } from "@/theme/tokens";
+import { ARTICLE_WIDTH, SECTION_PX, SECTION_PY, TILE_RADIUS, SOFT_GRADIENT } from "@/theme/tokens";
 
 const calloutSx = {
   mt: 3,
@@ -17,7 +17,7 @@ function CaseArticle({ data }) {
 
   return (
     <Box component="article" sx={{ px: SECTION_PX, py: SECTION_PY }}>
-      <Box sx={{ maxWidth: 800, mx: "auto" }}>
+      <Box sx={{ maxWidth: ARTICLE_WIDTH, mx: "auto" }}>
         {/* The subtitle is shown as the lead in CaseHeader, so the article starts here. */}
         <SectionTitle>Project</SectionTitle>
         <DetailsList rows={hero.stats.map((stat) => [stat.label, stat.value])} />
