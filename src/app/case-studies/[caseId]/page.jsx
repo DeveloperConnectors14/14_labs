@@ -1,6 +1,7 @@
 "use client";
 
 import { notFound } from "next/navigation";
+import { Box } from "@mui/material";
 import CallSection from "@/components/general/CallSection";
 import CaseHeader from "@/components/singleCase/CaseHeader";
 import CaseArticle from "@/components/singleCase/CaseArticle";
@@ -15,6 +16,7 @@ import SingleCaseResults from "@/components/singleCase/SingleCaseResults";
 import SingleKeyFeatures from "@/components/singleCase/SingleKeyFeatures";
 import SingleTopFeatures from "@/components/singleCase/SingleTopFeatures";
 import TechnologyStack from "@/components/singleCase/TechnologyStack";
+import FindSiteWorkflow from "@/components/singleCase/FindSiteWorkflow";
 import React from "react";
 import { getCaseDetails } from "@/services/dataService";
 
@@ -25,6 +27,23 @@ function SingleCasePage({ params }) {
   const searchParams = React.use(params);
   const data = caseDetails.find(item => item.caseId === searchParams.caseId);
   if (!data) return notFound();
+
+  if (data.layout === "workflow-template") {
+    return (
+      <>
+        <FindSiteWorkflow data={data.template} />
+        <Box
+          sx={(theme) => ({
+            backgroundColor: "color-mix(in srgb, var(--mui-palette-background-default) 96%, black)",
+            ...theme.applyStyles("dark", { backgroundColor: theme.vars.palette.background.default }),
+          })}
+        >
+          <MoreCaseStudies moreCases={data.more_cases} />
+        </Box>
+        <CallSection contact={true} />
+      </>
+    );
+  }
 
   // Trial: the article layout from the research paper pages. The pipeline
   // diagram is kept as the one visual section.
