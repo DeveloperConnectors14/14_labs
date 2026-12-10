@@ -5,7 +5,7 @@ Short status for the next check-in. Full project rules are in CLAUDE.md.
 ## Where we are (2026-12-10)
 - `feature/newsletter` (PR #15) and `feature/focus-images` (PR #18) are merged into `staging`; both branches deleted (local and GitHub).
 - Branch `feature/research-letter-issue-1` (from `staging`) now holds both features:
-  - **Research letter issue 1** "China wheat" (`id: china-wheat-2026`, by "the Research Team", dated 2026-12-10), from `D:\Projects\Agriculture-Researchletter\Newsletter\2026-12-china-wheat-issue1-v2.md`. Block format for issues (`src/lib/richText.js`; web `IssueBlocks.jsx`, email `newsletterEmail.js`). Figures in `public/media/newsletter/issue-01/` (PNG/JPG). consensus.app links replaced by Crossref DOIs; weekly wording; sample issue removed.
+  - **Newsletter issue 1** "China wheat" (`id: china-wheat-2026`, by "the Research Team", dated 2026-12-10), from `D:\Projects\Agriculture-Researchletter\Newsletter\2026-12-china-wheat-issue1-v2.md`. Block format for issues (`src/lib/richText.js`; web `IssueBlocks.jsx`, email `newsletterEmail.js`). Figures in `public/media/newsletter/issue-01/` (PNG/JPG). consensus.app links replaced by Crossref DOIs; weekly wording; sample issue removed.
   - **Research team** (merged in from `feature/research-team`): homepage section after "Our focus" (`/#team`, compact one-row layout, order Faisal, Mehmood, Ilyas; portfolio/LinkedIn links), "Research team →" in the Research menu, issue bylines link to `/#team`. Mockup: `design/research-team-mockup.html`.
 - Issue 1 cover: Darla Hueske, Unsplash (wheat harvest, North Dakota; `cover-wheat-harvest.jpg`). A Wuxi "wheat" photo was rejected: it shows rice.
 - Waiting on: Ilyas's role/degree confirmation.
@@ -38,6 +38,6 @@ Short status for the next check-in. Full project rules are in CLAUDE.md.
 ## Decisions
 - Branches (from 2026-11-24): `main` = live, `staging` = preview. New work: branch `feature/…`, `fix/…` or `docs/…` off `staging`, PR into `staging`, then PR `staging` → `main`.
 - 2026-12-03: No dead-code/unused-file cleanup (it makes no visible difference). Don't suggest it again; the user will ask if they want it.
-- 2026-12-03: Newsletter: agriculture first, developer adds issues, sending by hand first (automatic later), name "Research letter".
+- 2026-12-03: Newsletter: agriculture first, developer adds issues, sending by hand first (automatic later), name "Research letter" (renamed to "Newsletter" on 2026-12-10).
 - 2026-12-03: Issue page and paper page headers line up with the text column; the `/newsletter` list page header keeps its own padding.
 - Cloudflare Pages check always fails; ignore it. Vercel is the check that matters.

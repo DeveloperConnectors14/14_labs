@@ -1,17 +1,17 @@
-// The research letter: a weekly email newsletter whose issues also appear on
+// The newsletter: a weekly email newsletter whose issues also appear on
 // the website (/newsletter). A developer adds each issue here; the same entry
 // builds the web page and the email, so the two never differ.
 // Read only through src/services/dataService.js.
 
 export const newsletter = {
-  name: "Research letter",
+  name: "Newsletter",
   topic: "Agriculture",
   description:
     "A short weekly letter on agriculture research: what new studies and official data show, what is still missing, and what it means in the field.",
   heroImg: "hero/agriculture.webp",
   signup: {
     eyebrow: "Weekly · Free",
-    title: "Get the research letter in your inbox",
+    title: "Get the newsletter in your inbox",
     text: "One email a week. No other emails, and you can unsubscribe at any time.",
     consent: "We only use your email to send the newsletter. We'll ask you to confirm first.",
   },

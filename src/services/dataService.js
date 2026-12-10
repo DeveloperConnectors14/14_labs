@@ -85,7 +85,7 @@ export const hasDarkHero = (pathname) =>
   pathname === "/newsletter" ||
   (pathname.startsWith("/newsletter/") && !NEWSLETTER_STATUS_PAGES.includes(pathname));
 
-// ---- Research letter (newsletter) ----
+// ---- Newsletter ----
 
 // Drafts show only in local development (`npm run dev`), never in a production build.
 const showDrafts = process.env.NODE_ENV === "development";
@@ -121,13 +121,13 @@ export const getReadingMinutes = (issue) => {
 };
 
 // Footer columns: "Newsletter" is added to Research once an issue is published;
-// before that, a "Research letter" link marked "Coming soon".
+// before that, the same link marked "Coming soon".
 export const getFooterColumns = () =>
   footerColumns.map((column) => {
     if (column.title !== "Research") return column;
     const link = hasNewsletter()
       ? { label: "Newsletter", path: "/newsletter" }
-      : { label: "Research letter", path: "/newsletter", soon: true };
+      : { label: "Newsletter", path: "/newsletter", soon: true };
     return { ...column, links: [...column.links, link] };
   });
 

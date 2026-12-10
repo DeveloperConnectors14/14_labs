@@ -29,7 +29,7 @@ function NewsletterPage() {
   return (
     <>
       <GradientHero
-        caption={`Newsletter · ${newsletter.topic}`}
+        caption={`Weekly · ${newsletter.topic}`}
         title={newsletter.name}
         subtitle={newsletter.description}
         image={`/media/${newsletter.heroImg}`}

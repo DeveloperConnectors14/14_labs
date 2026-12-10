@@ -21,7 +21,7 @@ function ComingSoon() {
       <GradientHero
         alignToArticle
         caption={newsletter.name}
-        title="Our research letter is coming soon"
+        title="Our newsletter is coming soon"
         image={`/media/${newsletter.heroImg}`}
       />
 

@@ -668,7 +668,7 @@ export const otherTeamAuthors = ["Muhammad Baqir"];
 export const teamSection = {
   title: "Research",
   highlight: "team",
-  intro: "The people behind our papers and the weekly research letter, based in Lahore.",
+  intro: "The people behind our papers and the weekly newsletter, based in Lahore.",
 };
 
 export const team = [
