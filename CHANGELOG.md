@@ -23,4 +23,4 @@ User-visible changes to the 14Labs website.
 - The sample newsletter issue.
 
 ### Changed
-- On paper and newsletter-issue pages, the caption and title in the header now line up with the text column below.
+- On paper and newsletter-issue pages, the caption and title in the header now sit in the same centred column as the text below, with equal space on both sides. The title is 2px smaller and its lines fill the column.
