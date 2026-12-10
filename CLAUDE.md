@@ -29,7 +29,7 @@ Other standing rules:
 - Logo far left, links right beside it: **Research · Services · Case studies · About us**. There's no Contact link. Research, Services and Case studies are homepage sections (`/#research`, `/#services`, `/#case-studies`); only About us is a separate page.
 - Right-hand button: **"Let's connect"** (→ `/contact`), 15px text. Links are also 15px (IBM Plex Mono, weight 500, capitals).
 - **Height: 64px on phones/tablets, 72px from laptops up** (was 80–104px; changed 2026-10-26). Set once as `NAV_HEIGHT` in `tokens.js`; the bar, its spacer, the mobile menu and the `/#anchor` scroll offset (`NAV_SCROLL_MARGIN`) all use it, so change it only there.
-- **Research hover panel (2026-10-26):** hovering **Research** (150 ms delay; 200 ms grace when leaving) opens a small panel: *Focus areas* (the 4 areas with icons, linking to `/#focus-<topic>`, which opens and scrolls to that row in "Our focus") and *Latest papers* (the 3 most recently published, with dates), plus "All research →" (`/#research`). Built from data by `getNavMenus()` in `dataService.js` (`menu` key on the nav item); components in `src/components/common/NavMenu.jsx`. The label stays a link; a small arrow beside it opens the panel by click or keyboard, Escape closes it. The bar turns solid while the panel is open. On phones, Research has an expand arrow in the menu showing the same links. **Only Research has a panel** (a Case studies panel was built and removed at the user's request; Services and About have no sub-pages).
+- **Research hover panel (2026-10-26):** hovering **Research** (150 ms delay; 200 ms grace when leaving) opens a small panel: *Focus areas* (the 4 areas with icons, linking to `/#focus-<topic>`, which opens and scrolls to that row in "Our focus") and *Latest papers* (the 3 most recently published, with dates), plus "All research →" (`/#research`) and "Research team →" (`/#team`). Built from data by `getNavMenus()` in `dataService.js` (`menu` key on the nav item); components in `src/components/common/NavMenu.jsx`. The label stays a link; a small arrow beside it opens the panel by click or keyboard, Escape closes it. The bar turns solid while the panel is open. On phones, Research has an expand arrow in the menu showing the same links. **Only Research has a panel** (a Case studies panel was built and removed at the user's request; Services and About have no sub-pages).
 - **Side margins = page margins** (`SECTION_PX`: 16px phones, 32px desktop; toolbar `disableGutters`). The logo has no button padding and the phone menu icon is pulled into its padding (`mr: -1`), so the logo and the right-hand button/icon line up exactly with the content below.
 - On `/` and `/research/*` the bar is transparent over the dark hero (white links, an **all-white** `logo-white.svg`) and turns solid white, with the colour logo, on scroll or when the mobile menu opens. Other pages use the solid white bar.
 
@@ -49,7 +49,7 @@ Other standing rules:
   - Never phrase these as partners or "worked with". They are co-authors' affiliations.
 
 ### Homepage order (`src/app/page.jsx`)
-Hero → Research carousel → Our focus (research areas) → Services → Case studies → contact call to action. (The short mid-page call-to-action box was removed as repetitive.)
+Hero → Research carousel → Our focus (research areas) → Research team (`/#team`) → Services → Case studies → contact call to action. (The short mid-page call-to-action box was removed as repetitive.)
 
 Removed from the homepage: pricing, "Challenges we can overcome", research output/impact stats, "What sets us apart", tech stack, testimonials, trusted brands, and the research team (moved to About).
 
@@ -134,6 +134,7 @@ Layout (polished 2026-10-26): mission and values share one two-column layout ("O
 The research stats and the Research team section were removed at the user's request ("for now"); `ResearchTeam.jsx`, the `team` data and photos are kept so the team can be restored with one line.
 
 ### Research team (`team` in `data.js`)
+- **Homepage section (2026-12-10):** `src/components/home/TeamSection.jsx`, after "Our focus", anchor `/#team` (chosen over the About page because few visitors go there). Heading/intro from `teamSection` in `data.js`; cards in `team` order (Mehmood, Faisal, Ilyas): photo, name, role, `education`, and only Scholar/LinkedIn links. Phones show compact rows. Research letter bylines link to `/#team`. Design mockup: `design/research-team-mockup.html`.
 - Faisal Ali, Mehmood Ul Haq and Muhammad Ilyas. Photos come from the research doc's Drive links.
 - Ilyas's role and bio were drafted from his portfolio and need confirming.
 - `aliases` and `otherTeamAuthors` (Muhammad Baqir) control the bold names in author lists.

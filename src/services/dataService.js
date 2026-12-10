@@ -12,6 +12,7 @@ import {
   services,
   socialLinks,
   team,
+  teamSection,
   values,
 } from "@/data/data";
 import { publications } from "@/data/publications";
@@ -37,6 +38,7 @@ export const getValues = () => values;
 export const getPublications = () => publications;
 export const getResearchAreas = () => researchAreas;
 export const getTeam = () => team;
+export const getTeamSection = () => teamSection;
 export const getHeroSlides = () => heroSlides;
 export const getCollaborators = () => collaborators;
 export const getContactInfo = () => contactInfo;
@@ -155,7 +157,10 @@ const navMenus = {
           all: { label: "All issues", href: "/newsletter" },
         }
       : { eyebrow: newsletter.name, label: "Coming soon", href: "/newsletter" },
-    footer: { label: "All research", href: "/#research" },
+    footer: [
+      { label: "All research", href: "/#research" },
+      { label: "Research team", href: "/#team" },
+    ],
   },
 };
 

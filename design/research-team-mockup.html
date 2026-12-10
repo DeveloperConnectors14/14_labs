@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14Labs – Research team mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Site tokens (src/theme/tokens.js, src/contexts/ThemeContext.jsx) */
+  :root {
+    --navy: #0A3B60; --teal: #00D3B1; --bg: #FAFAFA; --paper: #FFFFFF;
+    --text: #0A3B60; --grey: #808080; --divider: #e4e5eb; --chip: #e2f2f1; --photo: #e9eef2;
+    --soft: linear-gradient(90deg, #e3f5f2, #e3edf0, #e6e4ed, #e4e5ec);
+    --sans: 'Instrument Sans', sans-serif; --mono: 'IBM Plex Mono', monospace;
+    --px: 32px; --card: 20px; --tile: 12px; --pill: 60px;
+  }
+  /* Dark mode palette (opt-in on the site) */
+  .dark {
+    --bg: #071521; --paper: #0D2131; --text: #E6EDF3; --grey: #93A4B3; --divider: #1c3446; --chip: #12303a; --photo: #13293a;
+    --soft: linear-gradient(90deg, #0a2629, #0b2230, #101d31, #111b2c);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); color: var(--navy); background: #d9dde3; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* Mockup chrome (not part of the design) */
+  .doc { max-width: 1440px; margin: 0 auto; padding: 40px 24px 80px; }
+  .doc-head { background: #fff; border-radius: 12px; padding: 28px 32px; margin-bottom: 40px; }
+  .doc-head h1 { margin: 0 0 8px; font-size: 26px; }
+  .doc-head p { margin: 4px 0; color: #444; font-size: 15px; line-height: 1.5; }
+  .doc-head ul { margin: 12px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.8; color: #444; }
+  .label { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #333; margin: 56px 0 6px; }
+  .note { font-size: 14px; color: #555; margin: 0 0 14px; max-width: 900px; line-height: 1.5; }
+  .frame { background: var(--bg); color: var(--text); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+  .frame-bar { height: 30px; background: #eceef1; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: #c9ccd1; }
+  .frame-bar span { margin-left: 12px; font-size: 12px; color: #777; font-family: var(--mono); }
+  .new { display: inline-block; font-family: var(--mono); font-size: 11px; background: #fff3c4; color: #6b5300; padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+  .outline-new { outline: 2px dashed #f0b400; outline-offset: 6px; border-radius: 4px; }
+  .context { opacity: .55; }
+
+  /* Typography (theme) */
+  .h2 { font-weight: 600; font-size: 48px; line-height: 1.2; margin: 0; }
+  .teal { color: var(--teal); }
+  .caption { font-family: var(--mono); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Navbar */
+  .nav { height: 72px; display: flex; align-items: center; padding: 0 var(--px); background: var(--paper); border-bottom: 1px solid var(--divider); position: relative; }
+  .nav .logo { height: 26px; }
+  .nav-links { display: flex; gap: 40px; margin-left: 64px; font-family: var(--mono); font-weight: 500; font-size: 15px; text-transform: uppercase; }
+  .nav-links .active { color: var(--teal); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 24px; }
+  .btn-teal { display: inline-flex; align-items: center; font-family: var(--mono); font-weight: 600; font-size: 15px; text-transform: uppercase; border-radius: var(--pill); padding: 10px 20px; background: var(--teal); color: var(--navy); }
+  .moon { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset -5px -2px 0 0 var(--navy); transform: rotate(-30deg); }
+
+  /* Research dropdown */
+  .menu { position: absolute; top: 80px; left: 168px; width: 578px; background: var(--paper); border-radius: var(--tile); box-shadow: 0 12px 40px rgba(10,59,96,.16); padding: 24px; z-index: 3; }
+  .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .menu-head { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); margin-bottom: 16px; }
+  .menu-item { display: flex; align-items: center; gap: 12px; font-size: 16px; margin-bottom: 18px; }
+  .menu-item .ic { width: 16px; height: 16px; border-radius: 4px; background: var(--teal); opacity: .9; }
+  .paper-t { font-size: 16px; }
+  .paper-d { font-family: var(--mono); font-size: 13px; color: var(--grey); margin: 2px 0 14px; }
+  .letter { display: flex; align-items: center; gap: 16px; background: var(--soft); border-radius: var(--tile); padding: 14px 16px; margin-top: 8px; }
+  .letter .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+  .letter .t { font-weight: 600; font-size: 16px; line-height: 1.4; }
+  .letter .all { margin-left: auto; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .menu-foot { display: flex; gap: 40px; border-top: 1px solid var(--divider); margin-top: 20px; padding-top: 16px; font-family: var(--mono); font-weight: 500; font-size: 14px; text-transform: uppercase; }
+
+  /* Our focus (context) */
+  .section { padding: 48px var(--px); }
+  .focus-rows { margin-left: auto; width: 57%; }
+  .focus-row { display: flex; align-items: center; gap: 24px; padding: 20px 0; border-top: 1px solid var(--divider); }
+  .focus-row:last-child { border-bottom: 1px solid var(--divider); }
+  .focus-row .circle { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--divider); background: var(--paper); }
+  .focus-row .num { font-family: var(--mono); font-size: 14px; color: var(--grey); }
+  .focus-row .name { font-weight: 600; font-size: 24px; }
+  .focus-row .plus { margin-left: auto; color: var(--teal); font-size: 24px; }
+
+  /* ===== New: Research team section ===== */
+  .team { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: start; }
+  .team-intro { font-size: 18px; line-height: 1.55; margin: 16px 0 0; max-width: 420px; }
+  .team-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .member .photo { aspect-ratio: 4 / 5; border-radius: var(--card); overflow: hidden; background: var(--photo); }
+  .member .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .member h3 { font-weight: 600; font-size: 22px; margin: 18px 0 6px; }
+  .member .role { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .member .edu { font-size: 15px; color: var(--grey); margin-top: 6px; line-height: 1.45; }
+  .member .links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
+  .member .links a { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 3px; }
+
+  /* Phone layout */
+  .phone { width: 390px; }
+  .phone .section { padding: 32px 16px; }
+  .phone .team { grid-template-columns: 1fr; gap: 24px; }
+  .phone .h2 { font-size: 30px; }
+  .phone .team-intro { font-size: 16px; }
+  .phone .team-cards { grid-template-columns: 1fr; gap: 24px; }
+  .phone .member { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: start; }
+  .phone .member .photo { border-radius: var(--tile); }
+  .phone .member h3 { font-size: 20px; margin-top: 2px; }
+  .phone .nav { height: 64px; padding: 0 16px; }
+
+  /* Services (context) */
+  .services { background: var(--soft); padding: 48px var(--px); display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
+  .svc-card { background: var(--paper); border-radius: var(--card); padding: 24px; }
+  .svc-card .n { font-family: var(--mono); font-size: 14px; color: var(--grey); padding-bottom: 10px; border-bottom: 1px solid var(--divider); }
+  .svc-card h4 { margin: 16px 0 0; font-size: 26px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="doc-head">
+    <h1>Research team: homepage section + Research menu link</h1>
+    <p>Mockup only, not code. Colours, fonts, radii and spacing are copied from the site's theme. New parts are marked <span class="new">NEW</span>; surrounding sections are faded for context.</p>
+    <ul>
+      <li><b>Homepage:</b> new section between "Our focus" and "Our services", anchor <code>/#team</code>. Same two-column layout as the sections around it.</li>
+      <li><b>Research menu:</b> one extra link, "Research team →", next to "All research →". Same link in the phone menu.</li>
+      <li><b>Research letter:</b> the byline "By the Research Team" links to <code>/#team</code>.</li>
+      <li>Data comes from the existing <code>team</code> list in <code>data.js</code> (names, roles, degrees, photos, links). Order: Mehmood, Faisal, Ilyas.</li>
+      <li>Open: Ilyas's role and degree need confirming; he has no Scholar or LinkedIn link yet, so his card shows none.</li>
+    </ul>
+  </div>
+
+  <!-- 1. Desktop homepage -->
+  <div class="label">1 · Homepage, desktop (1366px) <span class="new">NEW section</span></div>
+  <p class="note">Visitors scroll from the research papers and research areas straight to the people behind them.</p>
+  <div class="frame" style="width:1366px;">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co/#team</span></div>
+
+    <div class="section context">
+      <div class="focus-rows">
+        <div class="focus-row"><span class="circle"></span><div><div class="num">03</div><div class="name">Environment</div></div><span class="plus">+</span></div>
+        <div class="focus-row"><span class="circle"></span><div><div class="num">04</div><div class="name">Agriculture</div></div><span class="plus">+</span></div>
+      </div>
+    </div>
+
+    <section class="section outline-new" id="team" style="margin:24px 8px;">
+      <div class="team">
+        <div>
+          <h2 class="h2">Research <span class="teal">team</span></h2>
+          <p class="team-intro">The people behind our papers and the weekly research letter, based in Lahore.</p>
+        </div>
+        <div class="team-cards">
+          <article class="member">
+            <div class="photo"><img src="../public/media/team/mehmood-ul-haq-2026.webp" alt=""></div>
+            <div>
+              <h3>Mehmood Ul Haq</h3>
+              <div class="role">AI/ML Researcher</div>
+              <div class="edu">MS Data Science, UET Lahore</div>
+              <div class="links"><a href="#">Google Scholar ↗</a><a href="#">LinkedIn ↗</a></div>
+            </div>
+          </article>
+          <article class="member">
+            <div class="photo"><img src="../public/media/team/faisal-ali-2026.webp" alt=""></div>
+            <div>
+              <h3>Faisal Ali</h3>
+              <div class="role">Researcher &amp; Mechanical Engineer</div>
+              <div class="edu">BSc Mechanical Engineering, UET Lahore</div>
+              <div class="links"><a href="#">Google Scholar ↗</a></div>
+            </div>
+          </article>
+          <article class="member">
+            <div class="photo"><img src="../public/media/team/muhammad-ilyas.webp" alt=""></div>
+            <div>
+              <h3>Muhammad Ilyas</h3>
+              <div class="role">Machine Learning Engineer</div>
+              <div class="edu">BS Computer Science</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="services context">
+      <div><h2 class="h2">Our <span class="teal">services</span></h2></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div class="svc-card"><div class="n">01</div><h4>Applied ML &amp; forecasting</h4></div>
+        <div class="svc-card"><div class="n">02</div><h4>Research &amp; academic collaboration</h4></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Research dropdown -->
+  <div class="label">2 · Research menu, desktop <span class="new">NEW link</span></div>
+  <p class="note">Only one link is added, at the bottom next to "All research →". It scrolls to the team section on the homepage.</p>
+  <div class="frame" style="width:1366px;">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co</span></div>
+    <div style="position:relative;height:560px;">
+      <div class="nav">
+        <img class="logo" src="../public/logo.png" alt="14Labs">
+        <div class="nav-links"><span class="active">Research ⌃</span><span>Services</span><span>Case studies</span><span>About us</span></div>
+        <div class="nav-right"><span class="moon"></span><span class="btn-teal">Let's connect</span></div>
+      </div>
+      <div class="menu">
+        <div class="menu-cols">
+          <div>
+            <div class="menu-head">Focus areas</div>
+            <div class="menu-item"><span class="ic"></span>Energy</div>
+            <div class="menu-item"><span class="ic"></span>Materials</div>
+            <div class="menu-item"><span class="ic"></span>Environment</div>
+            <div class="menu-item"><span class="ic"></span>Agriculture</div>
+          </div>
+          <div>
+            <div class="menu-head">Latest papers</div>
+            <div class="paper-t">Solar Forecasting Review</div><div class="paper-d">Dec 2026</div>
+            <div class="paper-t">Fatigue Life Prediction</div><div class="paper-d">13 Mar 2026</div>
+            <div class="paper-t">Air Quality Prediction</div><div class="paper-d">Dec 2025</div>
+          </div>
+        </div>
+        <div class="letter">
+          <span>✉</span>
+          <div><div class="eyebrow">Research letter · Issue 01</div><div class="t">China is the world's biggest wheat grower. Is its farming ready for a hotter, drier world?</div></div>
+          <span class="all">All issues →</span>
+        </div>
+        <div class="menu-foot">
+          <span>All research →</span>
+          <span class="outline-new">Research team →</span>
+        </div>
+      </div>
+      <div class="section context" style="padding-top:120px;"><h2 class="h2">Our <span class="teal">mission</span></h2></div>
+    </div>
+  </div>
+
+  <!-- 3. Phone + dark mode -->
+  <div class="label">3 · Phone (390px) and dark mode <span class="new">NEW section</span></div>
+  <p class="note">On phones each person is one compact row (small photo, text beside it), so the section stays short. Dark mode uses the site's dark palette; nothing else changes.</p>
+  <div style="display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap;">
+    <div class="frame phone">
+      <div class="frame-bar"><i></i><i></i><i></i><span>Phone · light</span></div>
+      <div class="section">
+        <div class="team">
+          <div>
+            <h2 class="h2">Research <span class="teal">team</span></h2>
+            <p class="team-intro">The people behind our papers and the weekly research letter, based in Lahore.</p>
+          </div>
+          <div class="team-cards">
+            <article class="member">
+              <div class="photo"><img src="../public/media/team/mehmood-ul-haq-2026.webp" alt=""></div>
+              <div><h3>Mehmood Ul Haq</h3><div class="role">AI/ML Researcher</div><div class="edu">MS Data Science, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a><a href="#">LinkedIn ↗</a></div></div>
+            </article>
+            <article class="member">
+              <div class="photo"><img src="../public/media/team/faisal-ali-2026.webp" alt=""></div>
+              <div><h3>Faisal Ali</h3><div class="role">Researcher &amp; Mechanical Engineer</div><div class="edu">BSc Mechanical Engineering, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a></div></div>
+            </article>
+            <article class="member">
+              <div class="photo"><img src="../public/media/team/muhammad-ilyas.webp" alt=""></div>
+              <div><h3>Muhammad Ilyas</h3><div class="role">Machine Learning Engineer</div><div class="edu">BS Computer Science</div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame phone dark">
+      <div class="frame-bar"><i></i><i></i><i></i><span>Phone · dark</span></div>
+      <div class="section">
+        <div class="team">
+          <div>
+            <h2 class="h2">Research <span class="teal">team</span></h2>
+            <p class="team-intro">The people behind our papers and the weekly research letter, based in Lahore.</p>
+          </div>
+          <div class="team-cards">
+            <article class="member">
+              <div class="photo"><img src="../public/media/team/mehmood-ul-haq-2026.webp" alt=""></div>
+              <div><h3>Mehmood Ul Haq</h3><div class="role">AI/ML Researcher</div><div class="edu">MS Data Science, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a><a href="#">LinkedIn ↗</a></div></div>
+            </article>
+            <article class="member">
+              <div class="photo"><img src="../public/media/team/faisal-ali-2026.webp" alt=""></div>
+              <div><h3>Faisal Ali</h3><div class="role">Researcher &amp; Mechanical Engineer</div><div class="edu">BSc Mechanical Engineering, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a></div></div>
+            </article>
+            <article class="member">
+              <div class="photo"><img src="../public/media/team/muhammad-ilyas.webp" alt=""></div>
+              <div><h3>Muhammad Ilyas</h3><div class="role">Machine Learning Engineer</div><div class="edu">BS Computer Science</div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

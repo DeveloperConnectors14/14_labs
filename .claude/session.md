@@ -2,6 +2,10 @@
 
 Short status for the next check-in. Full project rules are in CLAUDE.md.
 
+## Research team (2026-12-10)
+- Branch `feature/research-team` (from `staging`): homepage "Research team" section after "Our focus" (`/#team`), "Research team →" link in the Research menu, issue bylines link to `/#team`. Mockup: `design/research-team-mockup.html`. Lint, build and screenshots (1709 / 1366 / 390, dark, both menus) pass.
+- Waiting on: Ilyas's role/degree confirmation. The issue-1 date change (2026-12-10) is in `git stash` for `feature/research-letter-issue-1`.
+
 ## Done
 - 2026-12-03: Merged PR #14 (branch workflow docs) into `staging` (merge `402105b`); `docs/branch-workflow` deleted.
 - Live (`main`) is at `747d6dd` (PR #13: registered company name and office address in footer and search data).

@@ -662,20 +662,15 @@ export const values = [
 // 14Labs people without a profile card, still highlighted in author lists.
 export const otherTeamAuthors = ["Muhammad Baqir"];
 
+// "Research team" section on the homepage (/#team). Cards come from `team`
+// below, in this order; only Scholar and LinkedIn links are shown there.
+export const teamSection = {
+  title: "Research",
+  highlight: "team",
+  intro: "The people behind our papers and the weekly research letter, based in Lahore.",
+};
+
 export const team = [
-  {
-    name: "Faisal Ali",
-    aliases: ["Faisal Ali"],
-    role: "Researcher & Mechanical Engineer",
-    bio: "Building intelligent applications and explainable models for energy, engineering and enterprise systems.",
-    education: "BSc Mechanical Engineering, UET Lahore",
-    photo: "team/faisal-ali-2026.webp",
-    links: [
-      { type: "scholar", url: "https://scholar.google.com/citations?user=oTPZS2oAAAAJ" },
-      { type: "portfolio", url: "https://engfaisaluet.netlify.app/" },
-      { type: "email", url: "mailto:engfaisaluet@14labs.co" },
-    ],
-  },
   {
     name: "Mehmood Ul Haq",
     aliases: ["Mehmood Ul Haq", "Mehmood ul Haq"],
@@ -689,6 +684,19 @@ export const team = [
       { type: "github", url: "https://github.com/mehmoodulhaq570" },
       { type: "portfolio", url: "https://mehmoodulhaq570.netlify.app/" },
       { type: "email", url: "mailto:mehmoodulhaq1040@14labs.co" },
+    ],
+  },
+  {
+    name: "Faisal Ali",
+    aliases: ["Faisal Ali"],
+    role: "Researcher & Mechanical Engineer",
+    bio: "Building intelligent applications and explainable models for energy, engineering and enterprise systems.",
+    education: "BSc Mechanical Engineering, UET Lahore",
+    photo: "team/faisal-ali-2026.webp",
+    links: [
+      { type: "scholar", url: "https://scholar.google.com/citations?user=oTPZS2oAAAAJ" },
+      { type: "portfolio", url: "https://engfaisaluet.netlify.app/" },
+      { type: "email", url: "mailto:engfaisaluet@14labs.co" },
     ],
   },
   {
