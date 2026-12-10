@@ -6,6 +6,7 @@ import { Box, Typography } from "@mui/material";
 import { SectionTitle, DashList, keepHyphenatedWords } from "@/components/general/ArticleParts";
 import ShareButton from "@/components/general/ShareButton";
 import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
+import { Block } from "@/components/newsletter/IssueBlocks";
 import {
   formatPublishedDate,
   getAdjacentIssues,
@@ -114,13 +115,11 @@ function IssueArticle({ issue, newsletterName }) {
           </Box>
         )}
 
-        {issue.sections.map((section) => (
-          <Box component="section" key={section.heading}>
-            <SectionTitle>{section.heading}</SectionTitle>
+        {issue.sections.map((section, i) => (
+          <Box component="section" key={section.heading ?? i} sx={{ ...(!section.heading && { mt: 4 }) }}>
+            {section.heading && <SectionTitle>{section.heading}</SectionTitle>}
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              {section.paragraphs.map((paragraph) => (
-                <Typography key={paragraph.slice(0, 40)} variant="body1" color="text.primary">{paragraph}</Typography>
-              ))}
+              {section.blocks.map((block, j) => <Block key={j} block={block} />)}
             </Box>
           </Box>
         ))}

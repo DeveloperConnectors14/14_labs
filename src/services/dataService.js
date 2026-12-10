@@ -16,6 +16,7 @@ import {
 } from "@/data/data";
 import { publications } from "@/data/publications";
 import { newsletter, newsletterIssues } from "@/data/newsletter";
+import { blockTexts, plainText } from "@/lib/richText";
 
 // Research figures are derived from the publication list so they can't drift
 // out of sync with the papers shown on the site.
@@ -109,7 +110,11 @@ export const getAdjacentIssues = (id) => {
 
 // About 220 words a minute, rounded up, at least 1.
 export const getReadingMinutes = (issue) => {
-  const text = [issue.summary, ...issue.sections.flatMap((s) => [s.heading, ...s.paragraphs]), ...(issue.keyPoints ?? [])].join(" ");
+  const text = [
+    issue.summary,
+    ...issue.sections.flatMap((s) => [s.heading ?? "", ...s.blocks.flatMap(blockTexts).map((t) => plainText(t))]),
+    ...(issue.keyPoints ?? []),
+  ].join(" ");
   return Math.max(1, Math.ceil(text.split(/\s+/).length / 220));
 };
 
