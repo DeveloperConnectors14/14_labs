@@ -46,7 +46,7 @@ export const newsletterIssues = [
   {
     id: "china-wheat-2026",
     number: 1,
-    date: "2026-12-09",
+    date: "2026-12-10",
     topic: "agriculture",
     authors: ["the Research Team"],
     title: "China is the world's biggest wheat grower. Is its farming ready for a hotter, drier world?",
