@@ -3,12 +3,15 @@
 Short status for the next check-in. Full project rules are in CLAUDE.md.
 
 ## Where we are (2026-12-10)
-- `feature/newsletter` (PR #15) and `feature/focus-images` (PR #18) are merged into `staging`; both branches deleted (local and GitHub). Only `main` and `staging` remain locally.
-- Branch `feature/research-letter-issue-1` (from `staging`, not committed yet): first real issue "China wheat" (`id: china-wheat-2026`, by "the Research Team"), from `D:\Projects\Agriculture-Researchletter\Newsletter\2026-12-china-wheat-issue1-v2.md`.
-  - New block format for issues (`src/lib/richText.js`): paragraphs with **bold**/*italic*/[links](url), notes, lists, tables, figures. Web: `IssueBlocks.jsx`; email: `newsletterEmail.js`.
-  - Figures in `public/media/newsletter/issue-01/` (PNG/JPG so emails show them). Shandong label on the map moved onto the province.
-  - 11 consensus.app links replaced by Crossref DOIs. "Issue 2 comes on 5 January" changed to "next week" (weekly). Sample issue removed.
-  - Lint and build pass; screenshots 1709 / 1366 / 390 and dark; test email checked in Mailpit.
+- `feature/newsletter` (PR #15) and `feature/focus-images` (PR #18) are merged into `staging`; both branches deleted (local and GitHub).
+- Branch `feature/research-letter-issue-1` (from `staging`) now holds both features:
+  - **Research letter issue 1** "China wheat" (`id: china-wheat-2026`, by "the Research Team", dated 2026-12-10), from `D:\Projects\Agriculture-Researchletter\Newsletter\2026-12-china-wheat-issue1-v2.md`. Block format for issues (`src/lib/richText.js`; web `IssueBlocks.jsx`, email `newsletterEmail.js`). Figures in `public/media/newsletter/issue-01/` (PNG/JPG). consensus.app links replaced by Crossref DOIs; weekly wording; sample issue removed.
+  - **Research team** (merged in from `feature/research-team`): homepage section after "Our focus" (`/#team`, compact one-row layout, order Faisal, Mehmood, Ilyas; portfolio/LinkedIn links), "Research team →" in the Research menu, issue bylines link to `/#team`. Mockup: `design/research-team-mockup.html`.
+- Waiting on: new cover photo for issue 1 (user picks from Unsplash); Ilyas's role/degree confirmation.
+
+## Done
+- 2026-12-03: Merged PR #14 (branch workflow docs) into `staging` (merge `402105b`); `docs/branch-workflow` deleted.
+- Live (`main`) is at `747d6dd` (PR #13: registered company name and office address in footer and search data).
 
 ## Next step (start here)
 - User reviews the issue locally, then commit, PR into `staging`, check staging.14labs.co.

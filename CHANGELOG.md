@@ -5,6 +5,10 @@ User-visible changes to the 14Labs website.
 ## [Unreleased]
 
 ### Added
+- "Research team" section on the homepage, after "Our focus": Faisal Ali, Mehmood Ul Haq and Muhammad Ilyas in one compact row, each with a small photo, role, degree and portfolio/LinkedIn links.
+- Team roles: Faisal Ali is Director of Research, Mehmood Ul Haq is Lead AI/ML Researcher.
+- "Research team" link in the Research menu (desktop and phone), next to "All research".
+- The "By …" line on research letter issues links to the team section.
 - The photo in "Our focus" changes with the open area (Energy, Materials, Environment, Agriculture).
 - Research letter (newsletter): a `/newsletter` page listing issues, one page per issue, and a signup box on those pages and in the footer.
 - Signup with email confirmation: subscribers are only added after they click the link in the confirmation email and confirm on the site.

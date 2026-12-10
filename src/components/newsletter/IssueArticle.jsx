@@ -92,7 +92,14 @@ function IssueArticle({ issue, newsletterName }) {
         {issue.authors?.length > 0 && (
           <Typography variant="body2" color="text.grey" sx={{ mt: 3 }}>
             By{" "}
-            <Box component="strong" sx={{ color: "text.primary", fontWeight: 600 }}>{joinNames(issue.authors)}</Box>
+            {/* Issues are written by our team, so the byline links to the team section. */}
+            <Box
+              component={Link}
+              href="/#team"
+              sx={{ color: "text.primary", fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline", textDecorationColor: (theme) => theme.palette.secondary.main, textUnderlineOffset: "3px" } }}
+            >
+              {joinNames(issue.authors)}
+            </Box>
             {issue.checkedByAuthors && " · checked by the paper's authors"}
           </Typography>
         )}
