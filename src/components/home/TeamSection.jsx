@@ -8,7 +8,8 @@ import { FONT_MONO, NAV_SCROLL_MARGIN, SECTION_PX, SECTION_PY, TILE_RADIUS } fro
 // beside it, a thin line above each like "Our focus"). Phones and tablets
 // show the same rows stacked.
 
-const LINK_LABELS = { scholar: "Google Scholar", linkedin: "LinkedIn" };
+// Links shown on the cards, in this order (others in the data are not shown).
+const LINK_LABELS = { portfolio: "Portfolio", linkedin: "LinkedIn" };
 
 const linkSx = {
   fontFamily: FONT_MONO,
@@ -24,7 +25,8 @@ const linkSx = {
 };
 
 function MemberCard({ member }) {
-  const links = member.links.filter((link) => LINK_LABELS[link.type]);
+  const order = Object.keys(LINK_LABELS);
+  const links = member.links.filter((link) => LINK_LABELS[link.type]).sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
   return (
     <Box
       component="article"

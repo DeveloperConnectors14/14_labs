@@ -663,7 +663,7 @@ export const values = [
 export const otherTeamAuthors = ["Muhammad Baqir"];
 
 // "Research team" section on the homepage (/#team). Cards come from `team`
-// below, in this order (Faisal, Mehmood, Ilyas); only Scholar and LinkedIn
+// below, in this order (Faisal, Mehmood, Ilyas); only portfolio and LinkedIn
 // links are shown there.
 export const teamSection = {
   title: "Research",
