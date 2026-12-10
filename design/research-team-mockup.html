@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>14Labs – Research team mockup</title>
+<title>14Labs – Research team mockup (v3: compact row)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -79,13 +79,15 @@
   .focus-row .name { font-weight: 600; font-size: 24px; }
   .focus-row .plus { margin-left: auto; color: var(--teal); font-size: 24px; }
 
-  /* ===== New: Research team section ===== */
-  .team { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: start; }
-  .team-intro { font-size: 18px; line-height: 1.55; margin: 16px 0 0; max-width: 420px; }
-  .team-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .member .photo { aspect-ratio: 4 / 5; border-radius: var(--card); overflow: hidden; background: var(--photo); }
+  /* ===== New: Research team section (v3: compact, one row) ===== */
+  .team { display: block; }
+  .team-head { display: block; }
+  .team-intro { font-size: 18px; line-height: 1.55; margin: 12px 0 0; max-width: 640px; }
+  .team-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+  .member { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; padding-top: 24px; border-top: 1px solid var(--divider); }
+  .member .photo { aspect-ratio: 4 / 5; border-radius: var(--tile); overflow: hidden; background: var(--photo); }
   .member .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .member h3 { font-weight: 600; font-size: 22px; margin: 18px 0 6px; }
+  .member h3 { font-weight: 600; font-size: 22px; margin: 2px 0 6px; }
   .member .role { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
   .member .edu { font-size: 15px; color: var(--grey); margin-top: 6px; line-height: 1.45; }
   .member .links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
@@ -94,12 +96,11 @@
   /* Phone layout */
   .phone { width: 390px; }
   .phone .section { padding: 32px 16px; }
-  .phone .team { grid-template-columns: 1fr; gap: 24px; }
+  .phone .team-head { grid-template-columns: 1fr; gap: 16px; }
   .phone .h2 { font-size: 30px; }
   .phone .team-intro { font-size: 16px; }
-  .phone .team-cards { grid-template-columns: 1fr; gap: 24px; }
-  .phone .member { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: start; }
-  .phone .member .photo { border-radius: var(--tile); }
+  .phone .team-cards { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+  .phone .member { grid-template-columns: 104px 1fr; gap: 16px; padding: 0; border: 0; }
   .phone .member h3 { font-size: 20px; margin-top: 2px; }
   .phone .nav { height: 64px; padding: 0 16px; }
 
@@ -114,13 +115,13 @@
 <div class="doc">
 
   <div class="doc-head">
-    <h1>Research team: homepage section + Research menu link</h1>
+    <h1>Research team: homepage section + Research menu link <span class="new">v3 · compact row</span></h1>
     <p>Mockup only, not code. Colours, fonts, radii and spacing are copied from the site's theme. New parts are marked <span class="new">NEW</span>; surrounding sections are faded for context.</p>
     <ul>
-      <li><b>Homepage:</b> new section between "Our focus" and "Our services", anchor <code>/#team</code>. Same two-column layout as the sections around it.</li>
+      <li><b>Homepage:</b> new section between "Our focus" and "Our services", anchor <code>/#team</code>. Heading with the intro line under it (like "Our services"), then the three people side by side in one row (96px photo, text beside it), so the section stays about a third of a screen tall.</li>
       <li><b>Research menu:</b> one extra link, "Research team →", next to "All research →". Same link in the phone menu.</li>
       <li><b>Research letter:</b> the byline "By the Research Team" links to <code>/#team</code>.</li>
-      <li>Data comes from the existing <code>team</code> list in <code>data.js</code> (names, roles, degrees, photos, links). Order: Mehmood, Faisal, Ilyas.</li>
+      <li>Data comes from the existing <code>team</code> list in <code>data.js</code> (names, roles, degrees, photos, links). Order: Faisal, Mehmood, Ilyas.</li>
       <li>Open: Ilyas's role and degree need confirming; he has no Scholar or LinkedIn link yet, so his card shows none.</li>
     </ul>
   </div>
@@ -140,27 +141,29 @@
 
     <section class="section outline-new" id="team" style="margin:24px 8px;">
       <div class="team">
+      <div class="team-head">
         <div>
           <h2 class="h2">Research <span class="teal">team</span></h2>
-          <p class="team-intro">The people behind our papers and the weekly research letter, based in Lahore.</p>
         </div>
+        <p class="team-intro">The people behind our papers and the weekly research letter, based in Lahore.</p>
+      </div>
         <div class="team-cards">
-          <article class="member">
-            <div class="photo"><img src="../public/media/team/mehmood-ul-haq-2026.webp" alt=""></div>
-            <div>
-              <h3>Mehmood Ul Haq</h3>
-              <div class="role">AI/ML Researcher</div>
-              <div class="edu">MS Data Science, UET Lahore</div>
-              <div class="links"><a href="#">Google Scholar ↗</a><a href="#">LinkedIn ↗</a></div>
-            </div>
-          </article>
           <article class="member">
             <div class="photo"><img src="../public/media/team/faisal-ali-2026.webp" alt=""></div>
             <div>
               <h3>Faisal Ali</h3>
-              <div class="role">Researcher &amp; Mechanical Engineer</div>
-              <div class="edu">BSc Mechanical Engineering, UET Lahore</div>
+              <div class="role">Director of Research</div>
+              <div class="edu">BS Mechanical Engineering, UET Lahore</div>
               <div class="links"><a href="#">Google Scholar ↗</a></div>
+            </div>
+          </article>
+          <article class="member">
+            <div class="photo"><img src="../public/media/team/mehmood-ul-haq-2026.webp" alt=""></div>
+            <div>
+              <h3>Mehmood Ul Haq</h3>
+              <div class="role">Lead AI/ML Researcher</div>
+              <div class="edu">MS Data Science, UET Lahore</div>
+              <div class="links"><a href="#">Google Scholar ↗</a><a href="#">LinkedIn ↗</a></div>
             </div>
           </article>
           <article class="member">
@@ -235,16 +238,16 @@
         <div class="team">
           <div>
             <h2 class="h2">Research <span class="teal">team</span></h2>
-            <p class="team-intro">The people behind our papers and the weekly research letter, based in Lahore.</p>
+            <p class="team-intro" style="margin-top:16px;">The people behind our papers and the weekly research letter, based in Lahore.</p>
           </div>
           <div class="team-cards">
             <article class="member">
-              <div class="photo"><img src="../public/media/team/mehmood-ul-haq-2026.webp" alt=""></div>
-              <div><h3>Mehmood Ul Haq</h3><div class="role">AI/ML Researcher</div><div class="edu">MS Data Science, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a><a href="#">LinkedIn ↗</a></div></div>
+              <div class="photo"><img src="../public/media/team/faisal-ali-2026.webp" alt=""></div>
+              <div><h3>Faisal Ali</h3><div class="role">Director of Research</div><div class="edu">BS Mechanical Engineering, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a></div></div>
             </article>
             <article class="member">
-              <div class="photo"><img src="../public/media/team/faisal-ali-2026.webp" alt=""></div>
-              <div><h3>Faisal Ali</h3><div class="role">Researcher &amp; Mechanical Engineer</div><div class="edu">BSc Mechanical Engineering, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a></div></div>
+              <div class="photo"><img src="../public/media/team/mehmood-ul-haq-2026.webp" alt=""></div>
+              <div><h3>Mehmood Ul Haq</h3><div class="role">Lead AI/ML Researcher</div><div class="edu">MS Data Science, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a><a href="#">LinkedIn ↗</a></div></div>
             </article>
             <article class="member">
               <div class="photo"><img src="../public/media/team/muhammad-ilyas.webp" alt=""></div>
@@ -261,16 +264,16 @@
         <div class="team">
           <div>
             <h2 class="h2">Research <span class="teal">team</span></h2>
-            <p class="team-intro">The people behind our papers and the weekly research letter, based in Lahore.</p>
+            <p class="team-intro" style="margin-top:16px;">The people behind our papers and the weekly research letter, based in Lahore.</p>
           </div>
           <div class="team-cards">
             <article class="member">
-              <div class="photo"><img src="../public/media/team/mehmood-ul-haq-2026.webp" alt=""></div>
-              <div><h3>Mehmood Ul Haq</h3><div class="role">AI/ML Researcher</div><div class="edu">MS Data Science, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a><a href="#">LinkedIn ↗</a></div></div>
+              <div class="photo"><img src="../public/media/team/faisal-ali-2026.webp" alt=""></div>
+              <div><h3>Faisal Ali</h3><div class="role">Director of Research</div><div class="edu">BS Mechanical Engineering, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a></div></div>
             </article>
             <article class="member">
-              <div class="photo"><img src="../public/media/team/faisal-ali-2026.webp" alt=""></div>
-              <div><h3>Faisal Ali</h3><div class="role">Researcher &amp; Mechanical Engineer</div><div class="edu">BSc Mechanical Engineering, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a></div></div>
+              <div class="photo"><img src="../public/media/team/mehmood-ul-haq-2026.webp" alt=""></div>
+              <div><h3>Mehmood Ul Haq</h3><div class="role">Lead AI/ML Researcher</div><div class="edu">MS Data Science, UET Lahore</div><div class="links"><a href="#">Google Scholar ↗</a><a href="#">LinkedIn ↗</a></div></div>
             </article>
             <article class="member">
               <div class="photo"><img src="../public/media/team/muhammad-ilyas.webp" alt=""></div>

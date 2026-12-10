@@ -3,7 +3,7 @@
 Short status for the next check-in. Full project rules are in CLAUDE.md.
 
 ## Research team (2026-12-10)
-- Branch `feature/research-team` (from `staging`): homepage "Research team" section after "Our focus" (`/#team`), "Research team →" link in the Research menu, issue bylines link to `/#team`. Mockup: `design/research-team-mockup.html`. Lint, build and screenshots (1709 / 1366 / 390, dark, both menus) pass.
+- Branch `feature/research-team` (from `staging`): homepage "Research team" section after "Our focus" (`/#team`, compact one-row layout, order Faisal, Mehmood, Ilyas), "Research team →" link in the Research menu, issue bylines link to `/#team`. Mockup: `design/research-team-mockup.html`. Lint, build and screenshots (1709 / 1366 / 390, dark, both menus) pass.
 - Waiting on: Ilyas's role/degree confirmation. The issue-1 date change (2026-12-10) is in `git stash` for `feature/research-letter-issue-1`.
 
 ## Done

@@ -663,7 +663,8 @@ export const values = [
 export const otherTeamAuthors = ["Muhammad Baqir"];
 
 // "Research team" section on the homepage (/#team). Cards come from `team`
-// below, in this order; only Scholar and LinkedIn links are shown there.
+// below, in this order (Faisal, Mehmood, Ilyas); only Scholar and LinkedIn
+// links are shown there.
 export const teamSection = {
   title: "Research",
   highlight: "team",
@@ -672,9 +673,22 @@ export const teamSection = {
 
 export const team = [
   {
+    name: "Faisal Ali",
+    aliases: ["Faisal Ali"],
+    role: "Director of Research",
+    bio: "Building intelligent applications and explainable models for energy, engineering and enterprise systems.",
+    education: "BS Mechanical Engineering, UET Lahore",
+    photo: "team/faisal-ali-2026.webp",
+    links: [
+      { type: "scholar", url: "https://scholar.google.com/citations?user=oTPZS2oAAAAJ" },
+      { type: "portfolio", url: "https://engfaisaluet.netlify.app/" },
+      { type: "email", url: "mailto:engfaisaluet@14labs.co" },
+    ],
+  },
+  {
     name: "Mehmood Ul Haq",
     aliases: ["Mehmood Ul Haq", "Mehmood ul Haq"],
-    role: "AI/ML Researcher",
+    role: "Lead AI/ML Researcher",
     bio: "Computer Engineering graduate focused on AI, machine learning, deep learning and NLP, building impactful, scalable AI solutions for complex real-world challenges.",
     education: "MS Data Science, UET Lahore",
     photo: "team/mehmood-ul-haq-2026.webp",
@@ -684,19 +698,6 @@ export const team = [
       { type: "github", url: "https://github.com/mehmoodulhaq570" },
       { type: "portfolio", url: "https://mehmoodulhaq570.netlify.app/" },
       { type: "email", url: "mailto:mehmoodulhaq1040@14labs.co" },
-    ],
-  },
-  {
-    name: "Faisal Ali",
-    aliases: ["Faisal Ali"],
-    role: "Researcher & Mechanical Engineer",
-    bio: "Building intelligent applications and explainable models for energy, engineering and enterprise systems.",
-    education: "BSc Mechanical Engineering, UET Lahore",
-    photo: "team/faisal-ali-2026.webp",
-    links: [
-      { type: "scholar", url: "https://scholar.google.com/citations?user=oTPZS2oAAAAJ" },
-      { type: "portfolio", url: "https://engfaisaluet.netlify.app/" },
-      { type: "email", url: "mailto:engfaisaluet@14labs.co" },
     ],
   },
   {

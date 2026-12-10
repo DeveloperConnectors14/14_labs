@@ -134,7 +134,7 @@ Layout (polished 2026-10-26): mission and values share one two-column layout ("O
 The research stats and the Research team section were removed at the user's request ("for now"); `ResearchTeam.jsx`, the `team` data and photos are kept so the team can be restored with one line.
 
 ### Research team (`team` in `data.js`)
-- **Homepage section (2026-12-10):** `src/components/home/TeamSection.jsx`, after "Our focus", anchor `/#team` (chosen over the About page because few visitors go there). Heading/intro from `teamSection` in `data.js`; cards in `team` order (Mehmood, Faisal, Ilyas): photo, name, role, `education`, and only Scholar/LinkedIn links. Phones show compact rows. Research letter bylines link to `/#team`. Design mockup: `design/research-team-mockup.html`.
+- **Homepage section (2026-12-10):** `src/components/home/TeamSection.jsx`, after "Our focus", anchor `/#team` (chosen over the About page because few visitors go there). Heading/intro from `teamSection` in `data.js`; people in `team` order (Faisal, Mehmood, Ilyas). Compact on purpose (user found big photo cards too large): heading with the intro under it, then one row of three from laptop width up, each a 96px photo with name, role, `education` and only Scholar/LinkedIn links beside it and a thin line above (like "Our focus"); stacked rows on phones and tablets. Research letter bylines link to `/#team`. Design mockup: `design/research-team-mockup.html`.
 - Faisal Ali, Mehmood Ul Haq and Muhammad Ilyas. Photos come from the research doc's Drive links.
 - Ilyas's role and bio were drafted from his portfolio and need confirming.
 - `aliases` and `otherTeamAuthors` (Muhammad Baqir) control the bold names in author lists.
