@@ -52,8 +52,13 @@ export const newsletterIssues = [
     title: "China is the world's biggest wheat grower. Is its farming ready for a hotter, drier world?",
     summary:
       "What 98 studies, official data and news reports on the 2026 harvest tell us about forecasts, heat, water and soil.",
-    // Photo: Unsplash (free licence), also used as the homepage hero's agriculture slide.
-    cover: { img: `${ISSUE_01}/cover.jpg` },
+    // Photo: Darla Hueske on Unsplash (Unsplash License), wheat harvest in
+    // Richardton, North Dakota, USA. Not China, so never caption it as China.
+    cover: {
+      img: `${ISSUE_01}/cover-wheat-harvest.jpg`,
+      credit: "Darla Hueske, Unsplash",
+      url: "https://unsplash.com/photos/two-green-combines-in-a-large-wheat-field-fqoq39Jj5us",
+    },
     sections: [
       {
         blocks: [
@@ -62,7 +67,7 @@ export const newsletterIssues = [
         ],
       },
       {
-        heading: "Short answer: not yet, but not hopeless",
+        heading: "Short answer: China's wheat farming is not ready yet, but it is not hopeless",
         blocks: [
           "China has kept its wheat harvest steady so far, even in 2026. But being ready for a hotter, drier world takes more than a good harvest. It means seeing bad years coming, having enough water, and knowing what the future holds. On those three, the picture is weaker.",
           "**We cannot yet see the bad years coming.** Wheat yield forecasts in China give one number, with no error range. They are least accurate in drought and heat years, which are the years people need them most.",
@@ -125,7 +130,6 @@ export const newsletterIssues = [
           `**Heat.** Heat after the ears appear explained about 29% of yield differences across 166 weather stations ([Liu 2013](${doi("10.1111/gcb.12442")})).`,
           `**Water.** On the North China Plain, winter wheat used the most groundwater of six irrigated crops, and normal farm irrigation lowered the water table by about 1.4 m a year ([Yang 2021](${doi("10.1016/j.fcr.2021.108364")})). Official data say the decline has since partly eased: the Ministry of Water Resources reports that provinces overusing groundwater fell from 21% in 2015 to 18% in 2025, and the overused volume fell 31.9% ([China Daily/Xinhua](https://www.chinadaily.com.cn/a/202507/04/WS68679b9ca31000e9a573a3da.html)).`,
           `**Soil.** Wheat took up only 30-33% of the nitrogen fertilizer applied, below the world average ([Bai 2022](${doi("10.1016/j.eja.2022.126557")})).`,
-          { type: "note", text: "*Official-source check: found for water only. None found for forecasting, heat or soil.*" },
         ],
       },
       {
@@ -145,7 +149,6 @@ export const newsletterIssues = [
           "This sits alongside good news. The Ministry of Water Resources reports that since 2015, shallow groundwater in parts of Beijing-Tianjin-Hebei is up 3.19 m and deep groundwater up 8.46 m ([China Daily/Xinhua](https://www.chinadaily.com.cn/a/202507/04/WS68679b9ca31000e9a573a3da.html)). Recovery in many wells and a deficit in the worst areas can both be true.",
           `**Irrigation cuts have a sweet spot.** Across 125 studies, cutting irrigation by about 27% caused almost no yield loss ([Ma 2026](${doi("10.1016/j.agwat.2026.110701")})).`,
           `**Soil tells a mixed story too.** Topsoil carbon rose under fertilizer, but losses of deeper carbon were larger ([Cui 2026](https://www.oaepublish.com/articles/cf.2026.03)). And salty irrigation water cuts wheat yield by about 16% on average ([Jiang 2026](${doi("10.3389/fpls.2026.1738026")})).`,
-          { type: "note", text: "*Official-source check: found for the season numbers and groundwater. None found for forecasting models, hot-dry-wind losses, irrigation cuts, soil carbon or salinity.*" },
         ],
       },
       {
@@ -161,13 +164,13 @@ export const newsletterIssues = [
             alt: "Projected wheat yield changes in China, from +13% to -29% depending on region and cause.",
           },
           `Water is just as split. In a high-emissions scenario, irrigation need on the North China Plain rises about 21% ([Wu 2024](${doi("10.3390/agronomy14061144")})), while in Xinjiang it falls 19-28% ([Gao 2025](${doi("10.1016/j.compag.2025.110604")})).`,
-          { type: "note", text: "*Official-source check: no official wheat projection was found, in English or Chinese.*" },
+          "We found no official Chinese projection of future wheat output.",
         ],
       },
       {
         heading: "What is still missing",
         blocks: [
-          "We counted the gaps across the evidence, so these have no outside source. The first three are really one problem, and in our view the most important: **honest, tested yield forecasts for hard years.**",
+          "These gaps are our own reading of the 98 studies. The first three are really one problem, and in our view the most important: **honest, tested yield forecasts for hard years.**",
           {
             type: "figure",
             src: `${ISSUE_01}/gaps.png`,
@@ -234,17 +237,7 @@ export const newsletterIssues = [
       },
       {
         heading: "How we made this issue",
-        blocks: [
-          "We used two kinds of sources. **Studies:** we screened 98 papers from their abstracts, in English only, and did not search Chinese-language databases. 37 of them are mainly about AI or machine learning, and about 45% use it in some way. This is a scan, not a formal systematic review. Most of the papers are from 2026 because we looked hardest at the last 12 months.",
-          {
-            type: "figure",
-            src: `${ISSUE_01}/studies-by-year.png`,
-            width: 1600,
-            height: 1003,
-            alt: "Line chart of the number of studies screened by publication year, 2013 to 2026. About 61 of 98 are from 2026, and 24 of those are AI/ML-focused.",
-          },
-          "**Official data and news:** we searched government statistics and notices (China's National Bureau of Statistics, NDRC and Ministry of Water Resources), the US Department of Agriculture, and news reports, to check the studies against what is happening on the ground. \"Today\" means studies from the last 12 months. Where we found no official source or news report for a claim, we say so in the source check under each section.",
-        ],
+        blocks: ["We screened 98 studies from their abstracts, in English only, and checked key figures against official data and news reports. Research findings link to their studies, and \"Today\" means studies from the last 12 months."],
       },
     ],
     relatedPapers: [],

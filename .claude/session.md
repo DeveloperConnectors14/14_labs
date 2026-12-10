@@ -7,7 +7,8 @@ Short status for the next check-in. Full project rules are in CLAUDE.md.
 - Branch `feature/research-letter-issue-1` (from `staging`) now holds both features:
   - **Research letter issue 1** "China wheat" (`id: china-wheat-2026`, by "the Research Team", dated 2026-12-10), from `D:\Projects\Agriculture-Researchletter\Newsletter\2026-12-china-wheat-issue1-v2.md`. Block format for issues (`src/lib/richText.js`; web `IssueBlocks.jsx`, email `newsletterEmail.js`). Figures in `public/media/newsletter/issue-01/` (PNG/JPG). consensus.app links replaced by Crossref DOIs; weekly wording; sample issue removed.
   - **Research team** (merged in from `feature/research-team`): homepage section after "Our focus" (`/#team`, compact one-row layout, order Faisal, Mehmood, Ilyas; portfolio/LinkedIn links), "Research team →" in the Research menu, issue bylines link to `/#team`. Mockup: `design/research-team-mockup.html`.
-- Waiting on: new cover photo for issue 1 (user picks from Unsplash); Ilyas's role/degree confirmation.
+- Issue 1 cover: Darla Hueske, Unsplash (wheat harvest, North Dakota; `cover-wheat-harvest.jpg`). A Wuxi "wheat" photo was rejected: it shows rice.
+- Waiting on: Ilyas's role/degree confirmation.
 
 ## Done
 - 2026-12-03: Merged PR #14 (branch workflow docs) into `staging` (merge `402105b`); `docs/branch-workflow` deleted.
