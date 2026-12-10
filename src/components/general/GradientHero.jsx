@@ -7,15 +7,23 @@ import { keepHyphenatedWords } from "@/components/general/ArticleParts";
 // header photo) when given, otherwise the brand gradient. `imagePosition` picks
 // which part of the photo stays in view when it's cropped (CSS object-position).
 // `subtitle` adds a short line under the title (used by the newsletter page).
-// `alignToArticle` starts the caption and title on the left edge of the reading
-// column below (ARTICLE_WIDTH, centred), so header and text line up; the title
-// may run a little wider than the column so long paper titles don't wrap more.
+// `alignToArticle` puts the caption and title in the same centred column as the
+// text below (ARTICLE_WIDTH), so both edges line up and the space on the left
+// and right is equal.
 // The transparent navbar sits on top of it.
+// Paper and newsletter-issue titles are long, so they are 2px smaller than the
+// theme's h1 (28 / 38 / 48px) at each size.
+const articleTitleSize = {
+  fontSize: "26px",
+  "@media (min-width:640px)": { fontSize: "36px" },
+  "@media (min-width:1024px)": { fontSize: "46px" },
+};
+
 function GradientHero({ caption, title, subtitle, image, imagePosition = "center", alignToArticle = false }) {
   const textBoxSx = alignToArticle
     ? { width: "100%", px: SECTION_PX }
     : { px: { xs: 3, md: 6 }, maxWidth: 1300 };
-  const innerSx = alignToArticle ? { maxWidth: 1000, ml: `max(0px, (100% - ${ARTICLE_WIDTH}px) / 2)` } : undefined;
+  const innerSx = alignToArticle ? { maxWidth: ARTICLE_WIDTH, mx: "auto" } : undefined;
 
   return (
     <Box
@@ -53,7 +61,7 @@ function GradientHero({ caption, title, subtitle, image, imagePosition = "center
               {caption}
             </Typography>
           )}
-          <Typography variant="h1" sx={{ color: "secondary.contrastText", textWrap: "balance", textShadow: "0 2px 24px rgba(0,0,0,0.5)" }}>
+          <Typography variant="h1" sx={{ color: "secondary.contrastText", textWrap: alignToArticle ? "pretty" : "balance", textShadow: "0 2px 24px rgba(0,0,0,0.5)", ...(alignToArticle && articleTitleSize) }}>
             {keepHyphenatedWords(title)}
           </Typography>
           {subtitle && (

@@ -90,7 +90,7 @@ function HighlightRow({ highlight, onNavigate }) {
 }
 
 // The contents of a menu: titled columns of links, an optional highlighted row,
-// then an optional footer link.
+// then optional footer links.
 // One column on phones, side by side from tablet width up.
 export function MenuPanel({ menu, onNavigate }) {
   return (
@@ -112,28 +112,31 @@ export function MenuPanel({ menu, onNavigate }) {
         ))}
       </Box>
       {menu.highlight && <HighlightRow highlight={menu.highlight} onNavigate={onNavigate} />}
-      {menu.footer && (
-        <Box sx={{ mt: 2, pt: 2, borderTop: 1, borderColor: "divider" }}>
-          <Box
-            component="a"
-            href={menu.footer.href}
-            onClick={onNavigate}
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 0.75,
-              fontFamily: FONT_MONO,
-              fontSize: 14,
-              fontWeight: 500,
-              textTransform: "uppercase",
-              textDecoration: "none",
-              color: "text.primary",
-              "&:hover, &:focus-visible": { color: "secondary.main" },
-            }}
-          >
-            {menu.footer.label}
-            <ArrowForward sx={{ fontSize: 16 }} />
-          </Box>
+      {menu.footer?.length > 0 && (
+        <Box sx={{ mt: 2, pt: 2, borderTop: 1, borderColor: "divider", display: "flex", flexWrap: "wrap", columnGap: 4, rowGap: 1.5 }}>
+          {menu.footer.map((link) => (
+            <Box
+              key={link.href}
+              component="a"
+              href={link.href}
+              onClick={onNavigate}
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 0.75,
+                fontFamily: FONT_MONO,
+                fontSize: 14,
+                fontWeight: 500,
+                textTransform: "uppercase",
+                textDecoration: "none",
+                color: "text.primary",
+                "&:hover, &:focus-visible": { color: "secondary.main" },
+              }}
+            >
+              {link.label}
+              <ArrowForward sx={{ fontSize: 16 }} />
+            </Box>
+          ))}
         </Box>
       )}
     </>

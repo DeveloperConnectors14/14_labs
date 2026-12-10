@@ -662,13 +662,22 @@ export const values = [
 // 14Labs people without a profile card, still highlighted in author lists.
 export const otherTeamAuthors = ["Muhammad Baqir"];
 
+// "Research team" section on the homepage (/#team). Cards come from `team`
+// below, in this order (Faisal, Mehmood, Ilyas); only portfolio and LinkedIn
+// links are shown there.
+export const teamSection = {
+  title: "Research",
+  highlight: "team",
+  intro: "The people behind our papers and the weekly newsletter, based in Lahore.",
+};
+
 export const team = [
   {
     name: "Faisal Ali",
     aliases: ["Faisal Ali"],
-    role: "Researcher & Mechanical Engineer",
+    role: "Director of Research",
     bio: "Building intelligent applications and explainable models for energy, engineering and enterprise systems.",
-    education: "BSc Mechanical Engineering, UET Lahore",
+    education: "BS Mechanical Engineering, UET Lahore",
     photo: "team/faisal-ali-2026.webp",
     links: [
       { type: "scholar", url: "https://scholar.google.com/citations?user=oTPZS2oAAAAJ" },
@@ -679,7 +688,7 @@ export const team = [
   {
     name: "Mehmood Ul Haq",
     aliases: ["Mehmood Ul Haq", "Mehmood ul Haq"],
-    role: "AI/ML Researcher",
+    role: "Lead AI/ML Researcher",
     bio: "Computer Engineering graduate focused on AI, machine learning, deep learning and NLP, building impactful, scalable AI solutions for complex real-world challenges.",
     education: "MS Data Science, UET Lahore",
     photo: "team/mehmood-ul-haq-2026.webp",

@@ -1,4 +1,5 @@
 import { escapeHtml, siteUrl } from "@/lib/mailer";
+import { parseInline, plainText } from "@/lib/richText";
 import {
   formatIssueNumber,
   formatPublishedDate,
@@ -76,6 +77,60 @@ ${legalLine()}
   return { subject, html, text };
 }
 
+// ---- Issue blocks (format in src/lib/richText.js) ----
+
+const inlineHtml = (text) =>
+  parseInline(text)
+    .map((n) => {
+      const t = escapeHtml(n.text);
+      if (n.type === "strong") return `<strong>${t}</strong>`;
+      if (n.type === "em") return `<em>${t}</em>`;
+      if (n.type === "link") return `<a href="${escapeHtml(n.href)}" style="color:${NAVY};">${t}</a>`;
+      return t;
+    })
+    .join("");
+
+const cell = (tag, text, extra = "") =>
+  `<${tag} style="padding:8px 10px 8px 0;border-bottom:1px solid #e4e5eb;text-align:left;vertical-align:top;font-size:14px;line-height:1.45;${extra}">${inlineHtml(text)}</${tag}>`;
+
+function blockHtml(block, site) {
+  if (typeof block === "string") return `<p style="margin:0 0 14px;font-size:16px;line-height:1.6;">${inlineHtml(block)}</p>`;
+  switch (block.type) {
+    case "note":
+      return `<p style="margin:0 0 14px;font-size:14px;line-height:1.55;color:${GREY};">${inlineHtml(block.text)}</p>`;
+    case "list":
+      return block.items
+        .map((item, i) => `<p style="margin:0 0 8px;font-size:16px;line-height:1.6;"><span style="color:${TEAL};">${block.ordered ? `${i + 1}.` : "—"}</span>&nbsp;${inlineHtml(item)}</p>`)
+        .join("") + `<div style="height:6px;"></div>`;
+    case "table":
+      return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;border-collapse:collapse;color:${NAVY};">
+<tr>${block.head.map((h) => cell("th", h, `font-weight:700;border-bottom:2px solid ${NAVY};`)).join("")}</tr>
+${block.rows.map((row) => `<tr>${row.map((c, i) => cell("td", c, i === 0 ? "font-weight:700;" : "")).join("")}</tr>`).join("\n")}
+</table>`;
+    case "figure":
+      return `<p style="margin:0 0 14px;"><img src="${site}/media/${escapeHtml(block.src)}" width="536" alt="${escapeHtml(block.alt)}" style="display:block;width:100%;max-width:536px;height:auto;border:1px solid #e4e5eb;border-radius:6px;"></p>`;
+    default:
+      return "";
+  }
+}
+
+function blockText(block, site) {
+  const t = (text) => plainText(text, { withUrls: true });
+  if (typeof block === "string") return t(block);
+  switch (block.type) {
+    case "note":
+      return t(block.text);
+    case "list":
+      return block.items.map((item, i) => `${block.ordered ? `${i + 1}.` : "-"} ${t(item)}`).join("\n");
+    case "table":
+      return [block.head, ...block.rows].map((row) => row.map(t).join(" | ")).join("\n");
+    case "figure":
+      return `[Chart: ${block.alt}]\n${site}/media/${block.src}`;
+    default:
+      return "";
+  }
+}
+
 export function issueEmail(issue, { unsubscribeUrl }) {
   const site = siteUrl();
   const issueUrl = `${site}/newsletter/${issue.id}`;
@@ -83,9 +138,8 @@ export function issueEmail(issue, { unsubscribeUrl }) {
   const papers = (issue.relatedPapers ?? []).map(getPublication).filter(Boolean);
   const eyebrow = `${formatIssueNumber(issue)} · ${formatPublishedDate(issue.date)}`;
 
-  const p = (text) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.6;">${escapeHtml(text)}</p>`;
   const sections = issue.sections
-    .map((s) => `<h2 style="margin:24px 0 10px;font-size:19px;line-height:1.3;">${escapeHtml(s.heading)}</h2>${s.paragraphs.map(p).join("")}`)
+    .map((s) => `${s.heading ? `<h2 style="margin:24px 0 10px;font-size:19px;line-height:1.3;">${escapeHtml(s.heading)}</h2>` : ""}${s.blocks.map((b) => blockHtml(b, site)).join("")}`)
     .join("");
   const keyPoints = issue.keyPoints?.length
     ? `<h2 style="margin:24px 0 10px;font-size:19px;line-height:1.3;">Key points</h2>${issue.keyPoints
@@ -120,7 +174,7 @@ export function issueEmail(issue, { unsubscribeUrl }) {
     issue.title.toUpperCase(),
     "",
     issue.summary,
-    ...issue.sections.flatMap((s) => ["", s.heading, "", ...s.paragraphs.flatMap((para) => [para, ""])]),
+    ...issue.sections.flatMap((s) => [...(s.heading ? ["", s.heading.toUpperCase()] : []), "", ...s.blocks.flatMap((b) => [blockText(b, site), ""])]),
     ...(issue.keyPoints?.length ? ["Key points", "", ...issue.keyPoints.map((k) => `- ${k}`), ""] : []),
     ...(papers.length ? ["Related research", "", ...papers.map((paper) => `${paper.title}\n${site}/research/${paper.id}`), ""] : []),
     `Read on the website: ${issueUrl}`,

@@ -12,10 +12,12 @@ import {
   services,
   socialLinks,
   team,
+  teamSection,
   values,
 } from "@/data/data";
 import { publications } from "@/data/publications";
 import { newsletter, newsletterIssues } from "@/data/newsletter";
+import { blockTexts, plainText } from "@/lib/richText";
 
 // Research figures are derived from the publication list so they can't drift
 // out of sync with the papers shown on the site.
@@ -37,6 +39,7 @@ export const getValues = () => values;
 export const getPublications = () => publications;
 export const getResearchAreas = () => researchAreas;
 export const getTeam = () => team;
+export const getTeamSection = () => teamSection;
 export const getHeroSlides = () => heroSlides;
 export const getCollaborators = () => collaborators;
 export const getContactInfo = () => contactInfo;
@@ -82,7 +85,7 @@ export const hasDarkHero = (pathname) =>
   pathname === "/newsletter" ||
   (pathname.startsWith("/newsletter/") && !NEWSLETTER_STATUS_PAGES.includes(pathname));
 
-// ---- Research letter (newsletter) ----
+// ---- Newsletter ----
 
 // Drafts show only in local development (`npm run dev`), never in a production build.
 const showDrafts = process.env.NODE_ENV === "development";
@@ -109,18 +112,22 @@ export const getAdjacentIssues = (id) => {
 
 // About 220 words a minute, rounded up, at least 1.
 export const getReadingMinutes = (issue) => {
-  const text = [issue.summary, ...issue.sections.flatMap((s) => [s.heading, ...s.paragraphs]), ...(issue.keyPoints ?? [])].join(" ");
+  const text = [
+    issue.summary,
+    ...issue.sections.flatMap((s) => [s.heading ?? "", ...s.blocks.flatMap(blockTexts).map((t) => plainText(t))]),
+    ...(issue.keyPoints ?? []),
+  ].join(" ");
   return Math.max(1, Math.ceil(text.split(/\s+/).length / 220));
 };
 
 // Footer columns: "Newsletter" is added to Research once an issue is published;
-// before that, a "Research letter" link marked "Coming soon".
+// before that, the same link marked "Coming soon".
 export const getFooterColumns = () =>
   footerColumns.map((column) => {
     if (column.title !== "Research") return column;
     const link = hasNewsletter()
       ? { label: "Newsletter", path: "/newsletter" }
-      : { label: "Research letter", path: "/newsletter", soon: true };
+      : { label: "Newsletter", path: "/newsletter", soon: true };
     return { ...column, links: [...column.links, link] };
   });
 
@@ -155,7 +162,10 @@ const navMenus = {
           all: { label: "All issues", href: "/newsletter" },
         }
       : { eyebrow: newsletter.name, label: "Coming soon", href: "/newsletter" },
-    footer: { label: "All research", href: "/#research" },
+    footer: [
+      { label: "All research", href: "/#research" },
+      { label: "Research team", href: "/#team" },
+    ],
   },
 };
 

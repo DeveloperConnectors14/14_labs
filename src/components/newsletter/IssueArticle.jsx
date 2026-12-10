@@ -6,6 +6,7 @@ import { Box, Typography } from "@mui/material";
 import { SectionTitle, DashList, keepHyphenatedWords } from "@/components/general/ArticleParts";
 import ShareButton from "@/components/general/ShareButton";
 import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
+import { Block } from "@/components/newsletter/IssueBlocks";
 import {
   formatPublishedDate,
   getAdjacentIssues,
@@ -91,7 +92,14 @@ function IssueArticle({ issue, newsletterName }) {
         {issue.authors?.length > 0 && (
           <Typography variant="body2" color="text.grey" sx={{ mt: 3 }}>
             By{" "}
-            <Box component="strong" sx={{ color: "text.primary", fontWeight: 600 }}>{joinNames(issue.authors)}</Box>
+            {/* Issues are written by our team, so the byline links to the team section. */}
+            <Box
+              component={Link}
+              href="/#team"
+              sx={{ color: "text.primary", fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline", textDecorationColor: (theme) => theme.palette.secondary.main, textUnderlineOffset: "3px" } }}
+            >
+              {joinNames(issue.authors)}
+            </Box>
             {issue.checkedByAuthors && " · checked by the paper's authors"}
           </Typography>
         )}
@@ -114,13 +122,11 @@ function IssueArticle({ issue, newsletterName }) {
           </Box>
         )}
 
-        {issue.sections.map((section) => (
-          <Box component="section" key={section.heading}>
-            <SectionTitle>{section.heading}</SectionTitle>
+        {issue.sections.map((section, i) => (
+          <Box component="section" key={section.heading ?? i} sx={{ ...(!section.heading && { mt: 4 }) }}>
+            {section.heading && <SectionTitle>{section.heading}</SectionTitle>}
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              {section.paragraphs.map((paragraph) => (
-                <Typography key={paragraph.slice(0, 40)} variant="body1" color="text.primary">{paragraph}</Typography>
-              ))}
+              {section.blocks.map((block, j) => <Block key={j} block={block} />)}
             </Box>
           </Box>
         ))}
