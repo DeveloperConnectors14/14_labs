@@ -129,6 +129,22 @@ export function unsubscribe(token) {
   return true;
 }
 
+// All subscribers for the private admin list, newest first. Tokens are left out on
+// purpose: anyone holding one could confirm or unsubscribe that address.
+export function listSubscribers(status) {
+  const columns = "email, status, created_at AS createdAt, confirmed_at AS confirmedAt, unsubscribed_at AS unsubscribedAt";
+  const conn = open();
+  const subscribers = status
+    ? conn.prepare(`SELECT ${columns} FROM subscribers WHERE status = ? ORDER BY id DESC`).all(status)
+    : conn.prepare(`SELECT ${columns} FROM subscribers ORDER BY id DESC`).all();
+  const counts = { total: 0, confirmed: 0, pending: 0, unsubscribed: 0 };
+  for (const row of conn.prepare("SELECT status, COUNT(*) AS n FROM subscribers GROUP BY status").all()) {
+    counts[row.status] = row.n;
+    counts.total += row.n;
+  }
+  return { ...counts, subscribers };
+}
+
 // Confirmed subscribers who have not yet received this issue (failed sends are retried).
 export function listRecipients(issueId) {
   return open()

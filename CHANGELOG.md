@@ -18,6 +18,7 @@ User-visible changes to the 14Labs website.
 - Issue pages show the key points first in an "In short" box, an optional "By …" line, and an "All issues" link at the top. Newsletter pages don't repeat the signup box in the footer.
 - First newsletter issue: "China is the world's biggest wheat grower. Is its farming ready for a hotter, drier world?", by the Research Team. This also turns on the newsletter signup across the site.
 - Issues can now hold links, bold and italic text, tables, lists and charts, in both the web page and the email. Charts open full size when clicked.
+- Private `GET /api/newsletter/subscribers` endpoint to list newsletter subscribers and counts per status. It needs the newsletter admin token and never returns tokens.
 
 ### Removed
 - The sample newsletter issue.
