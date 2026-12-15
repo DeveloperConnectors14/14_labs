@@ -39,7 +39,7 @@ Not in scope:
 
 **Visitor who subscribes**
 
-1. Enters their email in the signup box (on the newsletter pages and in the footer).
+1. Enters their email in the signup box (on the newsletter pages).
 2. Sees: "Check your inbox to confirm."
 3. Receives a confirmation email and clicks the link.
 4. Lands on a page with a **Confirm subscription** button and clicks it.
@@ -98,7 +98,7 @@ The extra button click matters. Email security scanners open links in emails aut
 | `/newsletter/<id>` | Issue page in the style of the paper pages: header, date, sections, related papers, and the signup box at the end. Built at deploy time, like the paper pages. Unknown ids return 404. |
 | `/newsletter/confirm` | Page with the **Confirm subscription** button. |
 | `/newsletter/unsubscribe` | Page with the **Unsubscribe** button. |
-| Footer | Small signup box, and a "Newsletter" link in the Research column. |
+| Footer | A "Newsletter" link in the Research column. The footer signup box was removed on 2026-12-15; a dedicated signup is planned. |
 | Navbar | One new row in the Research hover panel, under the "Focus areas" and "Latest papers" columns: the latest issue's title (links to the issue) and "All issues →" (links to `/newsletter`). The same row appears in the phone menu when Research is expanded. The panel keeps its width. No separate navbar link until a few issues exist. |
 | Search data | Each issue page sets its own title, description and share image. (The site has no sitemap file yet.) Confirm and unsubscribe pages are marked "noindex". |
 
@@ -151,7 +151,7 @@ The `sends` table makes sending safe to repeat. Nobody gets the same issue twice
 | `src/lib/rateLimit.js` | Signup limits per IP address and per email. |
 | `src/data/newsletter.js` | Issue content. |
 | `src/services/dataService.js` | Adds `getNewsletterIssues()` and `getNewsletterIssue(id)`. |
-| `src/components/newsletter/` | `NewsletterSignup` (panel, stacked and footer versions), `IssueCards` (latest issue, grid card), `IssueArticle`, `SubscriptionStatus` (confirm and unsubscribe cards). These reuse `GradientHero`, `ArticleParts`, `ShareButton`, `CallSection` and the existing tokens. |
+| `src/components/newsletter/` | `NewsletterSignup` (panel, stacked and footer versions; the footer version is unused since 2026-12-15), `IssueCards` (latest issue, grid card), `IssueArticle`, `SubscriptionStatus` (confirm and unsubscribe cards). These reuse `GradientHero`, `ArticleParts`, `ShareButton`, `CallSection` and the existing tokens. |
 | `src/app/newsletter/…` | The pages listed in section 5. |
 | `src/app/api/newsletter/…` | The endpoints in 6.3. |
 
