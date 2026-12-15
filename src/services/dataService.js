@@ -164,7 +164,7 @@ const navMenus = {
       : { eyebrow: newsletter.name, label: "Coming soon", href: "/newsletter" },
     footer: [
       { label: "All research", href: "/#research" },
-      { label: "Research team", href: "/#team" },
+      { label: "Research team", href: "/about-us#team" },
     ],
   },
 };

@@ -4,7 +4,6 @@ import CaseStudies from "@/components/home/CaseStudies";
 import CallSection from "@/components/general/CallSection";
 import ResearchSection from "@/components/research/ResearchSection";
 import ResearchAreas from "@/components/research/ResearchAreas";
-import TeamSection from "@/components/home/TeamSection";
 
 function Home() {
   return (
@@ -12,7 +11,6 @@ function Home() {
       <HeroSection />
       <ResearchSection />
       <ResearchAreas />
-      <TeamSection />
       <ServicesSection />
       <CaseStudies />
       <CallSection contact={true} />

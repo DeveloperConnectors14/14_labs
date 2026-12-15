@@ -95,7 +95,7 @@ function IssueArticle({ issue, newsletterName }) {
             {/* Issues are written by our team, so the byline links to the team section. */}
             <Box
               component={Link}
-              href="/#team"
+              href="/about-us#team"
               sx={{ color: "text.primary", fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline", textDecorationColor: (theme) => theme.palette.secondary.main, textUnderlineOffset: "3px" } }}
             >
               {joinNames(issue.authors)}
