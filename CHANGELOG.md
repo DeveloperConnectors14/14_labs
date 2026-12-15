@@ -5,6 +5,9 @@ User-visible changes to the 14Labs website.
 ## [Unreleased]
 
 ### Added
+- "News" menu in the navbar, after Case studies: the latest newsletter issues and the blog. The newsletter row moves there from the Research menu.
+- `/blog` page saying the blog is coming soon, with what it will cover and links to read now. "Blog · Coming soon" also appears in the News menu and the footer.
+- "News" column in the footer with Newsletter and Blog.
 - "Research team" section on the About page, after "Our values": Faisal Ali, Mehmood Ul Haq and Muhammad Ilyas in one compact row, each with a small photo, role, degree and portfolio/LinkedIn links.
 - Team roles: Faisal Ali is Director of Research, Mehmood Ul Haq is Lead AI/ML Researcher.
 - "Research team" link in the Research menu (desktop and phone), next to "All research".

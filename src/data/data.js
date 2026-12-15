@@ -4,6 +4,7 @@ export const navItems = [
   { label: "RESEARCH", path: "/#research", menu: "research" },
   { label: "SERVICES", path: "/#services" },
   { label: "CASE STUDIES", path: "/#case-studies" },
+  { label: "NEWS", path: "/newsletter", menu: "news" },
   { label: "ABOUT US", path: "/about-us" },
 ];
 
@@ -44,9 +45,15 @@ export const footerColumns = [
     links: [
       { label: "Publications", path: "/#research" },
       { label: "Our focus", path: "/#research-areas" },
-      // Marked "soon" by getFooterColumns() until a published issue exists.
-      { label: "Newsletter", path: "/newsletter", newsletter: true },
       { label: "Research team", path: "/about-us#team" },
+    ],
+  },
+  {
+    title: "News",
+    links: [
+      // Marked "Coming soon" by getFooterColumns() until a published issue / blog post exists.
+      { label: "Newsletter", path: "/newsletter", soonUnless: "newsletter" },
+      { label: "Blog", path: "/blog", soonUnless: "blog" },
     ],
   },
 ];
