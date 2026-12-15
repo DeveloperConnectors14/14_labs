@@ -20,6 +20,8 @@ User-visible changes to the 14Labs website.
 - First newsletter issue: "China is the world's biggest wheat grower. Is its farming ready for a hotter, drier world?", by the Research Team. This also turns on the newsletter signup across the site.
 - Issues can now hold links, bold and italic text, tables, lists and charts, in both the web page and the email. Charts open full size when clicked.
 - Private `GET /api/newsletter/subscribers` endpoint to list newsletter subscribers and counts per status. It needs the newsletter admin token and never returns tokens.
+- `npm run newsletter` command to list subscribers and send an issue from your own computer (dry run, test email, real send in batches).
+- The private newsletter endpoints lock an IP out for 15 minutes after 5 wrong admin tokens.
 
 ### Removed
 - The sample newsletter issue.

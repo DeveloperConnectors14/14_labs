@@ -6,7 +6,8 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start --webpack",
-    "lint": "eslint"
+    "lint": "eslint",
+    "newsletter": "node scripts/newsletter.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",

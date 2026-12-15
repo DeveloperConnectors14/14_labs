@@ -57,7 +57,7 @@ The extra button click matters. Email security scanners open links in emails aut
 1. Adds the issue to `src/data/newsletter.js`.
 2. Opens a PR into `staging` and checks the page on staging.14labs.co.
 3. Releases `staging` to `main`.
-4. On the server, sends a test email to themselves, then sends to all subscribers (see section 8).
+4. From their own computer, sends a test email to themselves, then sends to all subscribers with `npm run newsletter` (see section 8).
 
 ## 4. Content
 
@@ -177,9 +177,10 @@ The `sends` table makes sending safe to repeat. Nobody gets the same issue twice
 
 ### 6.5 Security and abuse protection
 
-- **Send endpoint:**
-  - Needs a secret token (`NEWSLETTER_ADMIN_TOKEN`).
-  - Is blocked in nginx, so it can only be called from the server itself.
+- **Send and subscribers endpoints:**
+  - Need a secret token (`NEWSLETTER_ADMIN_TOKEN`, at least 32 characters, compared in constant time). Without it they answer 404.
+  - 5 wrong tokens from one IP lock that IP out for 15 minutes (decided 2026-12-15).
+  - Not blocked in nginx (changed 2026-12-15), so the developer can call them from their own computer with `npm run newsletter`. If the token leaks, change it on the server and in `.env.local`.
 - **Subscribe endpoint:**
   - Hidden "honeypot" form field to catch bots.
   - Limit per IP address, using Cloudflare's `CF-Connecting-IP` header.
@@ -252,7 +253,6 @@ Owner: developer (Claude). Done when: the draft PR is open into `staging` and Ba
 |---|---|
 | Add a volume at `/app/data` for the live and staging containers | Abdullah |
 | Add the new `.env` settings on both sites | Abdullah |
-| Block `/api/newsletter/send` and `/api/newsletter/subscribers` in nginx for outside traffic | Abdullah |
 | Check SPF, DKIM and DMARC for 14labs.co on Stalwart, so mail does not land in spam | Abdullah |
 | Create `newsletter@14labs.co`, if chosen in Phase 0 | Abdullah |
 | Include the subscriber database in server backups | Abdullah |
@@ -270,7 +270,7 @@ volumes:
   website-data:
 ```
 
-The nginx rule should return 404 for `/api/newsletter/send` and `/api/newsletter/subscribers` (only calls to `localhost:3000` or `localhost:3007` from the server itself reach it).
+No nginx rule is needed for the newsletter: the send and subscribers endpoints stay reachable and are protected by the token (see 6.5).
 
 ### Phase 3: Test on staging
 
@@ -318,23 +318,21 @@ Owner: developer and Abdullah. Done when: one week has been sent automatically, 
 
 ## 8. Sending an issue by hand (after launch)
 
-On the server:
+From your own computer, in the project folder. `npm run newsletter` reads `SITE_URL` and `NEWSLETTER_ADMIN_TOKEN` from `.env.local`; the token must match the one on that site's server.
 
 ```sh
-# 1. Count recipients without sending
-curl -s -X POST http://localhost:3000/api/newsletter/send \
-  -H "Authorization: Bearer $NEWSLETTER_ADMIN_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"issueId":"2026-12-agriculture-01","dryRun":true}'
-
-# 2. Send a test to yourself
-#    (same command with "testTo":"you@14labs.co" instead of "dryRun")
-
-# 3. Send to all subscribers
-#    (same command with only "issueId")
+npm run newsletter -- list                                    # everyone, with counts
+npm run newsletter -- list confirmed                          # one group: pending, confirmed or unsubscribed
+npm run newsletter -- send <issue-id> --dry-run               # count who would get it, send nothing
+npm run newsletter -- send <issue-id> --test you@14labs.co    # send it only to you
+npm run newsletter -- send <issue-id>                         # send to every confirmed subscriber (asks "yes" first)
 ```
 
-Use port 3000 for live and 3007 for staging. Replace `localhost:3000` if the container is only reachable by its Docker network name. The reply is JSON: `toSend` and `alreadySent` for a dry run; `sent`, `failed` and `alreadySent` for a real send. A draft issue can only be sent with `testTo`.
+- Add `--local` for `http://localhost:3000` (with Mailpit), or `--live` for `https://14labs.co` (needs `NEWSLETTER_LIVE_ADMIN_TOKEN` in `.env.local`, the live site's token).
+- A real send goes in batches of 50 (`limit` in the request), so no request runs into Cloudflare's 100-second limit.
+- Running a send again is safe: nobody gets the same issue twice, and failed addresses are retried.
+- A draft issue can only be sent with `--test`.
+- The script calls `GET /api/newsletter/subscribers` and `POST /api/newsletter/send` (`{ issueId, dryRun?, testTo?, limit? }`) with `Authorization: Bearer <token>`; `curl` works too.
 
 ## 9. Risks
 

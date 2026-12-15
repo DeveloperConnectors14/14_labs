@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { isAdmin } from "@/lib/adminAuth";
+import { adminGuard } from "@/lib/adminAuth";
 import { listSubscribers } from "@/lib/subscribers";
 
-// Lists newsletter subscribers. Private: needs `Authorization: Bearer <NEWSLETTER_ADMIN_TOKEN>`,
-// and like /api/newsletter/send it should be blocked by nginx for outside traffic.
+// Lists newsletter subscribers. Private: needs `Authorization: Bearer <NEWSLETTER_ADMIN_TOKEN>`;
+// 5 wrong tokens from one IP lock it out for 15 minutes. Easiest to call with
+// `npm run newsletter -- list` (scripts/newsletter.mjs).
 //
 //   GET /api/newsletter/subscribers                    everyone, with counts per status
 //   GET /api/newsletter/subscribers?status=confirmed   only one status (pending, confirmed, unsubscribed)
@@ -13,7 +14,8 @@ export const dynamic = "force-dynamic";
 const STATUSES = ["pending", "confirmed", "unsubscribed"];
 
 export async function GET(request) {
-  if (!isAdmin(request)) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  const denied = adminGuard(request);
+  if (denied) return denied;
 
   const status = request.nextUrl.searchParams.get("status");
   if (status && !STATUSES.includes(status)) {
