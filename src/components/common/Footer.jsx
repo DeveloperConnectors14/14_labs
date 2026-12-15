@@ -63,7 +63,7 @@ function Footer() {
                     </Grid>
                 ))}
 
-                <Grid size={{ xs: 12, md: 4 }}>
+                <Grid size={{ xs: 12, md: 2 }}>
                     <Typography variant="caption" sx={headingSx}>
                         Contact
                     </Typography>
