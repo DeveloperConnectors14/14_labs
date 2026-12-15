@@ -1,5 +1,5 @@
-import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { isAdmin } from "@/lib/adminAuth";
 import { getTransporter, siteUrl } from "@/lib/mailer";
 import { newsletterMailOptions } from "@/lib/newsletterSender";
 import { issueEmail } from "@/lib/newsletterEmail";
@@ -19,14 +19,6 @@ import { getNewsletterIssueForSending } from "@/services/dataService";
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function authorized(request) {
-  const secret = process.env.NEWSLETTER_ADMIN_TOKEN;
-  if (!secret || secret.length < 32) return false; // not configured: sending is switched off
-  const given = Buffer.from(request.headers.get("authorization") ?? "");
-  const expected = Buffer.from(`Bearer ${secret}`);
-  return given.length === expected.length && crypto.timingSafeEqual(given, expected);
-}
-
 const unsubscribeLink = (token) => `${siteUrl()}/newsletter/unsubscribe?token=${token}`;
 const oneClickLink = (token) => `${siteUrl()}/api/newsletter/unsubscribe?token=${token}`;
 
@@ -45,7 +37,7 @@ async function sendTo(issue, to, token) {
 }
 
 export async function POST(request) {
-  if (!authorized(request)) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!isAdmin(request)) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   let body;
   try {

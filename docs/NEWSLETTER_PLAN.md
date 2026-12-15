@@ -163,6 +163,7 @@ The `sends` table makes sending safe to repeat. Nobody gets the same issue twice
 | `/api/newsletter/confirm` | POST `{ token }` | Marks the subscriber as confirmed. |
 | `/api/newsletter/unsubscribe` | POST `{ token }` or one-click form post | Marks the subscriber as unsubscribed. |
 | `/api/newsletter/send` | POST, protected | `{ issueId, testTo? , dryRun? }`. `testTo` sends to one address only. `dryRun` only counts recipients. Otherwise it sends to all confirmed subscribers who have not received this issue yet. Returns counts: sent, skipped, failed. |
+| `/api/newsletter/subscribers` | GET, protected | Lists subscribers (email, status, dates; never tokens), newest first, with counts per status. `?status=pending|confirmed|unsubscribed` filters the list. |
 
 ### 6.4 Every newsletter email includes
 
@@ -251,7 +252,7 @@ Owner: developer (Claude). Done when: the draft PR is open into `staging` and Ba
 |---|---|
 | Add a volume at `/app/data` for the live and staging containers | Abdullah |
 | Add the new `.env` settings on both sites | Abdullah |
-| Block `/api/newsletter/send` in nginx for outside traffic | Abdullah |
+| Block `/api/newsletter/send` and `/api/newsletter/subscribers` in nginx for outside traffic | Abdullah |
 | Check SPF, DKIM and DMARC for 14labs.co on Stalwart, so mail does not land in spam | Abdullah |
 | Create `newsletter@14labs.co`, if chosen in Phase 0 | Abdullah |
 | Include the subscriber database in server backups | Abdullah |
@@ -269,7 +270,7 @@ volumes:
   website-data:
 ```
 
-The nginx rule should return 404 for `/api/newsletter/send` (only calls to `localhost:3000` or `localhost:3007` from the server itself reach it).
+The nginx rule should return 404 for `/api/newsletter/send` and `/api/newsletter/subscribers` (only calls to `localhost:3000` or `localhost:3007` from the server itself reach it).
 
 ### Phase 3: Test on staging
 
