@@ -97,8 +97,25 @@ async function call(path, { method = "GET", body } = {}) {
   } catch (err) {
     fail(`Could not reach ${site} (${err.cause?.code ?? err.message}).${local ? " Is `npm run dev` running?" : ""}`);
   }
-  const data = await res.json().catch(() => null);
+  const text = await res.text();
+  let data = null;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    // Not JSON: the reply came from something other than our API (see below).
+  }
   if (res.ok && data) return data;
+  // Our API always answers in JSON. A non-JSON 403/404 from nginx means the web
+  // server blocks the path; any other non-JSON 404 means the site has no such API yet.
+  if (!data && (res.status === 403 || res.status === 404)) {
+    if (/nginx/i.test(text)) {
+      fail(
+        `${site}${path} is blocked by the web server in front of the site (nginx ${res.status}).\n` +
+          "Ask the server admin to remove the nginx block for this path; the admin token protects it."
+      );
+    }
+    fail(`${site} doesn't have this newsletter feature yet (deploy the latest code there first).`);
+  }
   if (res.status === 404 && data?.error === "Not found") {
     fail(`${site} said "not found": the token is wrong, or the site doesn't have this feature yet.`);
   }
