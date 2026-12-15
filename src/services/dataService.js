@@ -123,13 +123,12 @@ export const getReadingMinutes = (issue) => {
 // Footer columns: "Newsletter" is added to Research once an issue is published;
 // before that, the same link marked "Coming soon".
 export const getFooterColumns = () =>
-  footerColumns.map((column) => {
-    if (column.title !== "Research") return column;
-    const link = hasNewsletter()
-      ? { label: "Newsletter", path: "/newsletter" }
-      : { label: "Newsletter", path: "/newsletter", soon: true };
-    return { ...column, links: [...column.links, link] };
-  });
+  footerColumns.map((column) => ({
+    ...column,
+    links: column.links.map(({ newsletter: isNewsletter, ...link }) =>
+      isNewsletter && !hasNewsletter() ? { ...link, soon: true } : link
+    ),
+  }));
 
 // Hover-panel contents for the navbar (see `menu` in navItems). Built from the
 // existing data, so new papers and case studies appear automatically.
@@ -164,7 +163,7 @@ const navMenus = {
       : { eyebrow: newsletter.name, label: "Coming soon", href: "/newsletter" },
     footer: [
       { label: "All research", href: "/#research" },
-      { label: "Research team", href: "/#team" },
+      { label: "Research team", href: "/about-us#team" },
     ],
   },
 };

@@ -3,10 +3,11 @@ import { Box, Typography } from "@mui/material";
 import { getTeam, getTeamSection } from "@/services/dataService";
 import { FONT_MONO, NAV_SCROLL_MARGIN, SECTION_PX, SECTION_PY, TILE_RADIUS } from "@/theme/tokens";
 
-// "Research team" on the homepage (/#team). Kept compact: heading with one
-// intro line, then one row of people from laptop width up (small photo, text
-// beside it, a thin line above each like "Our focus"). Phones and tablets
-// show the same rows stacked.
+// "Research team" on the About page (/about-us#team), after "Our values" and
+// separated from it by the same thin divider as mission and values. Kept compact:
+// heading with one intro line, then one row of people from laptop width up (small
+// photo, text beside it, a thin line above each like "Our focus"). Phones and
+// tablets show the same rows stacked.
 
 // Links shown on the cards, in this order (others in the data are not shown).
 const LINK_LABELS = { portfolio: "Portfolio", linkedin: "LinkedIn" };
@@ -83,26 +84,28 @@ function TeamSection() {
 
   return (
     <Box component="section" id="team" sx={{ px: SECTION_PX, py: SECTION_PY, scrollMarginTop: NAV_SCROLL_MARGIN }}>
-      <Typography variant="h2" sx={{ color: "text.primary" }}>
-        {title}{" "}
-        <Box component="span" sx={{ color: "text.secondary" }}>
-          {highlight}
+      <Box sx={{ borderTop: 1, borderColor: "divider", pt: { xs: 4, md: 6 } }}>
+        <Typography variant="h2" sx={{ color: "text.primary" }}>
+          {title}{" "}
+          <Box component="span" sx={{ color: "text.secondary" }}>
+            {highlight}
+          </Box>
+        </Typography>
+        <Typography variant="body1" color="text.primary" sx={{ mt: 1.5, maxWidth: 640 }}>
+          {intro}
+        </Typography>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
+            gap: { xs: 3, md: 4 },
+            mt: { xs: 3, md: 4 },
+          }}
+        >
+          {team.map((member) => (
+            <MemberCard key={member.name} member={member} />
+          ))}
         </Box>
-      </Typography>
-      <Typography variant="body1" color="text.primary" sx={{ mt: 1.5, maxWidth: 640 }}>
-        {intro}
-      </Typography>
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
-          gap: { xs: 3, md: 4 },
-          mt: { xs: 3, md: 4 },
-        }}
-      >
-        {team.map((member) => (
-          <MemberCard key={member.name} member={member} />
-        ))}
       </Box>
     </Box>
   );

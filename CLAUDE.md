@@ -29,7 +29,7 @@ Other standing rules:
 - Logo far left, links right beside it: **Research · Services · Case studies · About us**. There's no Contact link. Research, Services and Case studies are homepage sections (`/#research`, `/#services`, `/#case-studies`); only About us is a separate page.
 - Right-hand button: **"Let's connect"** (→ `/contact`), 15px text. Links are also 15px (IBM Plex Mono, weight 500, capitals).
 - **Height: 64px on phones/tablets, 72px from laptops up** (was 80–104px; changed 2026-10-26). Set once as `NAV_HEIGHT` in `tokens.js`; the bar, its spacer, the mobile menu and the `/#anchor` scroll offset (`NAV_SCROLL_MARGIN`) all use it, so change it only there.
-- **Research hover panel (2026-10-26):** hovering **Research** (150 ms delay; 200 ms grace when leaving) opens a small panel: *Focus areas* (the 4 areas with icons, linking to `/#focus-<topic>`, which opens and scrolls to that row in "Our focus") and *Latest papers* (the 3 most recently published, with dates), plus "All research →" (`/#research`) and "Research team →" (`/#team`). Built from data by `getNavMenus()` in `dataService.js` (`menu` key on the nav item); components in `src/components/common/NavMenu.jsx`. The label stays a link; a small arrow beside it opens the panel by click or keyboard, Escape closes it. The bar turns solid while the panel is open. On phones, Research has an expand arrow in the menu showing the same links. **Only Research has a panel** (a Case studies panel was built and removed at the user's request; Services and About have no sub-pages).
+- **Research hover panel (2026-10-26):** hovering **Research** (150 ms delay; 200 ms grace when leaving) opens a small panel: *Focus areas* (the 4 areas with icons, linking to `/#focus-<topic>`, which opens and scrolls to that row in "Our focus") and *Latest papers* (the 3 most recently published, with dates), plus "All research →" (`/#research`) and "Research team →" (`/about-us#team`). Built from data by `getNavMenus()` in `dataService.js` (`menu` key on the nav item); components in `src/components/common/NavMenu.jsx`. The label stays a link; a small arrow beside it opens the panel by click or keyboard, Escape closes it. The bar turns solid while the panel is open. On phones, Research has an expand arrow in the menu showing the same links. **Only Research has a panel** (a Case studies panel was built and removed at the user's request; Services and About have no sub-pages).
 - **Side margins = page margins** (`SECTION_PX`: 16px phones, 32px desktop; toolbar `disableGutters`). The logo has no button padding and the phone menu icon is pulled into its padding (`mr: -1`), so the logo and the right-hand button/icon line up exactly with the content below.
 - On `/` and `/research/*` the bar is transparent over the dark hero (white links, an **all-white** `logo-white.svg`) and turns solid white, with the colour logo, on scroll or when the mobile menu opens. Other pages use the solid white bar.
 
@@ -49,9 +49,9 @@ Other standing rules:
   - Never phrase these as partners or "worked with". They are co-authors' affiliations.
 
 ### Homepage order (`src/app/page.jsx`)
-Hero → Research carousel → Our focus (research areas) → Research team (`/#team`) → Services → Case studies → contact call to action. (The short mid-page call-to-action box was removed as repetitive.)
+Hero → Research carousel → Our focus (research areas) → Services → Case studies → contact call to action. (The short mid-page call-to-action box was removed as repetitive.)
 
-Removed from the homepage: pricing, "Challenges we can overcome", research output/impact stats, "What sets us apart", tech stack, testimonials, trusted brands, and the research team (moved to About).
+Removed from the homepage: pricing, "Challenges we can overcome", research output/impact stats, "What sets us apart", tech stack, testimonials, trusted brands, and the research team (on the homepage 2026-12-10 to 2026-12-14, then moved to About at the user's request).
 
 ### Research carousel (`src/components/research/`)
 - Directly under the hero, with no heading text. Its background stays light (a dark section behind the cards was tried and rejected).
@@ -127,14 +127,15 @@ Sections in order:
 1. Vision as the headline: "Machine learning research that solves humanity's real problems", then one paragraph (the four research-area tags were removed as repetitive)
 2. Mission
 3. Four values from the "14Labs Research – Main Document"
+4. Research team (`TeamSection`, anchor `/about-us#team`), after the values with the same thin divider
 
 Layout (polished 2026-10-26): mission and values share one two-column layout ("Our **mission**" / "Our **values**" heading on the left, content on the right, a thin divider between); the mission is plain large navy text (no box). The intro paragraph names the four focus areas. All copy (`vision`, `visionHighlight`, `intro`, `mission`) lives in `about` in `data.js`.
-4. Contact call to action
+5. Contact call to action
 
-The research stats and the Research team section were removed at the user's request ("for now"); `ResearchTeam.jsx`, the `team` data and photos are kept so the team can be restored with one line.
+The research stats were removed at the user's request ("for now"). The old large-card `ResearchTeam.jsx` is unused.
 
 ### Research team (`team` in `data.js`)
-- **Homepage section (2026-12-10):** `src/components/home/TeamSection.jsx`, after "Our focus", anchor `/#team` (chosen over the About page because few visitors go there). Heading/intro from `teamSection` in `data.js`; people in `team` order (Faisal, Mehmood, Ilyas). Compact on purpose (user found big photo cards too large): heading with the intro under it, then one row of three from laptop width up, each a 96px photo with name, role, `education` and only portfolio/LinkedIn links beside it and a thin line above (like "Our focus"); stacked rows on phones and tablets. Newsletter issue bylines link to `/#team`. Design mockup: `design/research-team-mockup.html`.
+- **About page section (moved from the homepage on 2026-12-14 at the user's request; it was on the homepage from 2026-12-10 because few visitors open About):** `src/components/research/TeamSection.jsx`, after "Our values", anchor `/about-us#team`. Heading/intro from `teamSection` in `data.js`; people in `team` order (Faisal, Mehmood, Ilyas). Compact on purpose (user found big photo cards too large): heading with the intro under it, then one row of three from laptop width up, each a 96px photo with name, role, `education` and only portfolio/LinkedIn links beside it and a thin line above (like "Our focus"); stacked rows on phones and tablets. Newsletter issue bylines and the Research menu's "Research team →" link to `/about-us#team`. Design mockup: `design/research-team-mockup.html`.
 - Faisal Ali, Mehmood Ul Haq and Muhammad Ilyas. Photos come from the research doc's Drive links.
 - Ilyas's role and bio were drafted from his portfolio and need confirming.
 - `aliases` and `otherTeamAuthors` (Muhammad Baqir) control the bold names in author lists.
@@ -161,7 +162,7 @@ Four columns: brand/tagline/location, Explore, Research (Publications, Our focus
   - DFKI, Osaka and Pittsburgh are public domain, but they're still trademarks.
 - **Unused files to delete** (deleting was blocked earlier):
   - `src/components/home/`: `PricingSection.jsx`, `ChallengesSection.jsx`, `SuccessStories.jsx` (the only remaining lint errors), `TrustedBrands.jsx`, `ImpactSection.jsx`, `WhyChooseUs.jsx`, `ToolsSection.jsx`
-  - `src/components/research/ResearchTeam.jsx` is unused on the homepage but used on About, so **keep it**.
+  - `src/components/research/ResearchTeam.jsx` (old large-card team section, replaced by `TeamSection.jsx`)
   - Old images in `public/media`: `trustedBrand1–6.png`, `person.png`, `challangeIcon1–4.png`, `feature1–3.png`, `service1.png`, `hero.png`, `hero-research.webp`
   - Unused partner logos: `partners/rptu*`, `partners/gazi*`
   - Unused tech logos: `tech_stacks/pytorch|tensorflow|scikitlearn|jupyter-original.svg`

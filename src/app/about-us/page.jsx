@@ -1,4 +1,5 @@
 import CallSection from "@/components/general/CallSection";
+import TeamSection from "@/components/research/TeamSection";
 import { keepHyphenatedWords } from "@/components/general/ArticleParts";
 import { getAbout, getValues } from "@/services/dataService";
 import { Box, Typography, Grid } from "@mui/material";
@@ -73,7 +74,7 @@ function AboutUs() {
                 </Grid>
             </Box>
 
-            <Box component="section" sx={{ px: SECTION_PX, py: SECTION_PY }}>
+            <Box component="section" sx={{ px: SECTION_PX, pt: SECTION_PY }}>
                 <Grid container spacing={{ xs: 3, md: 6 }} sx={{ borderTop: 1, borderColor: "divider", pt: { xs: 4, md: 6 } }}>
                     <Grid size={{ xs: 12, md: 5 }}>
                         <SectionHeading word="values" />
@@ -103,6 +104,8 @@ function AboutUs() {
                     </Grid>
                 </Grid>
             </Box>
+
+            <TeamSection />
 
             <CallSection contact={true} />
         </Box>

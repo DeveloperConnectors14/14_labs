@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Box, Button, OutlinedInput, Typography } from "@mui/material";
+import { Box, Button, Grid, OutlinedInput, Typography } from "@mui/material";
 import { Check } from "@mui/icons-material";
 import { getNewsletter } from "@/services/dataService";
 import { BUTTON_RADIUS, CARD_RADIUS, TILE_RADIUS, SOFT_GRADIENT } from "@/theme/tokens";
@@ -117,15 +117,19 @@ function NewsletterSignup({ variant = "panel", title }) {
 
   if (variant === "footer") {
     return (
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 2, md: 4 }, alignItems: "center" }}>
-        <Box>
+      // Same grid and spacing as the footer columns above, so the form starts
+      // under the Research column. The text is centred on the 46px input only.
+      <Grid container spacing={{ xs: 2, md: 3 }} sx={{ alignItems: "flex-start" }}>
+        <Grid size={{ xs: 12, md: 6 }} sx={{ minHeight: { md: 46 }, display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <Typography variant="body2" sx={{ fontWeight: 600, color: "text.primary" }}>{newsletter.name}</Typography>
           <Typography variant="body2" color="text.grey">
             Our {newsletter.topic.toLowerCase()} research, explained. One email a week.
           </Typography>
-        </Box>
-        <SignupForm compact />
-      </Box>
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <SignupForm compact />
+        </Grid>
+      </Grid>
     );
   }
 

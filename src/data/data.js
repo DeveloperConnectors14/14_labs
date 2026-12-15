@@ -44,6 +44,9 @@ export const footerColumns = [
     links: [
       { label: "Publications", path: "/#research" },
       { label: "Our focus", path: "/#research-areas" },
+      // Marked "soon" by getFooterColumns() until a published issue exists.
+      { label: "Newsletter", path: "/newsletter", newsletter: true },
+      { label: "Research team", path: "/about-us#team" },
     ],
   },
 ];
@@ -663,7 +666,7 @@ export const values = [
 // 14Labs people without a profile card, still highlighted in author lists.
 export const otherTeamAuthors = ["Muhammad Baqir"];
 
-// "Research team" section on the homepage (/#team). Cards come from `team`
+// "Research team" section on the About page (/about-us#team). Cards come from `team`
 // below, in this order (Faisal, Mehmood, Ilyas); only portfolio and LinkedIn
 // links are shown there.
 export const teamSection = {
