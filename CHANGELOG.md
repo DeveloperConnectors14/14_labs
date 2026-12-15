@@ -11,12 +11,12 @@ User-visible changes to the 14Labs website.
 - "Research team" link in the footer's Research column, after "Newsletter".
 - The "By …" line on newsletter issues links to the team section.
 - The photo in "Our focus" changes with the open area (Energy, Materials, Environment, Agriculture).
-- Newsletter: a `/newsletter` page listing issues, one page per issue, and a signup box on those pages and in the footer.
+- Newsletter: a `/newsletter` page listing issues, one page per issue, and a signup box on those pages. The footer has a "Newsletter" link but no signup box.
 - Signup with email confirmation: subscribers are only added after they click the link in the confirmation email and confirm on the site.
 - Unsubscribe page, and a one-click unsubscribe link in every newsletter email.
 - The latest issue appears in the Research menu in the navbar, and "Newsletter" in the footer's Research column.
 - Until the first issue is published, the footer shows "Newsletter · Coming soon" and `/newsletter` is a short "coming soon" page with no signup. The Research menu shows "Newsletter · Coming soon". Signup boxes stay hidden.
-- Issue pages show the key points first in an "In short" box, an optional "By …" line, and an "All issues" link at the top. Newsletter pages don't repeat the signup box in the footer.
+- Issue pages show the key points first in an "In short" box, an optional "By …" line, and an "All issues" link at the top.
 - First newsletter issue: "China is the world's biggest wheat grower. Is its farming ready for a hotter, drier world?", by the Research Team. This also turns on the newsletter signup across the site.
 - Issues can now hold links, bold and italic text, tables, lists and charts, in both the web page and the email. Charts open full size when clicked.
 - Private `GET /api/newsletter/subscribers` endpoint to list newsletter subscribers and counts per status. It needs the newsletter admin token and never returns tokens.
@@ -27,5 +27,4 @@ User-visible changes to the 14Labs website.
 - The sample newsletter issue.
 
 ### Changed
-- The footer newsletter signup lines up with the footer columns: the email box starts under "Research", and the text on the left is level with the email box.
 - On paper and newsletter-issue pages, the caption and title in the header now sit in the same centred column as the text below, with equal space on both sides. The title is 2px smaller and its lines fill the column.
