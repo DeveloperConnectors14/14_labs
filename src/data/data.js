@@ -44,6 +44,9 @@ export const footerColumns = [
     links: [
       { label: "Publications", path: "/#research" },
       { label: "Our focus", path: "/#research-areas" },
+      // Marked "soon" by getFooterColumns() until a published issue exists.
+      { label: "Newsletter", path: "/newsletter", newsletter: true },
+      { label: "Research team", path: "/about-us#team" },
     ],
   },
 ];

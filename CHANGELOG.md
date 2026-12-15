@@ -8,6 +8,7 @@ User-visible changes to the 14Labs website.
 - "Research team" section on the About page, after "Our values": Faisal Ali, Mehmood Ul Haq and Muhammad Ilyas in one compact row, each with a small photo, role, degree and portfolio/LinkedIn links.
 - Team roles: Faisal Ali is Director of Research, Mehmood Ul Haq is Lead AI/ML Researcher.
 - "Research team" link in the Research menu (desktop and phone), next to "All research".
+- "Research team" link in the footer's Research column, after "Newsletter".
 - The "By …" line on newsletter issues links to the team section.
 - The photo in "Our focus" changes with the open area (Energy, Materials, Environment, Agriculture).
 - Newsletter: a `/newsletter` page listing issues, one page per issue, and a signup box on those pages and in the footer.
@@ -23,4 +24,5 @@ User-visible changes to the 14Labs website.
 - The sample newsletter issue.
 
 ### Changed
+- The footer newsletter signup lines up with the footer columns: the email box starts under "Research", and the text on the left is level with the email box.
 - On paper and newsletter-issue pages, the caption and title in the header now sit in the same centred column as the text below, with equal space on both sides. The title is 2px smaller and its lines fill the column.
