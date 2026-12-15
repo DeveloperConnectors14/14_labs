@@ -11,7 +11,7 @@ For every request from now on:
 3. **Then build it**, and verify it: lint, production build, and headless-browser screenshots at desktop (~1709px and 1366px) and mobile (390px). Look at the screenshots.
 
 Other standing rules:
-- Work on branch `feature/next-changes`. Don't commit, push or open PRs unless asked.
+- **Branches (standardised 2026-11-24):** `main` = live on 14labs.co (GitHub default), `staging` = preview on staging.14labs.co. Each change gets its own short-lived branch from `staging`, named `feature/<what>`, `fix/<what>` or `docs/<what>`; PR it into `staging`, check staging.14labs.co, then PR `staging` → `main` to release, and delete the change branch after merging. Don't commit, push or open PRs unless asked.
 - Keep code well structured and optimised: data lives in `src/data/*.js` and is read only through `src/services/dataService.js`. Reuse existing components, tokens (`src/theme/tokens.js`) and theme styles instead of adding one-off styles.
 - Ask before spending paid AI credits (Figma/Canva image generation), and confirm the target account first.
 
@@ -29,7 +29,7 @@ Other standing rules:
 - Logo far left, links right beside it: **Research · Services · Case studies · About us**. There's no Contact link. Research, Services and Case studies are homepage sections (`/#research`, `/#services`, `/#case-studies`); only About us is a separate page.
 - Right-hand button: **"Let's connect"** (→ `/contact`), 15px text. Links are also 15px (IBM Plex Mono, weight 500, capitals).
 - **Height: 64px on phones/tablets, 72px from laptops up** (was 80–104px; changed 2026-10-26). Set once as `NAV_HEIGHT` in `tokens.js`; the bar, its spacer, the mobile menu and the `/#anchor` scroll offset (`NAV_SCROLL_MARGIN`) all use it, so change it only there.
-- **Research hover panel (2026-10-26):** hovering **Research** (150 ms delay; 200 ms grace when leaving) opens a small panel: *Focus areas* (the 4 areas with icons, linking to `/#focus-<topic>`, which opens and scrolls to that row in "Our focus") and *Latest papers* (the 3 most recently published, with dates), plus "All research →" (`/#research`). Built from data by `getNavMenus()` in `dataService.js` (`menu` key on the nav item); components in `src/components/common/NavMenu.jsx`. The label stays a link; a small arrow beside it opens the panel by click or keyboard, Escape closes it. The bar turns solid while the panel is open. On phones, Research has an expand arrow in the menu showing the same links. **Only Research has a panel** (a Case studies panel was built and removed at the user's request; Services and About have no sub-pages).
+- **Research hover panel (2026-10-26):** hovering **Research** (150 ms delay; 200 ms grace when leaving) opens a small panel: *Focus areas* (the 4 areas with icons, linking to `/#focus-<topic>`, which opens and scrolls to that row in "Our focus") and *Latest papers* (the 3 most recently published, with dates), plus "All research →" (`/#research`) and "Research team →" (`/about-us#team`). Built from data by `getNavMenus()` in `dataService.js` (`menu` key on the nav item); components in `src/components/common/NavMenu.jsx`. The label stays a link; a small arrow beside it opens the panel by click or keyboard, Escape closes it. The bar turns solid while the panel is open. On phones, Research has an expand arrow in the menu showing the same links. **Only Research has a panel** (a Case studies panel was built and removed at the user's request; Services and About have no sub-pages).
 - **Side margins = page margins** (`SECTION_PX`: 16px phones, 32px desktop; toolbar `disableGutters`). The logo has no button padding and the phone menu icon is pulled into its padding (`mr: -1`), so the logo and the right-hand button/icon line up exactly with the content below.
 - On `/` and `/research/*` the bar is transparent over the dark hero (white links, an **all-white** `logo-white.svg`) and turns solid white, with the colour logo, on scroll or when the mobile menu opens. Other pages use the solid white bar.
 
@@ -51,7 +51,7 @@ Other standing rules:
 ### Homepage order (`src/app/page.jsx`)
 Hero → Research carousel → Our focus (research areas) → Services → Case studies → contact call to action. (The short mid-page call-to-action box was removed as repetitive.)
 
-Removed from the homepage: pricing, "Challenges we can overcome", research output/impact stats, "What sets us apart", tech stack, testimonials, trusted brands, and the research team (moved to About).
+Removed from the homepage: pricing, "Challenges we can overcome", research output/impact stats, "What sets us apart", tech stack, testimonials, trusted brands, and the research team (on the homepage 2026-12-10 to 2026-12-14, then moved to About at the user's request).
 
 ### Research carousel (`src/components/research/`)
 - Directly under the hero, with no heading text. Its background stays light (a dark section behind the cards was tried and rejected).
@@ -70,7 +70,7 @@ Removed from the homepage: pricing, "Challenges we can overcome", research outpu
 
 ### Paper pages (`src/app/research/[paperId]/page.jsx`)
 - Statically generated for every paper; unknown ids return 404.
-- Hero (`GradientHero`): full width, caption plus full title. **All 11 papers now have their own header photo** (`heroImg`, `research/<id>-hero.webp`, separate from the card image `img`; Unsplash, picked by the user from a contact sheet on 2026-10-26; credits in `publications.js` and `docs/IMAGE_GUIDE.md` §6a), shown behind the title with a dark navy fade (stronger on phones) and a soft text shadow. Optional `heroPosition` sets the crop (used for the fire and Ti6Al4V papers). Without `heroImg` the header falls back to the brand gradient. Title area up to 1300px wide with balanced wrapping, and hyphens shown as non-breaking (U+2011) so words like "meta-review" never split across lines; the stored title is unchanged.
+- Hero (`GradientHero`): full width, caption plus full title. **All 11 papers now have their own header photo** (`heroImg`, `research/<id>-hero.webp`, separate from the card image `img`; Unsplash, picked by the user from a contact sheet on 2026-10-26; credits in `publications.js` and `docs/IMAGE_GUIDE.md` §6a), shown behind the title with a dark navy fade (stronger on phones) and a soft text shadow. Optional `heroPosition` sets the crop (used for the fire and Ti6Al4V papers). Without `heroImg` the header falls back to the brand gradient. Caption and title start on the left edge of the 800px text column below (`alignToArticle`, column width `ARTICLE_WIDTH` in `tokens.js`; added 2026-12-03 so header and text line up), title in the same centred 800px column (equal space left and right; changed 2026-12-10), 2px smaller than the theme h1 (26 / 36 / 46px), wrapped with `text-wrap: pretty` so lines fill the column (balanced wrapping left a gap on the right), and hyphens shown as non-breaking (U+2011) so words like "meta-review" never split across lines; the stored title is unchanged.
 - Body sections, in order:
   1. Authors (team members in bold)
   2. View paper ↗ / DOI ↗ buttons
@@ -127,19 +127,30 @@ Sections in order:
 1. Vision as the headline: "Machine learning research that solves humanity's real problems", then one paragraph (the four research-area tags were removed as repetitive)
 2. Mission
 3. Four values from the "14Labs Research – Main Document"
+4. Research team (`TeamSection`, anchor `/about-us#team`), after the values with the same thin divider
 
 Layout (polished 2026-10-26): mission and values share one two-column layout ("Our **mission**" / "Our **values**" heading on the left, content on the right, a thin divider between); the mission is plain large navy text (no box). The intro paragraph names the four focus areas. All copy (`vision`, `visionHighlight`, `intro`, `mission`) lives in `about` in `data.js`.
-4. Contact call to action
+5. Contact call to action
 
-The research stats and the Research team section were removed at the user's request ("for now"); `ResearchTeam.jsx`, the `team` data and photos are kept so the team can be restored with one line.
+The research stats were removed at the user's request ("for now"). The old large-card `ResearchTeam.jsx` is unused.
 
 ### Research team (`team` in `data.js`)
+- **About page section (moved from the homepage on 2026-12-14 at the user's request; it was on the homepage from 2026-12-10 because few visitors open About):** `src/components/research/TeamSection.jsx`, after "Our values", anchor `/about-us#team`. Heading/intro from `teamSection` in `data.js`; people in `team` order (Faisal, Mehmood, Ilyas). Compact on purpose (user found big photo cards too large): heading with the intro under it, then one row of three from laptop width up, each a 96px photo with name, role, `education` and only portfolio/LinkedIn links beside it and a thin line above (like "Our focus"); stacked rows on phones and tablets. Newsletter issue bylines and the Research menu's "Research team →" link to `/about-us#team`. Design mockup: `design/research-team-mockup.html`.
 - Faisal Ali, Mehmood Ul Haq and Muhammad Ilyas. Photos come from the research doc's Drive links.
 - Ilyas's role and bio were drafted from his portfolio and need confirming.
 - `aliases` and `otherTeamAuthors` (Muhammad Baqir) control the bold names in author lists.
 
 ### Contact call to action (`src/components/general/CallSection.jsx`)
 - Used at the bottom of every page. Brand gradient box; content aligned to the page edge: headline, subline (85% white) and a small "Start a conversation →" pill on the left; email and phone as grouped, clickable rows with icons (`mailto:` / `tel:`) on the right. Only the contact version exists now; the `contact` prop is accepted but ignored.
+
+### Newsletter — built 2026-12-03 on `feature/newsletter`, not yet released
+- Plan and status: `docs/NEWSLETTER_PLAN.md` (RESEARCHTE-5); design mockup `docs/mockups/newsletter-mockup.html`.
+- Name **"Newsletter"** (renamed from "Research letter" on 2026-12-10 at the user's request; the `/newsletter` page caption is "Weekly · Agriculture" so the word isn't repeated), topic agriculture first. Issues live in `src/data/newsletter.js` (one entry builds both the web page and the email); a developer adds each issue. `draft: true` issues show only in `npm run dev` and can only be test-sent. Issue text uses a small block format (`src/lib/richText.js`: paragraphs with bold/italic/links, notes, lists, tables, figures); figures and covers must be PNG/JPG because mail apps don't show WebP. Issue 1 (China wheat, by "the Research Team", 2026-12-10) is the first real issue; the letter is weekly.
+- Pages: `/newsletter` (list + signup), `/newsletter/<id>` (issue, paper-page style), `/newsletter/confirm` and `/newsletter/unsubscribe` (button pages, noindex). Links: a latest-issue row in the Research dropdown (`highlight` in `getNavMenus()`), "Newsletter" in the footer Research column, and a footer signup row. **All of it stays hidden until a non-draft issue exists** (`hasNewsletter()`).
+- Issue page layout (2026-12-03): header aligned to the text column, "← All issues" link, optional byline (`authors`, plus `checkedByAuthors` only once the paper's authors have read it), date + Share on one line, key points as an "In short" box under the summary, previous/next links only when those issues exist. The footer signup row is hidden on `/newsletter*` pages.
+- Signup is double opt-in (confirm link valid 48 h, confirmed by a button click, same reply for every address, honeypot + rate limits). Subscribers are stored in SQLite via Node's built-in `node:sqlite` at `DATA_DIR/newsletter.sqlite` (`/app/data` in Docker; needs a volume). Only emails are stored.
+- Sending is by hand from the developer's own computer: `npm run newsletter -- list [status]` and `npm run newsletter -- send <issue-id> [--dry-run | --test <email>]` (`scripts/newsletter.mjs`; reads `SITE_URL` + `NEWSLETTER_ADMIN_TOKEN` from `.env.local`; `--local`, `--live` with `NEWSLETTER_LIVE_ADMIN_TOKEN`). It calls `GET /api/newsletter/subscribers` and `POST /api/newsletter/send` (`dryRun`, `testTo`, `limit`; real sends go in batches of 50 for Cloudflare's 100 s limit; repeats are safe). **These endpoints are not blocked in nginx** (decided 2026-12-15, so the user can manage the newsletter without SSH); they need the admin token, and 5 wrong tokens lock an IP out for 15 minutes (`adminGuard` in `src/lib/adminAuth.js`). One email per subscriber with a personal unsubscribe link and one-click `List-Unsubscribe` headers. Mail uses the shared `src/lib/mailer.js` (contact form uses it too). Settings: `.env.example`.
+- Open: Baqir's review; server setup by Abdullah (in progress 2026-12-15: volume, `.env`, SPF/DKIM/DMARC, backups, optional `newsletter@14labs.co`; no nginx block); real issues written and reviewed by the authors; automatic weekly sending later.
 
 ### Footer
 Four columns: brand/tagline/location, Explore, Research (Publications, Our focus), Contact (email, phone, LinkedIn, X). "© {year} 14Labs Research and Technology (Private) Limited · 283-B, GECHS Phase 3, Lahore, Pakistan. All rights reserved." (one line on desktop; on phones the company name and the address each get their own line) **No privacy policy page** (the user doesn't want one). Contact details come from `contactInfo` in `data.js`.
@@ -151,7 +162,7 @@ Four columns: brand/tagline/location, Explore, Research (Publications, Our focus
   - DFKI, Osaka and Pittsburgh are public domain, but they're still trademarks.
 - **Unused files to delete** (deleting was blocked earlier):
   - `src/components/home/`: `PricingSection.jsx`, `ChallengesSection.jsx`, `SuccessStories.jsx` (the only remaining lint errors), `TrustedBrands.jsx`, `ImpactSection.jsx`, `WhyChooseUs.jsx`, `ToolsSection.jsx`
-  - `src/components/research/ResearchTeam.jsx` is unused on the homepage but used on About, so **keep it**.
+  - `src/components/research/ResearchTeam.jsx` (old large-card team section, replaced by `TeamSection.jsx`)
   - Old images in `public/media`: `trustedBrand1–6.png`, `person.png`, `challangeIcon1–4.png`, `feature1–3.png`, `service1.png`, `hero.png`, `hero-research.webp`
   - Unused partner logos: `partners/rptu*`, `partners/gazi*`
   - Unused tech logos: `tech_stacks/pytorch|tensorflow|scikitlearn|jupyter-original.svg`
@@ -161,12 +172,13 @@ Four columns: brand/tagline/location, Explore, Research (Publications, Our focus
 ## Deployment
 
 - **Official flow:** merge on GitHub, then pull on the VM. Server: `14labs-new` (SSH alias), behind Cloudflare and nginx.
-  - **14labs.co** = `/opt/services/website` → `src/` tracks branch **`new-project`**, port 3000.
-  - **staging.14labs.co** = `/opt/services/website-staging` → `src/` tracks branch **`previous-live`** (the version that was live on 14labs.co just before the 2026-10-26 release, commit `4ab56cb`; kept as a fallback to compare with), port 3007. Before 2026-10-26 it ran `previous-site` (the pre-redesign site, commit `b505e41`), which is no longer hosted but kept in git.
+  - **14labs.co** = `/opt/services/website` → `src/` tracks branch **`main`**, port 3000.
+  - **staging.14labs.co** = `/opt/services/website-staging` → `src/` tracks branch **`staging`** (preview of upcoming changes), port 3007.
+  - **Old versions are archive tags, not branches** (2026-11-24): `archive/previous-live` (site just before the 2026-10-26 release; staging's old fallback), `archive/previous-site` (pre-redesign site, `b505e41`), `archive/old-main` (the old TypeScript `main`, last change 2026-05-05; it was GitHub's default and Vercel's production branch while 14labs.co ran `new-project`), `archive/site-revamp` (hadiscript's unmerged work, Sept 2026), `archive/use-cases`. Restore one with `git switch -c <name> archive/<tag>`. `new-project` was renamed to `main` (GitHub redirects the old name).
   - Deploy: `cd /opt/services/<site>/src && sudo -u abdullah git pull --ff-only origin <branch> && cd .. && sudo docker compose up -d --build`. Folders belong to `abdullah`, who maintains the infra repo `/opt/services` (14labs-infra); tell him when the branch mapping changes.
-  - Rollback for 14labs.co: point `website/src` at `previous-live` (the previous release) or another known good commit, and rebuild.
-- **Runtime: Node 22** (`FROM node:22-alpine` in both Dockerfile stages; moved from end-of-life Node 20 on 2026-10-26 for the October 2026 Node.js security release, PR #11). `previous-live` (staging) got the same change (commit `6ed8d1a`). Keep the floating `22-alpine` tag so rebuilds pick up patches.
-- First research-redesign deploy: PR #5 (`feature/next-changes` → `new-project`), merge commit `3be6f48`, on 2026-10-24.
+  - Rollback for 14labs.co: check out a known good commit or tag in `website/src` (e.g. `git checkout <sha>` or `archive/previous-live`), rebuild, then fix forward on `main`.
+- **Runtime: Node 22** (`FROM node:22-alpine` in both Dockerfile stages; moved from end-of-life Node 20 on 2026-10-26 for the October 2026 Node.js security release, PR #11). Keep the floating `22-alpine` tag so rebuilds pick up patches.
+- First research-redesign deploy: PR #5 (`feature/next-changes` → `new-project`, now `main`), merge commit `3be6f48`, on 2026-10-24.
 - The repo's **Cloudflare Pages** check fails on every commit, including ones before the redesign; it is not what serves the site. Vercel previews succeed.
 - **Contact form email:** `/api/contact` sends via the self-hosted Stalwart server on the same VM (`mail.14labs.co:465`, TLS) as **`noreply@14labs.co`** (a sending-only user account created 2026-10-24) to `contact@14labs.co`, a Stalwart mailing list that forwards to baqir@ and abdullah@. The SMTP settings and password live only in each site's server `.env` (backups `.env.bak-20261024`); recreate the container after changing them. Stalwart 0.16 is managed via JMAP (`x:Account/set` etc. at `https://mail.14labs.co/jmap/`) or its web admin; there is no `/api` REST endpoint.
 

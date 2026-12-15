@@ -16,6 +16,7 @@ function PaperHero({ paper }) {
       title={paper.title}
       image={paper.heroImg && `/media/${paper.heroImg}`}
       imagePosition={paper.heroPosition}
+      alignToArticle
     />
   );
 }

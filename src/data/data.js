@@ -44,6 +44,9 @@ export const footerColumns = [
     links: [
       { label: "Publications", path: "/#research" },
       { label: "Our focus", path: "/#research-areas" },
+      // Marked "soon" by getFooterColumns() until a published issue exists.
+      { label: "Newsletter", path: "/newsletter", newsletter: true },
+      { label: "Research team", path: "/about-us#team" },
     ],
   },
 ];
@@ -90,6 +93,8 @@ export const researchAreas = [
     title: "Energy",
     desc: "Solar irradiance and PV power forecasting, and catalysts for hydrogen generation.",
     topics: ["energy"],
+    img: "hero/energy-city-grid.webp",
+    imgAlt: "City street grid glowing at night, seen from above",
     // Future directions (not past work), shown as "Open to collaboration on".
     // Drafted by Claude from the team's methods; researchers to confirm.
     directions: [
@@ -103,6 +108,8 @@ export const researchAreas = [
     title: "Materials",
     desc: "Explainable ML for metal 3D printing and sintering, and AI for microscopy images.",
     topics: ["materials"],
+    img: "focus-microscope.webp",
+    imgAlt: "Close-up of a microscope objective lens",
     directions: [
       "ML-guided process parameter optimisation for 3D printing",
       "Defect detection in metal parts with computer vision",
@@ -114,6 +121,8 @@ export const researchAreas = [
     title: "Environment",
     desc: "Air-quality prediction for sustainable cities and vision-based fire safety.",
     topics: ["environment"],
+    img: "research/air-quality-urban-planning-hero-2.webp",
+    imgAlt: "City air and urban landscape",
     directions: [
       "Air-quality and emissions monitoring from sensor networks",
       "Early wildfire and smoke detection",
@@ -125,6 +134,8 @@ export const researchAreas = [
     title: "Agriculture",
     desc: "Nanoparticle formulations of abamectin, a widely used crop-protection agent. Our newest research area.",
     topics: ["agriculture"],
+    img: "hero/agriculture.webp",
+    imgAlt: "Crop field",
     directions: [
       "Crop yield forecasting from satellite and weather data",
       "Plant disease detection from leaf images",
@@ -655,13 +666,22 @@ export const values = [
 // 14Labs people without a profile card, still highlighted in author lists.
 export const otherTeamAuthors = ["Muhammad Baqir"];
 
+// "Research team" section on the About page (/about-us#team). Cards come from `team`
+// below, in this order (Faisal, Mehmood, Ilyas); only portfolio and LinkedIn
+// links are shown there.
+export const teamSection = {
+  title: "Research",
+  highlight: "team",
+  intro: "The people behind our papers and the weekly newsletter, based in Lahore.",
+};
+
 export const team = [
   {
     name: "Faisal Ali",
     aliases: ["Faisal Ali"],
-    role: "Researcher & Mechanical Engineer",
+    role: "Director of Research",
     bio: "Building intelligent applications and explainable models for energy, engineering and enterprise systems.",
-    education: "BSc Mechanical Engineering, UET Lahore",
+    education: "BS Mechanical Engineering, UET Lahore",
     photo: "team/faisal-ali-2026.webp",
     links: [
       { type: "scholar", url: "https://scholar.google.com/citations?user=oTPZS2oAAAAJ" },
@@ -672,7 +692,7 @@ export const team = [
   {
     name: "Mehmood Ul Haq",
     aliases: ["Mehmood Ul Haq", "Mehmood ul Haq"],
-    role: "AI/ML Researcher",
+    role: "Lead AI/ML Researcher",
     bio: "Computer Engineering graduate focused on AI, machine learning, deep learning and NLP, building impactful, scalable AI solutions for complex real-world challenges.",
     education: "MS Data Science, UET Lahore",
     photo: "team/mehmood-ul-haq-2026.webp",

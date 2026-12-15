@@ -23,12 +23,14 @@ const ROW_ANIMATION_MS = 300;
 // description, then future directions we're open to collaborating on.
 function ResearchAreas() {
   const [open, setOpen] = useState(0);
-
+  // The photo follows the open row; if every row is closed it keeps the last one.
+  const [shown, setShown] = useState(0);
   useEffect(() => {
     const openFromHash = () => {
       const i = areas.findIndex((area) => `#${rowId(area)}` === window.location.hash);
       if (i === -1) return;
       setOpen(i);
+      setShown(i);
       // Opening this row closes the one above it, which shifts the page after the
       // browser has scrolled to the anchor; scroll again once the rows settle.
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,13 +62,18 @@ function ResearchAreas() {
               overflow: "hidden",
             }}
           >
-            <Image
-              src="/media/focus-microscope.webp"
-              alt="Close-up of a microscope objective lens"
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              style={{ objectFit: "cover" }}
-            />
+            {/* All photos stacked; the open row's one fades in. */}
+            {areas.map((area, i) => (
+              <Image
+                key={area.title}
+                src={`/media/${area.img}`}
+                alt={i === shown ? area.imgAlt : ""}
+                aria-hidden={i !== shown}
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                style={{ objectFit: "cover", opacity: i === shown ? 1 : 0, transition: "opacity 0.5s ease" }}
+              />
+            ))}
           </Box>
         </Grid>
 
@@ -80,7 +87,10 @@ function ResearchAreas() {
             return (
               <Box component="li" key={area.title} id={rowId(area)} sx={{ scrollMarginTop: NAV_SCROLL_MARGIN, borderTop: 1, borderColor: "divider", "&:last-of-type": { borderBottom: 1, borderColor: "divider" } }}>
                 <ButtonBase
-                  onClick={() => setOpen(isOpen ? null : i)}
+                  onClick={() => {
+                    setOpen(isOpen ? null : i);
+                    if (!isOpen) setShown(i);
+                  }}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   sx={{

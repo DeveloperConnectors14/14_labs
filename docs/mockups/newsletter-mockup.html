@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14Labs – Newsletter mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Site tokens (src/theme/tokens.js, src/contexts/ThemeContext.jsx) */
+  :root {
+    --navy: #0A3B60; --teal: #00D3B1; --bg: #FAFAFA; --paper: #FFFFFF;
+    --grey: #808080; --divider: #e4e5eb; --chip: #e2f2f1;
+    --hard: linear-gradient(90deg, #00baaf, #0186b2, #0261b3, #002cb6);
+    --soft: linear-gradient(90deg, #e3f5f2, #e3edf0, #e6e4ed, #e4e5ec);
+    --sans: 'Instrument Sans', sans-serif; --mono: 'IBM Plex Mono', monospace;
+    --px: 32px; --card: 20px; --tile: 12px; --pill: 60px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); color: var(--navy); background: #d9dde3; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* Mockup chrome (not part of the design) */
+  .doc { max-width: 1440px; margin: 0 auto; padding: 40px 24px 80px; }
+  .doc-head { background: #fff; border-radius: 12px; padding: 28px 32px; margin-bottom: 40px; }
+  .doc-head h1 { margin: 0 0 8px; font-size: 26px; }
+  .doc-head p { margin: 4px 0; color: #444; font-size: 15px; line-height: 1.5; }
+  .doc-head ol { margin: 12px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.8; }
+  .doc-head ol a { color: #0261b3; text-decoration: underline; }
+  .label { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #333; margin: 56px 0 6px; }
+  .note { font-size: 14px; color: #555; margin: 0 0 14px; max-width: 900px; line-height: 1.5; }
+  .frame { background: var(--bg); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+  .frame-bar { height: 30px; background: #eceef1; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: #c9ccd1; }
+  .frame-bar span { margin-left: 12px; font-size: 12px; color: #777; font-family: var(--mono); }
+  .sample { display: inline-block; font-family: var(--mono); font-size: 11px; background: #fff3c4; color: #6b5300; padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+
+  /* Typography (theme) */
+  .h1 { font-weight: 600; font-size: 48px; line-height: 1.2; margin: 0; text-wrap: balance; }
+  .h2 { font-weight: 600; font-size: 48px; line-height: 1.2; margin: 0; }
+  .h3 { font-weight: 700; font-size: 24px; line-height: 1.3; margin: 0; }
+  .h4 { font-weight: 600; font-size: 26px; line-height: 1.3; margin: 0; }
+  .body1 { font-size: 18px; line-height: 1.5; margin: 0; }
+  .body2 { font-size: 16px; line-height: 1.5; margin: 0; }
+  .caption { font-family: var(--mono); font-weight: 500; font-size: 14px; line-height: 1.4; text-transform: uppercase; letter-spacing: .08em; }
+  .grey { color: var(--grey); }
+  .teal { color: var(--teal); }
+
+  /* Buttons (pill, mono, caps) */
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 600; font-size: 15px; text-transform: uppercase; border-radius: var(--pill); padding: 10px 20px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+  .btn-teal { background: var(--teal); color: var(--navy); }
+  .btn-teal:hover { background: #d1d5db; }
+  .btn-outline { border-color: var(--navy); color: var(--navy); background: transparent; }
+  .btn-white { background: #fff; color: var(--navy); }
+  .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 16px; background: var(--chip); color: var(--navy); font-size: 14px; }
+
+  /* Navbar */
+  .nav { height: 72px; display: flex; align-items: center; padding: 0 var(--px); background: var(--paper); border-bottom: 1px solid var(--divider); }
+  .nav.transparent { position: absolute; top: 0; left: 0; right: 0; background: transparent; border-bottom: 0; color: #fff; z-index: 2; }
+  .nav img { height: 34px; }
+  .nav-links { display: flex; gap: 32px; margin-left: 48px; font-family: var(--mono); font-weight: 500; font-size: 15px; text-transform: uppercase; }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+  .theme-dot { width: 36px; height: 36px; border-radius: 50%; border: 1px solid currentColor; opacity: .5; display: grid; place-items: center; font-size: 16px; }
+
+  /* Hero (GradientHero) */
+  .hero { position: relative; min-height: 632px; display: flex; align-items: flex-end; background: var(--hard); overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,20,36,.95) 0%, rgba(4,20,36,.7) 45%, rgba(4,20,36,.25) 75%, rgba(4,20,36,.55) 100%); }
+  .hero-text { position: relative; z-index: 1; padding: 48px; max-width: 1300px; color: #fff; }
+  .hero-text .caption { color: var(--teal); display: block; margin-bottom: 16px; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  .hero-text .h1 { text-shadow: 0 2px 24px rgba(0,0,0,.5); }
+  .hero-text .sub { margin-top: 16px; max-width: 640px; color: rgba(255,255,255,.85); }
+
+  .section { padding: 48px var(--px); }
+  .wrap { max-width: 1296px; margin: 0 auto; }
+  .article { max-width: 800px; margin: 0 auto; }
+
+  /* Newsletter signup box (new: NewsletterSignup) */
+  .signup { background: var(--soft); border-radius: var(--card); padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .signup .h3 { margin: 10px 0 10px; }
+  .form { display: flex; gap: 12px; }
+  .input { flex: 1; min-width: 0; height: 52px; border-radius: var(--pill); border: 1px solid var(--divider); background: #fff; padding: 0 22px; font: 400 17px var(--sans); color: var(--navy); }
+  .input::placeholder { color: #9aa3ad; }
+  .consent { font-size: 13px; color: var(--grey); margin-top: 12px; line-height: 1.5; }
+  .success { display: flex; gap: 14px; align-items: flex-start; background: #fff; border-radius: var(--tile); padding: 18px 20px; }
+  .tick { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: var(--teal); color: var(--navy); display: grid; place-items: center; font-weight: 700; }
+
+  /* Featured + cards */
+  .featured { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
+  .featured img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--card); }
+  .featured .h2 { font-size: 36px; margin: 14px 0 16px; text-wrap: balance; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; }
+  .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--card); transition: transform .3s; }
+  .card .media { overflow: hidden; border-radius: var(--card); }
+  .card:hover img { transform: scale(1.03); }
+  .card .caption { display: block; margin: 18px 0 8px; font-size: 13px; }
+  .card .h3 { font-size: 22px; text-wrap: balance; }
+  .card p { margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .section-title { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--divider); padding-top: 20px; margin-bottom: 32px; }
+
+  /* Issue page body */
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .lead { font-size: 24px; line-height: 1.45; margin: 32px 0 0; }
+  .st { font-weight: 600; font-size: 26px; line-height: 1.3; margin: 48px 0 16px; }
+  .article p + p { margin-top: 16px; }
+  .dash { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .dash li { display: flex; gap: 12px; font-size: 18px; line-height: 1.5; }
+  .dash li::before { content: "—"; color: var(--teal); flex-shrink: 0; }
+  .related { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; border: 1px solid var(--divider); border-radius: var(--card); padding: 16px; background: var(--paper); }
+  .related img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--tile); }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; background: var(--navy); color: #fff; padding: 3px 8px; border-radius: 4px; }
+  .sources { padding-left: 20px; margin: 0; font-size: 16px; line-height: 1.6; color: var(--grey); }
+  .sources a { color: var(--navy); text-decoration: underline; }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid var(--divider); padding-top: 24px; margin-top: 48px; }
+  .pager div:last-child { text-align: right; }
+
+  /* Call section */
+  .call { background: var(--hard); border-radius: 16px; padding: 64px 48px; color: #fff; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+  .call .sub { color: rgba(255,255,255,.85); margin: 16px 0 24px; max-width: 640px; }
+  .call-row { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; }
+  .call-row small { display: block; font-size: 15px; color: rgba(255,255,255,.85); }
+  .call-row b { font-size: 22px; font-weight: 600; }
+  .share { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 600; font-size: 15px; text-transform: uppercase; }
+  .soc { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--divider); border-radius: 50%; font-size: 15px; font-weight: 700; margin-right: 8px; }
+
+  /* Footer */
+  .footer { padding: 48px var(--px) 32px; border-top: 1px solid var(--divider); background: var(--bg); }
+  .fcols { display: grid; grid-template-columns: 4fr 2fr 2fr 2fr 2fr; gap: 24px; }
+  .fcols .caption { color: var(--grey); display: block; margin-bottom: 16px; font-size: 13px; }
+  .fcols a { display: block; font-size: 16px; margin-bottom: 10px; }
+  .fsign { margin-top: 40px; padding: 24px 0; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+  .fsign .form .input { height: 46px; font-size: 16px; }
+  .fsign .btn { padding: 8px 18px; }
+  .copy { text-align: left; color: var(--grey); font-size: 15px; margin-top: 24px; }
+  .new { outline: 2px dashed var(--teal); outline-offset: 6px; border-radius: 6px; }
+
+  /* Status pages */
+  .status-wrap { padding: 96px var(--px); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1200px; margin: 0 auto; }
+  .status { background: var(--paper); border-radius: var(--card); box-shadow: 0 4px 20px rgba(0,0,0,.05); padding: 48px; text-align: center; }
+  .status .icon { width: 64px; height: 64px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; margin: 0 auto 24px; font-size: 28px; }
+  .status .h4 { margin-bottom: 12px; }
+  .status .body2 { color: var(--grey); margin-bottom: 28px; }
+
+  /* Email */
+  .mail-bg { background: #eef1f4; padding: 48px 16px; }
+  .mail-meta { max-width: 600px; margin: 0 auto 16px; font-size: 14px; color: #555; line-height: 1.6; }
+  .mail { max-width: 600px; margin: 0 auto; background: #fff; border-radius: 8px; overflow: hidden; font-family: Helvetica, Arial, sans-serif; }
+  .mail .btn { font-family: 'Courier New', Courier, monospace; font-weight: 700; }
+  .mail-head { background: #fff; padding: 24px 32px; border-bottom: 3px solid var(--teal); display: flex; align-items: center; justify-content: space-between; }
+  .mail-head img { width: 110px; height: auto; }
+  .mail-head span { font-family: 'Courier New', Courier, monospace; font-size: 12px; color: var(--navy); text-transform: uppercase; letter-spacing: .08em; }
+  .mail-cover { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+  .mail-body { padding: 32px; }
+  .mail-body h2 { font-size: 26px; line-height: 1.25; margin: 10px 0 14px; }
+  .mail-body p { font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
+  .mail-foot { border-top: 1px solid var(--divider); padding: 24px 32px; font-size: 12px; color: var(--grey); line-height: 1.6; }
+  .mail-foot a { color: var(--navy); text-decoration: underline; }
+
+  /* Phones (390px) */
+  @media (max-width: 1023px) {
+    :root { --px: 16px; }
+    .nav { height: 64px; }
+    .nav-links { display: none; }
+    .nav .btn { display: none; }
+    .menu-icon { display: grid !important; }
+    .h1 { font-size: 28px; } .h2 { font-size: 26px; } .featured .h2 { font-size: 24px; }
+    .body1, .dash li { font-size: 16px; } .lead { font-size: 19px; }
+    .hero { min-height: 444px; }
+    .hero-text { padding: 32px 24px; }
+    .signup, .featured, .call, .fsign, .status-wrap { grid-template-columns: 1fr; gap: 24px; }
+    .signup { padding: 28px 20px; }
+    .form { flex-direction: column; }
+    .form .input { flex: none; }
+    .doc { padding: 16px 8px 40px; }
+    .doc-head { padding: 20px; }
+    .pager { grid-template-columns: 1fr; }
+    .pager div:last-child { text-align: left; }
+    .meta .btn { margin-left: 0 !important; }
+    .form .btn { justify-content: center; }
+    .grid3 { grid-template-columns: 1fr; gap: 40px; }
+    .related { grid-template-columns: 1fr; }
+    .fcols { grid-template-columns: 1fr 1fr; }
+    .fcols > div:first-child { grid-column: 1 / -1; }
+    .call { padding: 40px 24px; }
+    .status-wrap { padding: 48px 16px; }
+    .status { padding: 32px 20px; }
+  }
+  .menu-icon { display: none; width: 36px; height: 36px; place-items: center; font-size: 22px; }
+
+  /* Research dropdown (NavMenu) */
+  .menu-stage { position: relative; height: 470px; background: var(--bg); }
+  .panel { position: absolute; top: 80px; left: 180px; width: 580px; background: var(--paper); border-radius: var(--tile); padding: 24px; box-shadow: 0 16px 40px rgba(10,59,96,.14); }
+  .panel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .panel .caption { display: block; color: var(--grey); font-size: 13px; margin-bottom: 8px; }
+  .mi { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 6px; font-size: 16px; }
+  .mi .ic { width: 20px; color: var(--teal); text-align: center; }
+  .mi small { display: block; font-family: var(--mono); font-size: 13px; color: var(--grey); }
+  .letter-row { margin-top: 16px; padding: 14px 16px; border-radius: var(--tile); background: var(--soft); display: flex; align-items: center; gap: 14px; }
+  .letter-row b { display: block; font-size: 16px; font-weight: 600; }
+  .panel-foot { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--divider); font-family: var(--mono); font-weight: 600; font-size: 14px; text-transform: uppercase; display: flex; justify-content: space-between; }
+  @media (max-width: 1023px) { .menu-stage { height: auto; padding: 16px; } .panel { position: static; width: auto; } .panel-cols { grid-template-columns: 1fr; gap: 16px; } }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="doc-head">
+    <h1>Newsletter mockup (RESEARCHTE-5)</h1>
+    <p>Design mockup based on <code>docs/NEWSLETTER_PLAN.md</code>. <strong>Updated 2026-12-03 to match what was built</strong> on <code>feature/newsletter</code>: navy/grey small labels (teal text on white was too hard to read), the site's real contact box and Share button, real header height and date format, a white email header with the colour logo, and the extra page states. It uses the site's own fonts, colours, radii, buttons, hero and footer. It is not working code.</p>
+    <p>Issue titles and text are <span class="sample">sample text</span> placeholders. The real issues will be written by the team and reviewed by the authors. The name "Research letter" is the recommended option, not yet decided.</p>
+    <p>Parts outlined with a <span style="outline:2px dashed #00D3B1;padding:0 6px;border-radius:4px">dashed teal line</span> are new additions to existing parts of the site. Narrow the browser window to about 390px to see the phone layout.</p>
+    <ol>
+      <li value="0"><a href="#s0">Research menu in the navbar</a> (how people find it)</li>
+      <li><a href="#s1">Newsletter page</a> (<code>/newsletter</code>)</li>
+      <li><a href="#s2">Issue page</a> (<code>/newsletter/&lt;id&gt;</code>)</li>
+      <li><a href="#s3">Signup box states</a></li>
+      <li><a href="#s4">Footer with signup</a></li>
+      <li><a href="#s5">Confirm and unsubscribe pages</a></li>
+      <li><a href="#s6">Emails</a> (confirmation and newsletter issue)</li>
+    </ol>
+  </div>
+
+
+  <!-- ============ 0. RESEARCH MENU ============ -->
+  <div class="label" id="s0">0 · Research menu in the navbar — where the newsletter link lives</div>
+  <p class="note">The current Research hover panel (Focus areas and Latest papers) stays as it is. One new row is added under the two columns: the latest issue of the research letter, linking to that issue, with "All issues" linking to /newsletter. On phones the same row appears when Research is expanded in the menu. The panel keeps its width, so nothing else moves.</p>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co — Research menu open</span></div>
+    <div class="menu-stage">
+      <nav class="nav">
+        <img src="../../public/media/logo.svg" alt="14Labs">
+        <div class="nav-links"><span style="color:#00D3B1">Research ▴</span><span>Services</span><span>Case studies</span><span>About us</span></div>
+        <div class="nav-right"><span class="theme-dot">☾</span><a class="btn btn-teal">Let's connect</a><span class="menu-icon">☰</span></div>
+      </nav>
+      <div class="panel">
+        <div class="panel-cols">
+          <div>
+            <span class="caption">Focus areas</span>
+            <div class="mi"><span class="ic">ϟ</span>Energy</div>
+            <div class="mi"><span class="ic">◇</span>Materials</div>
+            <div class="mi"><span class="ic">☁</span>Environment</div>
+            <div class="mi"><span class="ic">❦</span>Agriculture</div>
+          </div>
+          <div>
+            <span class="caption">Latest papers</span>
+            <div class="mi"><div>Solar Forecasting Review<small>Dec 2026</small></div></div>
+            <div class="mi"><div>Fatigue Life Prediction<small>13 Mar 2026</small></div></div>
+            <div class="mi"><div>Air Quality Prediction<small>Dec 2025</small></div></div>
+          </div>
+        </div>
+        <div class="letter-row new">
+          <span class="ic" style="font-size:20px;color:#0A3B60">✉</span>
+          <div style="flex:1"><small class="caption" style="margin:0 0 2px;font-size:12px;color:#808080">Research letter · Issue 03</small><b>Why particle size matters in crop protection</b></div>
+          <span class="caption" style="margin:0;font-size:12px;color:#0A3B60;white-space:nowrap">All issues →</span>
+        </div>
+        <div class="panel-foot"><span>All research →</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 1. LIST PAGE ============ -->
+  <div class="label" id="s1">1 · Newsletter page — /newsletter</div>
+  <p class="note">The same header style as the paper pages: a full-width photo, a transparent navbar and a teal caption. The signup box comes first, then the latest issue, then every issue newest first.</p>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co/newsletter</span></div>
+
+    <div class="hero">
+      <nav class="nav transparent">
+        <img src="../../public/media/logo-white.svg" alt="14Labs">
+        <div class="nav-links"><span>Research ▾</span><span>Services</span><span>Case studies</span><span>About us</span></div>
+        <div class="nav-right"><span class="theme-dot">☾</span><a class="btn btn-teal">Let's connect</a><span class="menu-icon">☰</span></div>
+      </nav>
+      <img src="../../public/media/hero/agriculture.webp" alt="">
+      <div class="hero-text">
+        <span class="caption">Newsletter · Agriculture</span>
+        <h1 class="h1">Research letter</h1>
+        <p class="body1 sub">A short weekly letter on our agriculture research: what we are working on, what we found, and what it means in the field.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="wrap">
+        <div class="signup">
+          <div>
+            <span class="caption" style="color:#0A3B60;opacity:.75">Weekly · Free</span>
+            <h2 class="h3">Get the research letter in your inbox</h2>
+            <p class="body2 grey">One email a week. No other emails, and you can unsubscribe at any time.</p>
+          </div>
+          <div>
+            <form class="form" onsubmit="return false">
+              <input class="input" type="email" placeholder="Your email address" aria-label="Email address">
+              <button class="btn btn-teal">Subscribe</button>
+            </form>
+            <p class="consent">We only use your email to send the newsletter. We'll ask you to confirm first.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:16px">
+      <div class="wrap">
+        <div class="section-title"><span class="caption grey">Latest issue</span></div>
+        <a class="featured" href="#s2">
+          <img src="../../public/media/research/pvp-abamectin-nanoparticles-photo.webp" alt="">
+          <div>
+            <span class="caption grey">Issue 03 · 24 Dec 2026 · 4 min read</span>
+            <h2 class="h2">Why particle size matters in crop protection <span class="sample">sample</span></h2>
+            <p class="body1 grey">A plain-language look at our work on abamectin nanoparticles, and the questions we want to answer next.</p>
+            <p style="margin-top:28px"><span class="btn btn-outline">Read issue →</span></p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="wrap">
+        <div class="section-title"><span class="caption grey">All issues</span><span class="body2 grey">3 issues</span></div>
+        <div class="grid3">
+          <a class="card" href="#s2">
+            <div class="media"><img src="../../public/media/research/pvp-abamectin-nanoparticles-hero.webp" alt=""></div>
+            <span class="caption grey">Issue 03 · 24 Dec 2026</span>
+            <h3 class="h3">Why particle size matters in crop protection</h3>
+            <p class="body2 grey">A plain-language look at our work on abamectin nanoparticles, and the questions we want to answer next.</p>
+          </a>
+          <a class="card" href="#s2">
+            <div class="media"><img src="../../public/media/focus-microscope.webp" alt=""></div>
+            <span class="caption grey">Issue 02 · 17 Dec 2026</span>
+            <h3 class="h3">From the lab bench: how we measure a nanoparticle</h3>
+            <p class="body2 grey">The instruments and steps behind a particle-size result, and where machine learning can speed them up.</p>
+          </a>
+          <a class="card" href="#s2">
+            <div class="media"><img src="../../public/media/hero/agriculture.webp" alt=""></div>
+            <span class="caption grey">Issue 01 · 10 Dec 2026</span>
+            <h3 class="h3">Welcome to the 14Labs research letter</h3>
+            <p class="body2 grey">Why we are starting this letter, why agriculture comes first, and what you can expect each week.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="call">
+        <div>
+          <h2 class="h2" style="font-size:48px">Collaborate with us on research or production AI</h2>
+          <p class="body1 sub">Whether you're a company with a problem to solve or a university looking for a research partner, we'd like to hear from you.</p>
+          <span class="btn btn-white">Start a conversation →</span>
+        </div>
+        <div>
+          <div class="call-row"><span>✉</span><div><small>Email</small><b>contact@14labs.co</b></div></div>
+          <div class="call-row"><span>☏</span><div><small>Phone</small><b>+92 318 7806914</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 2. ISSUE PAGE ============ -->
+  <div class="label" id="s2">2 · Issue page — /newsletter/2026-12-agriculture-03</div>
+  <p class="note">Built like a paper page: photo header, then an 800px text column. A link to the related paper, sources, the signup box, and links to the previous and next issues.</p>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co/newsletter/2026-12-agriculture-03</span></div>
+
+    <div class="hero">
+      <nav class="nav transparent">
+        <img src="../../public/media/logo-white.svg" alt="14Labs">
+        <div class="nav-links"><span>Research ▾</span><span>Services</span><span>Case studies</span><span>About us</span></div>
+        <div class="nav-right"><span class="theme-dot">☾</span><a class="btn btn-teal">Let's connect</a><span class="menu-icon">☰</span></div>
+      </nav>
+      <img src="../../public/media/research/pvp-abamectin-nanoparticles-hero.webp" alt="">
+      <div class="hero-text">
+        <span class="caption">Research letter · Issue 03 · Agriculture</span>
+        <h1 class="h1">Why particle size matters in crop protection</h1>
+      </div>
+    </div>
+
+    <article class="section">
+      <div class="article">
+        <div class="meta">
+          <span class="body2 grey">24 Dec 2026 · 4 min read</span>
+          <span class="chip">Agriculture</span>
+          <span class="share">Share <span aria-hidden="true">⇪</span></span>
+        </div>
+
+        <p class="lead">A plain-language look at our work on abamectin nanoparticles, and the questions we want to answer next. <span class="sample">sample text</span></p>
+
+        <h2 class="st">What we looked at</h2>
+        <p class="body1">Sample paragraph. This part explains the research question in two or three short paragraphs, written for readers outside the field. Every claim links to the paper or a cited source.</p>
+        <p class="body1">Sample paragraph. A second paragraph adds context: why the question matters for farmers and crop protection, and what was known before.</p>
+
+        <h2 class="st">Key points</h2>
+        <ul class="dash">
+          <li>Sample point one, taken from the paper's findings.</li>
+          <li>Sample point two, with the number or result it is based on.</li>
+          <li>Sample point three: what is still open, and what we want to test next.</li>
+        </ul>
+
+        <h2 class="st">Related research</h2>
+        <a class="related" href="#">
+          <img src="../../public/media/research/pvp-abamectin-nanoparticles-photo.webp" alt="">
+          <div>
+            <span class="tag">Under review</span>
+            <h3 class="h3" style="font-size:20px;margin:10px 0 6px">Modification of physicochemical properties of PVP capped Abamectin Nanoparticles employing Hybrid FNP-TP</h3>
+            <span class="caption" style="font-size:13px;color:#0A3B60">Read the paper →</span>
+          </div>
+        </a>
+
+        <h2 class="st">Sources <span class="sample">only shown when the issue lists sources</span></h2>
+        <ol class="sources">
+          <li><a href="#">Source title</a>, publisher, year.</li>
+          <li><a href="#">Source title</a>, publisher, year.</li>
+        </ol>
+
+        <div class="signup" style="margin-top:56px;grid-template-columns:1fr;gap:20px;padding:36px">
+          <div>
+            <span class="caption" style="color:#0A3B60;opacity:.75">Research letter</span>
+            <h2 class="h3">Get the next issue by email</h2>
+          </div>
+          <div>
+            <form class="form" onsubmit="return false">
+              <input class="input" type="email" placeholder="Your email address" aria-label="Email address">
+              <button class="btn btn-teal">Subscribe</button>
+            </form>
+            <p class="consent">We only use your email to send the newsletter. We'll ask you to confirm first.</p>
+          </div>
+        </div>
+
+        <div class="pager">
+          <div><span class="caption grey" style="font-size:12px">← Previous issue</span><p class="body2" style="margin-top:6px;font-weight:600">From the lab bench: how we measure a nanoparticle</p></div>
+          <div><span class="caption grey" style="font-size:12px">All issues →</span><p class="body2" style="margin-top:6px;font-weight:600">Research letter</p><p class="consent" style="margin-top:4px">(“Next issue →” when a newer issue exists)</p></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ============ 3. SIGNUP STATES ============ -->
+  <div class="label" id="s3">3 · Signup box — states</div>
+  <p class="note">The same message after every signup, so nobody can test whether an address is already subscribed. Errors only cover typing mistakes.</p>
+  <div class="frame" style="padding:32px;display:grid;gap:24px">
+    <div class="signup">
+      <div><span class="caption" style="color:#0A3B60;opacity:.75">After submitting</span><h2 class="h3">Get the research letter in your inbox</h2></div>
+      <div class="success">
+        <span class="tick">✓</span>
+        <div><p class="body2" style="font-weight:600">Check your inbox</p><p class="body2 grey">We've sent a link to confirm your subscription. It expires in 48 hours.</p></div>
+      </div>
+    </div>
+    <div class="signup">
+      <div><span class="caption" style="color:#0A3B60;opacity:.75">Typing mistake</span><h2 class="h3">Get the research letter in your inbox</h2></div>
+      <div>
+        <form class="form" onsubmit="return false">
+          <input class="input" type="email" value="name@example" style="border-color:#c0392b" aria-label="Email address">
+          <button class="btn btn-teal">Subscribe</button>
+        </form>
+        <p class="consent" style="color:#c0392b">Please enter a full email address, like name@example.com.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 4. FOOTER ============ -->
+  <div class="label" id="s4">4 · Footer — on every page</div>
+  <p class="note">The existing footer with two additions: a small signup row above the copyright line, and "Newsletter" in the Research column.</p>
+  <div class="frame">
+    <footer class="footer">
+      <div class="fcols">
+        <div>
+          <img src="../../public/media/logo.svg" alt="14Labs" style="height:34px">
+          <p class="body2" style="padding-top:16px;max-width:320px">AI Engineering, Applied Machine Learning &amp; Research</p>
+          <p class="body2 grey" style="padding-top:8px">Lahore, Pakistan</p>
+        </div>
+        <div><span class="caption">Explore</span><a>Services</a><a>Case studies</a><a>About us</a><a>Contact</a></div>
+        <div><span class="caption">Research</span><a>Publications</a><a>Our focus</a><a class="new" style="display:inline-block">Newsletter</a></div>
+        <div style="grid-column: span 2"><span class="caption">Contact</span><a>contact@14labs.co</a><a>+92 318 7806914</a><div style="margin-top:6px"><span class="soc">in</span><span class="soc">𝕏</span></div></div>
+      </div>
+      <div class="fsign new">
+        <div>
+          <p class="body2" style="font-weight:600">Research letter</p>
+          <p class="body2 grey">Our agriculture research, explained. One email a week.</p>
+        </div>
+        <form class="form" onsubmit="return false">
+          <input class="input" type="email" placeholder="Your email address" aria-label="Email address">
+          <button class="btn btn-teal">Subscribe</button>
+        </form>
+      </div>
+      <p class="copy">© 2026 14Labs Research and Technology (Private) Limited · 283-B, GECHS Phase 3, Lahore, Pakistan. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- ============ 5. STATUS PAGES ============ -->
+  <div class="label" id="s5">5 · Confirm and unsubscribe pages</div>
+  <p class="note">The confirmation and unsubscribe links in emails open these pages, and nothing changes until the button is clicked. That stops email scanners that open links automatically from confirming or unsubscribing people. A solid white navbar, as on other pages. The last four cards are for expired or broken links and errors.</p>
+  <div class="frame">
+    <nav class="nav">
+      <img src="../../public/media/logo.svg" alt="14Labs">
+      <div class="nav-links"><span>Research ▾</span><span>Services</span><span>Case studies</span><span>About us</span></div>
+      <div class="nav-right"><span class="theme-dot">☾</span><a class="btn btn-teal">Let's connect</a><span class="menu-icon">☰</span></div>
+    </nav>
+    <div class="status-wrap">
+      <div class="status">
+        <div class="icon">✉</div>
+        <h1 class="h4">Confirm your subscription</h1>
+        <p class="body2">Click below to receive the 14Labs research letter at <strong style="color:#0A3B60">name@university.edu</strong>.</p>
+        <span class="btn btn-teal">Confirm subscription</span>
+      </div>
+      <div class="status">
+        <div class="icon" style="background:var(--teal)">✓</div>
+        <h1 class="h4">You're subscribed</h1>
+        <p class="body2">The next issue will arrive in your inbox. Until then, read past issues.</p>
+        <span class="btn btn-outline">Read past issues →</span>
+      </div>
+      <div class="status">
+        <div class="icon">✉</div>
+        <h1 class="h4">Unsubscribe from the research letter?</h1>
+        <p class="body2">You will stop receiving the newsletter at <strong style="color:#0A3B60">name@university.edu</strong>.</p>
+        <span class="btn btn-outline">Unsubscribe</span>
+      </div>
+      <div class="status">
+        <div class="icon" style="background:var(--teal)">✓</div>
+        <h1 class="h4">You've been unsubscribed</h1>
+        <p class="body2">You won't receive any more newsletters. You can subscribe again at any time.</p>
+        <span class="btn btn-outline">Back to 14labs.co</span>
+      </div>
+      <div class="status">
+        <div class="icon">✉</div>
+        <h1 class="h4">This link has expired</h1>
+        <p class="body2">Confirmation links work for 48 hours and only once. If you already confirmed, you're subscribed. Otherwise, please subscribe again.</p>
+        <span class="btn btn-outline">Subscribe again</span>
+      </div>
+      <div class="status">
+        <div class="icon" style="background:var(--teal)">✓</div>
+        <h1 class="h4">You're already unsubscribed</h1>
+        <p class="body2">You won't receive any more newsletters. You can subscribe again at any time.</p>
+        <span class="btn btn-outline">Back to 14labs.co</span>
+      </div>
+      <div class="status">
+        <div class="icon">✉</div>
+        <h1 class="h4">This link doesn't work</h1>
+        <p class="body2">Please use the unsubscribe link from the most recent newsletter email, or reply to any newsletter and we'll remove you.</p>
+        <span class="btn btn-outline">Back to 14labs.co</span>
+      </div>
+      <div class="status">
+        <div class="icon">✉</div>
+        <h1 class="h4">Something went wrong</h1>
+        <p class="body2">This link may have expired. Please try again, or subscribe again from the research letter page.</p>
+        <span class="btn btn-outline">Go to the research letter</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 6. EMAILS ============ -->
+  <div class="label" id="s6">6 · Emails</div>
+  <p class="note">Simple 600px emails in the brand colours, with a white header, the colour PNG logo (Gmail doesn't show SVG) and a teal line. Mail apps don't load the site's fonts, so the emails use Helvetica and Courier. The sender is <code>newsletter@14labs.co</code> if that account is created, otherwise <code>noreply@14labs.co</code>; replies go to <code>contact@14labs.co</code>. Every newsletter email has a personal unsubscribe link and the legal name and address. Gmail and Outlook also show their own "Unsubscribe" button next to the sender.</p>
+  <div class="frame" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr))">
+    <div class="mail-bg">
+      <div class="mail-meta"><strong>From:</strong> 14Labs &lt;newsletter@14labs.co&gt;<br><strong>Subject:</strong> Confirm your subscription to the 14Labs research letter</div>
+      <div class="mail">
+        <div class="mail-head"><img src="../../public/logo.png" alt="14Labs"><span>Research letter</span></div>
+        <div class="mail-body">
+          <h2>Please confirm your subscription</h2>
+          <p>Someone, hopefully you, asked to receive the 14Labs research letter at this address. Click the button to confirm.</p>
+          <p style="margin:24px 0"><span class="btn btn-teal">Confirm subscription</span></p>
+          <p style="font-size:14px;color:#808080">This link expires in 48 hours. If you didn't ask for this, ignore this email and you won't hear from us again.</p>
+        </div>
+        <div class="mail-foot">14Labs Research and Technology (Private) Limited · 283-B, GECHS Phase 3, Lahore, Pakistan</div>
+      </div>
+    </div>
+    <div class="mail-bg">
+      <div class="mail-meta"><strong>From:</strong> 14Labs &lt;newsletter@14labs.co&gt;<br><strong>Subject:</strong> Why particle size matters in crop protection<br><strong>Preview:</strong> A plain-language look at our work on abamectin nanoparticles…</div>
+      <div class="mail">
+        <div class="mail-head"><img src="../../public/logo.png" alt="14Labs"><span>Issue 03 · 24 Dec 2026</span></div>
+        <img class="mail-cover" src="../../public/media/research/pvp-abamectin-nanoparticles-hero.webp" alt="">
+        <div class="mail-body">
+          <span class="caption" style="font-size:12px;color:#0186b2">Agriculture</span>
+          <h2>Why particle size matters in crop protection</h2>
+          <p>A plain-language look at our work on abamectin nanoparticles, and the questions we want to answer next. <span class="sample">sample</span></p>
+          <p style="font-weight:700;font-size:19px;margin-top:20px">Key points</p>
+          <p><span style="color:#00D3B1">—</span> Sample point one<br><span style="color:#00D3B1">—</span> Sample point two<br><span style="color:#00D3B1">—</span> Sample point three</p>
+          <p style="font-weight:700;font-size:19px;margin-top:20px">Related research</p>
+          <p><a href="#" style="color:#0A3B60;text-decoration:underline">Modification of physicochemical properties of PVP capped Abamectin Nanoparticles employing Hybrid FNP-TP</a></p>
+          <p style="margin:24px 0 8px"><span class="btn btn-teal">Read on the website →</span></p>
+        </div>
+        <div class="mail-foot">
+          You get this email because you subscribed to the 14Labs research letter. <a href="#">Unsubscribe</a><br>
+          14Labs Research and Technology (Private) Limited · 283-B, GECHS Phase 3, Lahore, Pakistan
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
