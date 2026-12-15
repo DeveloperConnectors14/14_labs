@@ -23,6 +23,12 @@ export function allow(key, limit, windowMs) {
   return true;
 }
 
+// True if `key` has already used up its `limit` in the last `windowMs`. Records nothing.
+export function isBlocked(key, limit, windowMs) {
+  const time = Date.now();
+  return (hits.get(key) ?? []).filter((t) => time - t < windowMs).length >= limit;
+}
+
 // The visitor's IP address. Cloudflare sends it in CF-Connecting-IP.
 export function clientIp(request) {
   return (

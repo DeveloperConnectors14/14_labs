@@ -1,21 +1,24 @@
 import { NextResponse } from "next/server";
-import { isAdmin } from "@/lib/adminAuth";
+import { adminGuard } from "@/lib/adminAuth";
 import { getTransporter, siteUrl } from "@/lib/mailer";
 import { newsletterMailOptions } from "@/lib/newsletterSender";
 import { issueEmail } from "@/lib/newsletterEmail";
 import { countSent, isValidEmail, listRecipients, normalizeEmail, recordSend } from "@/lib/subscribers";
 import { getNewsletterIssueForSending } from "@/services/dataService";
 
-// Sends a newsletter issue. Private: needs `Authorization: Bearer <NEWSLETTER_ADMIN_TOKEN>`,
-// and nginx blocks this path for outside traffic, so it is called from the server itself:
+// Sends a newsletter issue. Private: needs `Authorization: Bearer <NEWSLETTER_ADMIN_TOKEN>`;
+// 5 wrong tokens from one IP lock it out for 15 minutes. Easiest to call with
+// `npm run newsletter` (scripts/newsletter.mjs):
 //
 //   POST /api/newsletter/send  { "issueId": "…", "dryRun": true }   count recipients only
 //   POST /api/newsletter/send  { "issueId": "…", "testTo": "you@…" } send one test email
+//   POST /api/newsletter/send  { "issueId": "…", "limit": 50 }      send to at most 50 subscribers
 //   POST /api/newsletter/send  { "issueId": "…" }                   send to all subscribers
 //
 // Every send is recorded, so running it again never sends anyone the same issue
-// twice, and a send that stopped halfway continues where it stopped.
-// See docs/NEWSLETTER_PLAN.md, section 8.
+// twice, and a send that stopped halfway continues where it stopped. `limit` keeps
+// each call short (Cloudflare drops requests after 100 s); the reply's `remaining`
+// says how many are still to go. See docs/NEWSLETTER_PLAN.md, section 8.
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -37,7 +40,8 @@ async function sendTo(issue, to, token) {
 }
 
 export async function POST(request) {
-  if (!isAdmin(request)) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  const denied = adminGuard(request);
+  if (denied) return denied;
 
   let body;
   try {
@@ -62,10 +66,12 @@ export async function POST(request) {
       return NextResponse.json({ error: "This issue is a draft. Remove `draft: true` and deploy before sending it to subscribers." }, { status: 400 });
     }
 
-    const recipients = listRecipients(issue.id);
+    const allRecipients = listRecipients(issue.id);
+    const limit = Number.isInteger(body.limit) && body.limit > 0 ? body.limit : allRecipients.length;
+    const recipients = allRecipients.slice(0, limit);
     const alreadySent = countSent(issue.id);
     if (body.dryRun) {
-      return NextResponse.json({ issueId: issue.id, dryRun: true, toSend: recipients.length, alreadySent });
+      return NextResponse.json({ issueId: issue.id, dryRun: true, toSend: allRecipients.length, alreadySent });
     }
 
     const delay = Number(process.env.NEWSLETTER_SEND_DELAY_MS ?? 1000);
@@ -83,8 +89,9 @@ export async function POST(request) {
       if (i < recipients.length - 1) await sleep(delay);
     }
 
-    console.log(`Newsletter ${issue.id}: sent ${sent}, failed ${failed.length}, sent before ${alreadySent}`);
-    return NextResponse.json({ issueId: issue.id, sent, failed, alreadySent });
+    const remaining = allRecipients.length - recipients.length;
+    console.log(`Newsletter ${issue.id}: sent ${sent}, failed ${failed.length}, sent before ${alreadySent}, remaining ${remaining}`);
+    return NextResponse.json({ issueId: issue.id, sent, failed, alreadySent, remaining });
   } catch (err) {
     console.error("Newsletter send error:", err);
     return NextResponse.json({ error: String(err?.message ?? err) }, { status: 500 });
