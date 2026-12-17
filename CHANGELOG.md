@@ -5,6 +5,7 @@ User-visible changes to the 14Labs website.
 ## [Unreleased]
 
 ### Added
+- Newsletter section on the homepage, after "Our focus": a short description, the email signup, and the latest issue as a card with a link to the one before it. It only shows once an issue is published.
 - Newsletter issue 2, "What AI gets right, and wrong, about India's wheat: can it see a bad year coming?" (`/newsletter/india-wheat-2026`), with 6 figures.
 - "News" menu in the navbar, after Case studies: the latest newsletter issues and the blog. The newsletter row moves there from the Research menu.
 - `/blog` page saying the blog is coming soon, with what it will cover and links to read now. "Blog · Coming soon" also appears in the News menu and the footer.

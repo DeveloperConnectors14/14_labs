@@ -24,7 +24,7 @@ export const tealButtonSx = {
 
 // Email field + Subscribe button, then a consent line or an error. After a
 // successful signup it is replaced by "Check your inbox".
-function SignupForm({ compact }) {
+export function SignupForm({ compact }) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState({ status: "idle" }); // idle | sending | done | error
   const inputId = useId();
