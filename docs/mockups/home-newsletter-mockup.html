@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: homepage newsletter section</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Site tokens (src/theme/tokens.js, src/contexts/ThemeContext.jsx) */
+  :root {
+    --navy: #0A3B60; --teal: #00D3B1; --bg: #FAFAFA; --paper: #FFFFFF;
+    --grey: #808080; --divider: #e4e5eb;
+    --soft: linear-gradient(90deg, #e3f5f2, #e3edf0, #e6e4ed, #e4e5ec);
+    --sans: 'Instrument Sans', sans-serif; --mono: 'IBM Plex Mono', monospace;
+    --card: 20px; --tile: 12px; --pill: 60px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); color: var(--navy); background: #d9dde3; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* Mockup chrome (not part of the design) */
+  .doc { max-width: 1440px; margin: 0 auto; padding: 40px 24px 80px; }
+  .doc-head { background: #fff; border-radius: 12px; padding: 28px 32px; margin-bottom: 40px; }
+  .doc-head h1 { margin: 0 0 8px; font-size: 26px; }
+  .doc-head p, .doc-head li { color: #444; font-size: 15px; line-height: 1.6; }
+  .doc-head p { margin: 4px 0; }
+  .label { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #333; margin: 48px 0 10px; }
+  .frame { background: var(--bg); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+  .frame-bar { height: 30px; background: #eceef1; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: #c9ccd1; }
+  .frame-bar span { margin-left: 12px; font-size: 12px; color: #777; font-family: var(--mono); }
+  .ghost { opacity: .35; padding: 32px; font-size: 15px; }
+  .ghost b { font-size: 40px; font-weight: 600; display: block; }
+  .phone { width: 390px; }
+
+  /* The section */
+  .section { padding: 48px 32px; }
+  .box { background: var(--soft); border-radius: var(--card); padding: 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+  .caption { font-family: var(--mono); font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; }
+  .h2 { font-weight: 600; font-size: 48px; line-height: 1.2; margin: 12px 0 16px; }
+  .teal { color: var(--teal); }
+  .lead { font-size: 18px; line-height: 1.5; margin: 0 0 28px; max-width: 520px; }
+  .form { display: flex; gap: 12px; max-width: 520px; }
+  .input { flex: 1; height: 52px; border-radius: var(--pill); background: var(--paper); border: 1px solid var(--divider); padding: 0 22px; font: 16px var(--sans); color: var(--grey); display: flex; align-items: center; }
+  .btn { height: 52px; border-radius: var(--pill); background: var(--teal); color: var(--navy); font: 500 15px var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 0 22px; display: flex; align-items: center; }
+  .consent { font-size: 13px; color: var(--grey); margin: 12px 0 0; }
+
+  .issue { background: var(--paper); border-radius: var(--card); overflow: hidden; display: block; }
+  .issue img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+  .issue-body { padding: 24px 28px 28px; }
+  .issue-meta { font-family: var(--mono); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--grey); }
+  .issue-title { font-weight: 600; font-size: 22px; line-height: 1.3; margin: 10px 0 18px; }
+  .issue-link { font-family: var(--mono); font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+  .older { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 15px; padding: 0 4px; }
+  .older span { color: var(--grey); }
+  .older a { text-decoration: underline; text-underline-offset: 3px; }
+
+  .phone .section { padding: 32px 16px; }
+  .phone .box { grid-template-columns: 1fr; padding: 28px 20px; gap: 32px; }
+  .phone .h2 { font-size: 34px; }
+  .phone .lead { font-size: 16px; }
+  .phone .form { flex-direction: column; }
+  .phone .input { flex: none; }
+  .phone .btn { justify-content: center; }
+  .phone .issue-title { font-size: 19px; }
+  .phone .issue-body { padding: 18px 20px 22px; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head">
+    <h1>Homepage newsletter section</h1>
+    <p>Place: after "Our focus", before "Services". Layout idea from deeplearning.ai's The Batch block, in our own colours and fonts.</p>
+    <ul>
+      <li>Left: label, heading in the site's "Our <span class="teal">…</span>" style, one line on what it is, email field + Subscribe (the existing signup, double opt-in).</li>
+      <li>Right: the latest issue as a card (cover, issue number and date, title), plus a link to the issue before it. No subscriber count.</li>
+      <li>Hidden until an issue is published, like the rest of the newsletter. Teal only on the heading word and the button.</li>
+    </ul>
+  </div>
+
+  <div class="label">Desktop (1366px)</div>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co/</span></div>
+    <div class="ghost"><b>Our focus</b>… end of the focus section</div>
+    <section class="section">
+      <div class="box">
+        <div>
+          <div class="caption">Weekly · Free</div>
+          <h2 class="h2">Our <span class="teal">newsletter</span></h2>
+          <p class="lead">A short weekly letter on agriculture research: what new studies and official data show, what is still missing, and what it means in the field.</p>
+          <div class="form"><div class="input">Your email address</div><div class="btn">Subscribe</div></div>
+          <p class="consent">We only use your email to send the newsletter. We'll ask you to confirm first.</p>
+        </div>
+        <div>
+          <a class="issue" href="#">
+            <img src="../../public/media/newsletter/issue-02/cover-wheat-ears.jpg" alt="">
+            <div class="issue-body">
+              <div class="issue-meta">Latest · Issue 02 · 17 Dec 2026</div>
+              <div class="issue-title">India's record wheat harvest, and the AI that tries to see the next bad year</div>
+              <div class="issue-link">Read the issue →</div>
+            </div>
+          </a>
+          <div class="older"><span>Issue 01 · China wheat</span><a href="#">All issues →</a></div>
+        </div>
+      </div>
+    </section>
+    <div class="ghost"><b>Our services</b>… start of the services section</div>
+  </div>
+
+  <div class="label">Phone (390px)</div>
+  <div class="frame phone">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co/</span></div>
+    <section class="section">
+      <div class="box">
+        <div>
+          <div class="caption">Weekly · Free</div>
+          <h2 class="h2">Our <span class="teal">newsletter</span></h2>
+          <p class="lead">A short weekly letter on agriculture research: what new studies and official data show, what is still missing, and what it means in the field.</p>
+          <div class="form"><div class="input">Your email address</div><div class="btn">Subscribe</div></div>
+          <p class="consent">We only use your email to send the newsletter. We'll ask you to confirm first.</p>
+        </div>
+        <div>
+          <a class="issue" href="#">
+            <img src="../../public/media/newsletter/issue-02/cover-wheat-ears.jpg" alt="">
+            <div class="issue-body">
+              <div class="issue-meta">Latest · Issue 02 · 17 Dec 2026</div>
+              <div class="issue-title">India's record wheat harvest, and the AI that tries to see the next bad year</div>
+              <div class="issue-link">Read the issue →</div>
+            </div>
+          </a>
+          <div class="older"><span>Issue 01 · China wheat</span><a href="#">All issues →</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>
