@@ -17,6 +17,7 @@ import {
 } from "@/data/data";
 import { publications } from "@/data/publications";
 import { newsletter, newsletterIssues } from "@/data/newsletter";
+import { blog, blogPosts } from "@/data/blog";
 import { blockTexts, plainText } from "@/lib/richText";
 
 // Research figures are derived from the publication list so they can't drift
@@ -83,6 +84,8 @@ export const hasDarkHero = (pathname) =>
   pathname === "/" ||
   pathname.startsWith("/research/") ||
   pathname === "/newsletter" ||
+  pathname === "/blog" ||
+  pathname.startsWith("/blog/") ||
   (pathname.startsWith("/newsletter/") && !NEWSLETTER_STATUS_PAGES.includes(pathname));
 
 // ---- Newsletter ----
@@ -104,6 +107,11 @@ export const getNewsletterIssueForSending = (id) => newsletterIssues.find((issue
 
 export const formatIssueNumber = (issue) => `Issue ${String(issue.number).padStart(2, "0")}`;
 
+// ---- Blog ----
+// No posts yet: /blog is a "coming soon" page (see src/data/blog.js).
+export const getBlog = () => blog;
+export const hasBlog = () => blogPosts.length > 0;
+
 // Neighbours in date order: `older` is the previous issue, `newer` the next one.
 export const getAdjacentIssues = (id) => {
   const i = visibleIssues.findIndex((issue) => issue.id === id);
@@ -122,11 +130,13 @@ export const getReadingMinutes = (issue) => {
 
 // Footer columns: "Newsletter" is added to Research once an issue is published;
 // before that, the same link marked "Coming soon".
+// `soonUnless` names what must exist before a footer link loses its "Coming soon" tag.
+const isLive = { newsletter: hasNewsletter, blog: hasBlog };
 export const getFooterColumns = () =>
   footerColumns.map((column) => ({
     ...column,
-    links: column.links.map(({ newsletter: isNewsletter, ...link }) =>
-      isNewsletter && !hasNewsletter() ? { ...link, soon: true } : link
+    links: column.links.map(({ soonUnless, ...link }) =>
+      soonUnless && !isLive[soonUnless]() ? { ...link, soon: true } : link
     ),
   }));
 
@@ -137,7 +147,8 @@ const latestPapers = publications
   .sort((a, b) => b.published.localeCompare(a.published))
   .slice(0, 3);
 
-const latestPublishedIssue = newsletterIssues.filter((issue) => !issue.draft).sort(byDateDesc)[0];
+// The two newest published issues, for the News menu (drafts never count).
+const latestIssues = newsletterIssues.filter((issue) => !issue.draft).sort(byDateDesc).slice(0, 2);
 
 const navMenus = {
   research: {
@@ -151,19 +162,27 @@ const navMenus = {
         links: latestPapers.map((p) => ({ label: p.shortTitle, meta: formatPublishedDate(p.published), href: `/research/${p.id}` })),
       },
     ],
-    // Row under the columns: the latest published research-letter issue, or
-    // "Coming soon" until the first one is published (drafts never count).
-    highlight: latestPublishedIssue
-      ? {
-          eyebrow: `${newsletter.name} · ${formatIssueNumber(latestPublishedIssue)}`,
-          label: latestPublishedIssue.title,
-          href: `/newsletter/${latestPublishedIssue.id}`,
-          all: { label: "All issues", href: "/newsletter" },
-        }
-      : { eyebrow: newsletter.name, label: "Coming soon", href: "/newsletter" },
     footer: [
       { label: "All research", href: "/#research" },
       { label: "Research team", href: "/about-us#team" },
+    ],
+  },
+  news: {
+    columns: [
+      {
+        title: newsletter.name,
+        links: latestIssues.length
+          ? latestIssues.map((issue) => ({ label: issue.title, meta: `${formatIssueNumber(issue)} · ${formatPublishedDate(issue.date)}`, href: `/newsletter/${issue.id}` }))
+          : [{ label: "Coming soon", meta: `Weekly · ${newsletter.topic}`, href: "/newsletter" }],
+      },
+      {
+        title: blog.name,
+        links: [{ label: "Coming soon", meta: blog.plannedTopics.join(" · "), href: "/blog" }],
+      },
+    ],
+    footer: [
+      { label: "All issues", href: "/newsletter" },
+      { label: "Blog", href: "/blog" },
     ],
   },
 };

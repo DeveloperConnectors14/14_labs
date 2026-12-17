@@ -48,7 +48,7 @@ export function FeaturedIssue({ issue }) {
         <Typography variant="caption" sx={captionSx}>
           {formatIssueNumber(issue)} · {formatPublishedDate(issue.date)} · {getReadingMinutes(issue)} min read
         </Typography>
-        <Typography className="title" variant="h2" sx={{ fontSize: { xs: 24, sm: 30, md: 36 }, mt: 1.75, mb: 2, textWrap: "balance", transition: "color 0.2s" }}>
+        <Typography className="title" variant="h2" sx={{ fontSize: { xs: 24, sm: 30, md: 36 }, mt: 1.75, mb: 2, textWrap: "pretty", transition: "color 0.2s" }}>
           {issue.title}
         </Typography>
         <Typography variant="body1" color="text.grey">{issue.summary}</Typography>
@@ -71,7 +71,7 @@ export function IssueCard({ issue }) {
       <Typography variant="caption" sx={{ ...captionSx, mt: 2.25, mb: 1 }}>
         {formatIssueNumber(issue)} · {formatPublishedDate(issue.date)}
       </Typography>
-      <Typography className="title" variant="h3" component="h3" sx={{ fontSize: { xs: 20, md: 22 }, textWrap: "balance", transition: "color 0.2s" }}>
+      <Typography className="title" variant="h3" component="h3" sx={{ fontSize: { xs: 20, md: 22 }, textWrap: "pretty", transition: "color 0.2s" }}>
         {issue.title}
       </Typography>
       <Typography
