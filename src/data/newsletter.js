@@ -250,24 +250,24 @@ export const newsletterIssues = [
     date: "2026-12-17",
     topic: "agriculture",
     authors: ["the Research Team"],
-    title: "India's record wheat harvest, and the AI that tries to see the next bad year",
+    title: "What AI gets right, and wrong, about India's wheat: can it see a bad year coming?",
     summary:
       "What 164 studies and the 2026 harvest tell us about wheat in India, and how the AI models built to forecast it actually work.",
-    // Photo: Tirth Jivani on Unsplash (Unsplash License), close-up of wheat
-    // ears. No location is given, so never caption it as India.
+    // Photo: Anurag Gautam on Unsplash (Unsplash License), wheat harvest near
+    // Kota, Rajasthan, India.
     cover: {
-      img: `${ISSUE_02}/cover-wheat-ears.jpg`,
-      credit: "Tirth Jivani, Unsplash",
-      url: "https://unsplash.com/photos/a-close-up-of-a-field-of-wheat-2tCZEBUBY-0",
+      img: `${ISSUE_02}/cover-kota-harvest.jpg`,
+      position: "center 40%",
+      credit: "Anurag Gautam, Unsplash",
+      url: "https://unsplash.com/photos/a-woman-in-a-red-bandana-is-harvesting-wheat-wE3JiWG54G0",
     },
     sections: [
       {
-        "heading": "Dear friends",
         "blocks": [
           "In 2026 India harvested a record 122 million tonnes of wheat, but nobody agreed on that number until November.",
-          "The first guess came in late March, when flour millers expected 113.5-114 million tonnes ([Business Standard/Reuters, 27 Mar 2026](https://www.business-standard.com/economy/news/india-s-wheat-harvest-expected-to-rise-in-2026-but-below-estimates-126032700440_1.html)). They were cautious because rain and hail had just hit the crop before harvest. By mid-year the government's estimate had risen to 120.2 million tonnes ([USDA GAIN IN2026-0034](https://www.fas.usda.gov/data/gain-report/2026/06/Grain%20and%20Feed%20Update_New%20Delhi_India_IN2026-0034.pdf)), and in November the final figure settled at 122.06 million tonnes, 3.5% more than the year before ([report of the release](https://currentaffairs.adda247.com/india-records-378-54-million-tonnes-of-foodgrain-production-in-2025-26/); [USDA, Dec 2026](https://apps.fas.usda.gov/psdonline/circulars/production.pdf)). From first guess to final count, the number moved by about 7%.",
+          "The first guess came in late March, when flour millers expected 113.5-114 million tonnes ([Business Standard/Reuters, 27 Mar 2026](https://www.business-standard.com/economy/news/india-s-wheat-harvest-expected-to-rise-in-2026-but-below-estimates-126032700440_1.html)). They were cautious because rain and hail had just hit the crop before harvest. By mid-year the government's estimate had risen to 120.2 million tonnes ([USDA GAIN IN2026-0034](https://www.fas.usda.gov/data/gain-report/2026/06/Grain%20and%20Feed%20Update_New%20Delhi_India_IN2026-0034.pdf)), and in November the final figure settled at 122.06 million tonnes, 3.5% more than the year before ([PIB, 26 Nov 2026](https://pib.gov.in/PressReleasePage.aspx?PRID=2342093); [USDA, Dec 2026](https://apps.fas.usda.gov/psdonline/circulars/production.pdf)). From first guess to final count, the number moved by about 7%.",
           "Why did the number change so much? It is because of how India measures its wheat. Government staff go to a few sample fields, cut the wheat by hand and weigh it. From these samples they work out the harvest for each district. This takes months, and it only gives one number per district. The AI models in this issue learn from these same slow, rough numbers.",
-          "Counting is not the only strain on the system. India will need about 30% more wheat by 2050 ([Nature Food 2022](https://doi.org/10.1038/s43016-022-00549-0)), yet that extra grain cannot easily come from Punjab and Haryana, the states that grow most of it today. Their farms already get within 25-30% of what the land can give ([European J. Agronomy 2025](https://doi.org/10.1016/j.eja.2024.127492)), so there is little room left to grow. They are also running out of water. Punjab's farmers pump about 165-170% of what rain and rivers put back each year ([Sustainability 2023](https://doi.org/10.3390/su152215777)), and across north India this overdraft added up to about 300 km³ of lost groundwater from 2002 to 2022 ([PNAS Nexus 2024](https://doi.org/10.1093/pnasnexus/pgae378)). Most of that water goes to flooded rice in summer, which is followed by wheat in the same field each winter. Farmers keep to this pair because a guaranteed government price makes it the safe choice ([Nature Communications 2024](https://doi.org/10.1038/s41467-024-52858-6)).",
+          "Counting is not the only strain on the system. India will need about 30% more wheat by 2050, and most of that extra grain will have to come from the east, from Bihar and eastern Uttar Pradesh ([Nature Food 2022](https://doi.org/10.1038/s43016-022-00549-0)). It cannot easily come from Punjab and Haryana, the states that grow most of India's wheat today. Their farms already get within 25-30% of what the land can give ([European J. Agronomy 2025](https://doi.org/10.1016/j.eja.2024.127492)), so there is little room left to grow. They are also running out of water. Punjab's farmers pump about 165-170% of what rain and rivers put back each year ([Sustainability 2023](https://doi.org/10.3390/su152215777)), and across north India this overdraft added up to about 300 km³ of lost groundwater from 2002 to 2022 ([PNAS Nexus 2024](https://doi.org/10.1093/pnasnexus/pgae378)). Most of that water goes to flooded rice in summer, which is followed by wheat in the same field each winter. Farmers keep to this pair because a guaranteed government price makes it the safe choice ([Nature Communications 2024](https://doi.org/10.1038/s41467-024-52858-6)).",
           {
             "type": "figure",
             "src": `${ISSUE_02}/fig1-water-waffle.png`,
@@ -280,18 +280,16 @@ export const newsletterIssues = [
             "text": "Figure 1: Punjab's water, square by square. Each square is 1% of what rain and rivers put back each year. Farmers pump out about two-thirds more."
           },
           "The rice-wheat pair also sets up the second threat, which is heat. Wheat fills its grain in February and March, and at that stage each extra 1 °C cuts yield by about 2.3% in the northern plains ([TAC 2022](https://doi.org/10.1007/s00704-022-04218-x)). In March 2022 an early heatwave did exactly that and cut national output by about 4.5% ([ERL 2023](https://doi.org/10.1088/1748-9326/acf871)). The best defence is to sow early, so that the grain fills before the heat arrives. A review of 57 studies found that early sowing raised yield by 16%, more than heat-tolerant varieties did ([Frontiers in Agronomy 2025](https://doi.org/10.3389/fagro.2025.1670235)). Sowing early is hard, though, because farmers must first wait for the rice harvest to finish, and the wait is costly. In the eastern Tarai, wheat sown 45 days late lost 51% of its yield ([JAS 2026](https://doi.org/10.1017/s0021859626100513)).",
-          "Indian wheat, then, is a story of timing, water and heat, and the question for this letter follows from it: can AI see a bad year coming before the harvest does?",
+          "Indian wheat, then, is a story of timing, water and heat, and the question for this issue follows from it: can AI see a bad year coming before the harvest does?",
           "Researchers have been trying, mostly because the data became free. Sentinel-2 and Landsat satellites now photograph every field every few days, and ERA5 weather records cover every district back decades. With that much free data, AI studies multiplied: of the 164 studies we read from 2022 to 2026, 36 use AI or machine learning. From these we picked the ones that teach the most, and for each we explain what the model is, how it works, and what it got right and wrong.",
-          "What we found can be said in four lines. The most complex model only ties the guess \"same as last year\". Simple tree models often beat deep networks. Almost no model says how sure it is. And none of them uses the heat that decides the harvest. Each of these gaps points to research worth doing next.",
-          "Keep learning,",
-          "*The Research Team*"
+          "What we found can be said in four lines. The most complex model only ties the guess \"same as last year\". Simple tree models often beat deep networks. Almost no model says how sure it is. And none of them uses a direct measure of the March heat that decides the harvest. Each of these gaps points to research worth doing next."
         ]
       },
       {
         "heading": "How to read this issue",
         "blocks": [
           "Each story has the same six parts. **What's new** gives the finding, and **How it works** explains the model behind it in plain words. **Results** gives the numbers, and **Behind the news** puts them in context. **Why it matters** says who should care, and **We're thinking** closes with our own view.",
-          "All of it rests on 164 studies from 2022 to 2026, which we screened from their abstracts, in English only. Preprints are marked. When we explain how a type of model works in general, we say so; when we describe what a paper did, the detail comes from its abstract."
+          "Technical words are explained where they first appear, and the model cheat sheet near the end collects them all. How we chose and read the studies is at the very end."
         ]
       },
       {
@@ -321,7 +319,7 @@ export const newsletterIssues = [
             "type": "note",
             "text": "Figure 2: Big model, small rule, same weight. On average the deep network's error equals that of simply repeating last year's yield."
           },
-          "**Behind the news:** Persistence does so well because district yields change slowly. Seed, irrigation and farming habits in a district stay much the same from one year to the next, so last year's yield already holds most of the answer. A Uttar Pradesh study points the same way, since its most important input turned out to be last year's yield ([Zenodo preprint 2026](https://doi.org/10.5281/zenodo.20780885)). Yet few papers in our set report a persistence baseline at all, so many other high scores may be hiding the same tie.",
+          "**Behind the news:** Persistence does so well because district yields change slowly. Seed, irrigation and farming habits in a district stay much the same from one year to the next, so last year's yield already holds most of the answer. An Uttar Pradesh study points the same way, since its most important input turned out to be last year's yield ([Zenodo preprint 2026](https://doi.org/10.5281/zenodo.20780885)). Yet few papers in our set report a persistence baseline at all, so many other high scores may be hiding the same tie.",
           "**Why it matters:** A forecast is only worth paying for if it beats the cheap option. Food agencies already know last year's number. What they lack is warning in odd years such as 2022 or 2026, and that is exactly where the deep model showed its small edge.",
           "**We're thinking:** If every yield paper reported \"same as last year\" next to its own score, the real question would become clear. That question is not \"how high is R²?\" but \"how much better is the model in bad years?\""
         ]
@@ -341,7 +339,7 @@ export const newsletterIssues = [
               "**Support vector regression (SVR).** SVR takes a different route. It fits a smooth line or curve through the data and ignores small errors that fall inside a set margin. Because it fits few settings, it works well when examples are scarce."
             ]
           },
-          "**Results:** Across the head-to-head tests we found, boosted trees and random forests matched or beat deep models in most of them. The 275-district study in story 1 is the main exception, and it also had the largest data set, which is a clue to what is going on.",
+          "**Results:** In every head-to-head test we found but one, a simpler model (boosted trees or SVR) matched or beat the deep model. The 275-district study in story 1 is the exception, and it also had the largest data set, which is a clue to what is going on.",
           "**Behind the news:** That clue is data size. Official yields exist only per district per year, so even all of India over 20 years gives just a few thousand examples. A deep network has thousands to millions of settings to learn, and it needs far more examples than that to learn them well, whereas trees can make do with fewer. The Patiala study adds a second problem on top of the first: its satellite maps of wheat area did not match official records. When the labels a model learns from are wrong, a flexible model learns those errors too.",
           "**Why it matters:** For a student with a laptop and a small data set, this makes XGBoost the right first model. It is fast, needs little tuning and is hard to beat.",
           "**We're thinking:** \"Deep learning\" in a paper's title is therefore no sign of a better forecast. A safer order is to start with trees and only then ask what a deep model adds."
@@ -363,7 +361,7 @@ export const newsletterIssues = [
             ]
           },
           "**Results:** In the Indo-Gangetic Plain, where ground data are scarce, the mechanistic model clearly beat the ML models, while in the US Corn Belt, where ground data are rich, the gap was smaller. The irrigation surrogates scored R² above 0.90 on test data and held up in Sangrur, a district left out of training.",
-          "**Behind the news:** The surrogate study ties back to the water problem in our letter. With Punjab pumping more groundwater than comes back, surrogates make it cheap to ask, district by district, \"how much water can we cut before yield falls?\". There is a limit, though: a surrogate copies the crop model, not real fields, so it can only be as good as the crop model behind it.",
+          "**Behind the news:** The surrogate study ties back to the water problem from the opening. With Punjab pumping more groundwater than comes back, surrogates make it cheap to ask, district by district, \"how much water can we cut before yield falls?\". There is a limit, though: a surrogate copies the crop model, not real fields, so it can only be as good as the crop model behind it.",
           "**Why it matters:** India has plenty of free satellite data and very little ground data. That mix is exactly the setting where physics plus ML beats ML alone.",
           "**We're thinking:** The surrogate study was also the only water study in our set that tested its model in a new place. That habit deserves to spread, and story 5 shows how rare it still is."
         ]
@@ -441,7 +439,7 @@ export const newsletterIssues = [
             "text": "Figure 4: Random split vs leave one state out. The second test asks the question users care about: does the model work somewhere new?"
           },
           "**Results:** Under the stricter test, adding weather helped the simple ridge model (R² 0.73) but made the tree models worse, and results varied a lot from state to state. Tests like this are rare: only two studies in our whole set tried a model in places it had never seen, and the other was the irrigation surrogate in story 3.",
-          "**Behind the news:** This matters most for the east. Our letter showed that the extra wheat India needs must come from Bihar and eastern Uttar Pradesh, where data are thin. A model trained in Punjab and then used in Bihar is exactly the case this test checks.",
+          "**Behind the news:** This matters most for the east. The opening noted that most of the extra wheat India needs will have to come from Bihar and eastern Uttar Pradesh, where data are thin. A model trained in Punjab and then used in Bihar is exactly the case this test checks.",
           "**Why it matters:** If a model only works where it was trained, it cannot help the regions that need it most.",
           "**We're thinking:** That weather data hurt the tree models is a warning sign. It suggests the trees found shortcuts in the training states that did not carry over to new ones, and that simpler models may travel better."
         ]
@@ -502,7 +500,7 @@ export const newsletterIssues = [
             "text": "Figure 5: One district number vs every field. The official count gives one average, months later; Sentinel-2 sees every 10 m every few days. Field colours are illustrative."
           },
           "**Results:** Mapping accuracy ranged from 81% to 89%, and growth dates came within days of the ground truth. The same field-level view also helps management: in Bihar, data-driven nitrogen rules for 8,705 fields cut fertilizer by 9% and nitrous oxide emissions by 16% with no loss of yield, in a simulation ([ERFS 2025](https://doi.org/10.1088/2976-601x/ae1839)).",
-          "**Behind the news:** These results connect back to our letter, which showed that sowing date decides how much heat a crop meets. Satellites can now see sowing date, yet nobody has joined the two. There is still no sowing map for a whole state, and no forecast uses sowing date as an input.",
+          "**Behind the news:** These results connect back to the opening, which showed that sowing date decides how much heat a crop meets. Satellites can now see sowing date, yet nobody has joined the two. There is still no sowing map for a whole state, and no forecast uses sowing date as an input.",
           "**Why it matters:** These tools answer \"what is happening in this field?\" well, and that answer is the input a forecast needs.",
           "**We're thinking:** The next good forecast may therefore come from better inputs rather than a bigger model. A sowing-date map combined with February-March heat could show which fields are at risk weeks before harvest."
         ]
@@ -512,10 +510,10 @@ export const newsletterIssues = [
         "blocks": [
           "**Satellites are not the only new source of data. One study turned 1.8 million farmer phone calls into a yield forecast.**",
           "**What's new:** The study linked 1.8 million queries to India's Kisan Call Centre, a free helpline for farmers, with district wheat yields ([Scientific Reports 2025](https://doi.org/10.1038/s41598-025-19133-0)).",
-          "**How it works:** The idea is that farmers call when something goes wrong, such as pests, disease or bad weather, so a rise in calls about a problem in a district may signal a worse harvest there. To learn this link, the study tested several deep-learning models. The best was a **1D-CNN**, which uses the same sliding-window idea as the CNN in story 1 but runs it along one dimension, such as a series over time.",
+          "**How it works:** The idea is that farmers call when something goes wrong, such as pests, disease or bad weather, so more calls about a problem in a district may signal a worse harvest there. The study sorted the calls by topic and counted them per hectare of crop, then tested six deep-learning models on those counts. The best was a **1D-CNN**, which uses the same sliding-window idea as the CNN in story 1 but runs it along a single row of numbers.",
           "**Results:** Even the best model had an error (RMSE) of 0.76 tonnes per hectare, about 20% of the average yield. That is far larger than the errors of the satellite and weather models above.",
           "**Behind the news:** The appeal is the data itself. Call records are free, cover all of India and arrive in real time, three things official yields cannot offer.",
-          "**Why it matters:** The study shows that useful signals can come from unusual places.",
+          "**Why it matters:** Farmers' own words reach the helpline weeks before any crop-cutting result reaches a report. Even a noisy signal that early can tell an agency where to look first.",
           "**We're thinking:** With an error that large, call data cannot forecast yields on its own. As an extra input next to weather and satellite data, though, it may help, especially for pests and disease, which satellites only see late."
         ]
       },
@@ -526,8 +524,8 @@ export const newsletterIssues = [
           {
             "type": "list",
             "items": [
-              "**Heat.** The first gap is the one our letter started with. No forecast we found uses heat as an input, even though the worst March heat can be seen days ahead, since it follows breaks in Western Disturbances, the winter storms from the west ([GRL 2026](https://doi.org/10.1029/2026gl121896)).",
-              "**Ozone.** Heat is not the only hidden loss. Ground-level ozone may cost 14% ([PNAS 2023](https://doi.org/10.1073/pnas.2207081120)) to 35% ([ESPI 2026](https://doi.org/10.1039/d5em00850f)) of the yield wheat would give in clean air, yet no forecast includes it.",
+              "**Heat.** The first gap is the one this issue started with. Some models take general weather data, but no forecast we found uses a direct heat signal, such as the number of very hot days during grain filling, even though the worst March heat can be seen days ahead, since it follows breaks in Western Disturbances, the winter storms from the west ([GRL 2026](https://doi.org/10.1029/2026gl121896)).",
+              "**Ozone.** Heat is not the only hidden loss. Ground-level ozone may cost 14% ([PNAS 2023](https://doi.org/10.1073/pnas.2207081120)) to 25-35% ([ESPI 2026](https://doi.org/10.1039/d5em00850f)) of the yield wheat would give in clean air, yet no forecast includes it.",
               "**Quality.** Models also predict only how much grain there will be, never how good it will be. Yet it was quality, not quantity, that cut state buying by 69% in April 2026 ([Business Standard, Apr 2026](https://www.business-standard.com/industry/agriculture/govt-s-wheat-procurement-falls-69-due-to-quality-issues-in-punjab-haryana-126041501298_1.html)).",
               "**Groundwater.** Finally, no long-term yield projection includes falling water tables. They all assume the water under Punjab will still be there."
             ]
@@ -621,12 +619,12 @@ export const newsletterIssues = [
               "**Do error ranges hold in bad years?** Story 4 showed that ranges are rare and untested in bad years. *Try:* wrap XGBoost in conformal prediction on CY-Bench India, and check the ranges on 2022.",
               "**Does the model work in a new state?** Story 5 showed how rarely this is tested. *Try:* leave one state out, and compare the model with \"same as last year\".",
               "**Does heat improve the forecast?** Stories 1 and 7 suggest it should, since the deep model's edge came from February and March. *Try:* add February-March heat from ERA5, and test on the 2022 and 2026 seasons.",
-              "**Can we map sowing date for a whole state?** Story 7 showed satellites can see it, and our letter showed it decides how much heat each field meets.",
+              "**Can we map sowing date for a whole state?** Story 7 showed satellites can see it, and the opening showed it decides how much heat each field meets.",
               "**Can we get yields below district level, with ranges?** Stories 2 and 6 showed how coarse and noisy the labels are. *Try:* combine satellite estimates with open field data, such as the new eastern India dataset of 1,810 farmer fields over 6 years ([ERFS 2026](https://doi.org/10.1088/2976-601x/ae4519))."
             ],
             "ordered": true
           },
-          "Questions 1 to 3 are the same ones we found for China in Issue 1, which again points to a weakness of crop-yield AI in general. Question 4 is new, and it feeds straight into question 3: once we know when each field was sown, we know how much heat it will meet. That is the question we plan to work on next.",
+          "Questions 1 to 3 echo the gaps we found for China in Issue 1 (no error ranges, no tests in new places, weak results in bad years), which again points to a weakness of crop-yield AI in general. Question 4 is new, and it feeds straight into question 3: once we know when each field was sown, we know how much heat it will meet. That is the question we plan to work on next.",
           "**Free data to start with:** Sentinel-2 and Landsat images (Copernicus, USGS, Google Earth Engine), ERA5 and NASA POWER weather, the CY-Bench benchmark, and the eastern India field dataset above.",
           {
             "type": "figure",
@@ -647,13 +645,42 @@ export const newsletterIssues = [
           {
             "type": "list",
             "items": [
-              "The 2026-27 sowing area, as winter sowing ends in December, because late sowing this year would raise the heat risk in March.",
+              "The final 2026-27 sowing figures, now that winter sowing is over. A late-sown crop would face more heat in March.",
               "February and March 2027 weather, for early heat and for rain at harvest.",
               "The final 2026 procurement figure from the Food Corporation of India, to see how much the March rain really cost.",
               "New Indian wheat results on CY-Bench."
             ]
           },
-          "The next issue comes next week."
+          "*Next issue: date to be confirmed.*"
+        ]
+      },
+      {
+        "heading": "Words used in this issue",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "**District:** the unit India reports crop yields in.",
+              "**Grain filling:** the weeks in February and March when the wheat grain fills. Heat at this stage does the most damage.",
+              "**Rice-wheat system:** rice grown in summer, then wheat in the same field in winter.",
+              "**Western Disturbances:** winter storms that reach north India from the west, bringing rain and keeping March cool.",
+              "**R²:** the share of the ups and downs in yield that a model explains, from 0 to 1.",
+              "**MAE, RMSE:** two ways to average a model's errors. Lower is better.",
+              "**t/ha, kg/ha:** tonnes or kilograms of grain per hectare.",
+              "**Error range:** the low-to-high band around a forecast, such as \"3.2 to 3.8 t/ha\".",
+              "**Preprint:** a study posted online before peer review."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "How we made this issue",
+        "blocks": [
+          "We screened 164 studies from 2022 to 2026 from their abstracts, in English only, and checked key figures against official data and news reports. Of the 164, 36 use AI or machine learning. Preprints are marked. \"How it works\" sections describe each type of model in general; what a specific paper did comes from its abstract.",
+          {
+            "type": "note",
+            "text": "Cover: wheat harvest near Kota, Rajasthan. Photo: [Anurag Gautam on Unsplash](https://unsplash.com/photos/a-woman-in-a-red-bandana-is-harvesting-wheat-wE3JiWG54G0)."
+          }
         ]
       }
     ],

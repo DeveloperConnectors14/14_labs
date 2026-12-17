@@ -5,7 +5,7 @@ User-visible changes to the 14Labs website.
 ## [Unreleased]
 
 ### Added
-- Newsletter issue 2, "India's record wheat harvest, and the AI that tries to see the next bad year" (`/newsletter/india-wheat-2026`), with 6 figures.
+- Newsletter issue 2, "What AI gets right, and wrong, about India's wheat: can it see a bad year coming?" (`/newsletter/india-wheat-2026`), with 6 figures.
 - "News" menu in the navbar, after Case studies: the latest newsletter issues and the blog. The newsletter row moves there from the Research menu.
 - `/blog` page saying the blog is coming soon, with what it will cover and links to read now. "Blog · Coming soon" also appears in the News menu and the footer.
 - "News" column in the footer with Newsletter and Blog.
