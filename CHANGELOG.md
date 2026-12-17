@@ -31,4 +31,5 @@ User-visible changes to the 14Labs website.
 - The sample newsletter issue.
 
 ### Changed
+- Issue titles on the `/newsletter` page now fill the width of their card, instead of being wrapped into short, even lines that left a gap on the right.
 - On paper and newsletter-issue pages, the caption and title in the header now sit in the same centred column as the text below, with equal space on both sides. The title is 2px smaller and its lines fill the column.
